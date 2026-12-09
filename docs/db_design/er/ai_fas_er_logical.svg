@@ -1,0 +1,1222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1950" height="2636" viewBox="0 0 1950 2636" style="background:#F8FAFC;font-family:'Microsoft YaHei','PingFang SC',sans-serif;">
+<defs>
+  <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.08"/></filter>
+  <marker id="arrow-one" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 2 L 8 5 L 1 8 z" fill="#475569"/></marker>
+  <marker id="crow" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M 10 2 L 2 6 L 10 10 M 2 6 L 10 6" stroke="#64748B" stroke-width="1.4" fill="none"/></marker>
+</defs>
+<rect x="40" y="40" width="1870" height="56" rx="8" fill="#1B3A6B"/>
+<text x="62" y="66" fill="#FFFFFF" font-size="20" font-weight="700">基于AI智能体的某上市公司财务分析系统 — 逻辑/物理 E-R 图（10大业务域 · 34张表）</text>
+<text x="62" y="86" fill="#CBD5E1" font-size="12">参考规范：shengyadb.xls &amp; ticketServer.sql | 依据：SRS V1.0 / CR-01 / UI原型(P-01~P-18) | 符号：PK 主键  FK 外键  1:N 参照关系</text>
+<rect x="40" y="114" width="330" height="1558" rx="10" fill="#EBF2FA" stroke="#1B3A6B" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="40" y="114" width="330" height="34" rx="10" fill="#1B3A6B"/>
+<rect x="40" y="136" width="330" height="12" fill="#1B3A6B"/>
+<text x="54" y="136" fill="#FFFFFF" font-size="13.5" font-weight="700">M1 用户与权限管理 (6表)</text>
+<rect x="425" y="114" width="330" height="1558" rx="10" fill="#EAF4FB" stroke="#1F618D" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="425" y="114" width="330" height="34" rx="10" fill="#1F618D"/>
+<rect x="425" y="136" width="330" height="12" fill="#1F618D"/>
+<text x="439" y="136" fill="#FFFFFF" font-size="13.5" font-weight="700">M2 财务数据采集与接入 (3表)</text>
+<rect x="810" y="114" width="330" height="1558" rx="10" fill="#F4ECF7" stroke="#5B2C6F" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="810" y="114" width="330" height="34" rx="10" fill="#5B2C6F"/>
+<rect x="810" y="136" width="330" height="12" fill="#5B2C6F"/>
+<text x="824" y="136" fill="#FFFFFF" font-size="13.5" font-weight="700">M3 AI智能体管理与编排 (5表)</text>
+<rect x="1195" y="114" width="330" height="1558" rx="10" fill="#E8F8F5" stroke="#117864" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="1195" y="114" width="330" height="34" rx="10" fill="#117864"/>
+<rect x="1195" y="136" width="330" height="12" fill="#117864"/>
+<text x="1209" y="136" fill="#FFFFFF" font-size="13.5" font-weight="700">M4 财务报表智能解析 (6表)</text>
+<rect x="1580" y="114" width="330" height="1558" rx="10" fill="#EAFAF1" stroke="#1E8449" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="1580" y="114" width="330" height="34" rx="10" fill="#1E8449"/>
+<rect x="1580" y="136" width="330" height="12" fill="#1E8449"/>
+<text x="1594" y="136" fill="#FFFFFF" font-size="13.5" font-weight="700">M5 财务指标计算与分析 (2表)</text>
+<rect x="40" y="1752" width="330" height="814" rx="10" fill="#FDEDEC" stroke="#B03A2E" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="40" y="1752" width="330" height="34" rx="10" fill="#B03A2E"/>
+<rect x="40" y="1774" width="330" height="12" fill="#B03A2E"/>
+<text x="54" y="1774" fill="#FFFFFF" font-size="13.5" font-weight="700">M6 智能预警与风险识别 (3表)</text>
+<rect x="425" y="1752" width="330" height="814" rx="10" fill="#FEF9E7" stroke="#9C640C" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="425" y="1752" width="330" height="34" rx="10" fill="#9C640C"/>
+<rect x="425" y="1774" width="330" height="12" fill="#9C640C"/>
+<text x="439" y="1774" fill="#FFFFFF" font-size="13.5" font-weight="700">M7 智能财务问答与溯源 (2表)</text>
+<rect x="810" y="1752" width="330" height="814" rx="10" fill="#EBEDEF" stroke="#2E4053" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="810" y="1752" width="330" height="34" rx="10" fill="#2E4053"/>
+<rect x="810" y="1774" width="330" height="12" fill="#2E4053"/>
+<text x="824" y="1774" fill="#FFFFFF" font-size="13.5" font-weight="700">M8 行业对标与同业分析 (1表)</text>
+<rect x="1195" y="1752" width="330" height="814" rx="10" fill="#F5EEF8" stroke="#7D3C98" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="1195" y="1752" width="330" height="34" rx="10" fill="#7D3C98"/>
+<rect x="1195" y="1774" width="330" height="12" fill="#7D3C98"/>
+<text x="1209" y="1774" fill="#FFFFFF" font-size="13.5" font-weight="700">M9 智能报告生成与审核 (3表)</text>
+<rect x="1580" y="1752" width="330" height="814" rx="10" fill="#F2F4F4" stroke="#4D5656" stroke-width="1.5" stroke-opacity="0.45"/>
+<rect x="1580" y="1752" width="330" height="34" rx="10" fill="#4D5656"/>
+<rect x="1580" y="1774" width="330" height="12" fill="#4D5656"/>
+<text x="1594" y="1774" fill="#FFFFFF" font-size="13.5" font-weight="700">M10 看板与系统参数运营 (3表)</text>
+<path d="M 350 182 L 366 182 L 366 356 L 350 356" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 350 267.0 L 366 267.0 L 366 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 723.0 L 370 723.0 L 370 485.0 L 350 485.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 723.0 L 374 723.0 L 374 267.0 L 350 267.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 1239.0 L 378 1239.0 L 378 981.0 L 350 981.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 1154 C 407.5 1154, 407.5 184, 445 184" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 350 1239.0 L 366 1239.0 L 366 267.0 L 350 267.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 1239.0 L 370 1239.0 L 370 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 1507.0 L 374 1507.0 L 374 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 445 202 C 392.5 202, 392.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 445 210 C 397.5 210, 397.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 735 555.0 L 751 555.0 L 751 287.0 L 735 287.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 445 462 C 407.5 462, 407.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 735 450 L 751 450 L 751 664 L 735 664" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 735 823.0 L 763 823.0 L 763 555.0 L 735 555.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 445 754 C 387.5 754, 387.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1120 182 L 1136 182 L 1136 396 L 1120 396" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 202 C 590.0 202, 590.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 478 C 595.0 478, 595.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1120 823.0 L 1148 823.0 L 1148 287.0 L 1120 287.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1120 823.0 L 1132 823.0 L 1132 555.0 L 1120 555.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 830 738 C 575.0 738, 575.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 1014 C 580.0 1014, 580.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1120 1359.0 L 1144 1359.0 L 1144 823.0 L 1120 823.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1120 1359.0 L 1148 1359.0 L 1148 1091.0 L 1120 1091.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1120 1254 L 1136 1254 L 1136 1468 L 1120 1468" fill="none" stroke="#64748B" stroke-width="1.2" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 1282 C 600.0 1282, 600.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 486 C 797.5 486, 797.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1505 753.0 L 1529 753.0 L 1529 535.0 L 1505 535.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1505 753.0 L 1533 753.0 L 1533 287.0 L 1505 287.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 914 C 777.5 914, 777.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1505 991.0 L 1521 991.0 L 1521 535.0 L 1505 535.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 898 C 980.0 898, 980.0 452, 735 452" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 906 C 792.5 906, 792.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 914 C 797.5 914, 797.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1505 1259.0 L 1517 1259.0 L 1517 991.0 L 1505 991.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 1166 C 772.5 1166, 772.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1505 1259.0 L 1525 1259.0 L 1525 287.0 L 1505 287.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 1450 C 782.5 1450, 782.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1505 1527.0 L 1533 1527.0 L 1533 991.0 L 1505 991.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 1434 C 792.5 1434, 792.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 202 C 990.0 202, 990.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 478 C 960.0 478, 960.0 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1890 555.0 L 1914 555.0 L 1914 287.0 L 1890 287.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1600 462 C 1547.5 462, 1547.5 1156, 1505 1156" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 470 C 1552.5 470, 1552.5 888, 1505 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 350 1925.0 L 366 1925.0 L 366 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 1925.0 L 370 1925.0 L 370 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 2193.0 L 374 2193.0 L 374 1925.0 L 350 1925.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 2193.0 L 378 2193.0 L 378 981.0 L 350 981.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 2193.0 L 362 2193.0 L 362 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 2193.0 L 366 2193.0 L 366 723.0 L 350 723.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 350 2441.0 L 370 2441.0 L 370 981.0 L 350 981.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 445 1840 C 402.5 1840, 402.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 445 1848 C 407.5 1848, 407.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 735 2173.0 L 747 2173.0 L 747 1915.0 L 735 1915.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 445 2080 C 382.5 2080, 382.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 735 2088 C 772.5 2088, 772.5 720, 830 720" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 735 2096 C 777.5 2096, 777.5 1256, 830 1256" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 1856 C 590.0 1856, 590.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 830 1832 C 595.0 1832, 595.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 1840 C 792.5 1840, 792.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 2096 C 797.5 2096, 797.5 888, 350 888" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1505 2173.0 L 1529 2173.0 L 1529 1915.0 L 1505 1915.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 2080 C 772.5 2080, 772.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1215 2088 C 777.5 2088, 777.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1505 2421.0 L 1521 2421.0 L 1521 2173.0 L 1505 2173.0" fill="none" stroke="#64748B" stroke-width="1.1" stroke-opacity="0.55" marker-end="url(#arrow-one)"/>
+<path d="M 1215 2372 C 787.5 2372, 787.5 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48"  marker-end="url(#arrow-one)"/>
+<path d="M 1600 1832 C 985.0 1832, 985.0 184, 350 184" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 1840 C 990.0 1840, 990.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 1848 C 960.0 1848, 960.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<path d="M 1600 2124 C 965.0 2124, 965.0 620, 350 620" fill="none" stroke="#475569" stroke-width="1.15" stroke-opacity="0.48" stroke-dasharray="4,3" marker-end="url(#arrow-one)"/>
+<g filter="url(#shadow)">
+<rect x="60" y="162" width="290" height="210" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="162" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="196" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="180" fill="#FFFFFF" font-size="12.5" font-weight="700">org_department</text>
+<text x="70" y="196" fill="#E2E8F0" font-size="11">组织架构表 (FR-M1-03)</text>
+<rect x="67" y="208" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="218.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="219" fill="#0F172A" font-size="11" font-weight="600">dept_id*</text>
+<text x="342" y="219" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="228" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="238.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="239" fill="#0F172A" font-size="11" font-weight="600">parent_id</text>
+<text x="342" y="239" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="248" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="258.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="259" fill="#0F172A" font-size="11" font-weight="600">manager_id</text>
+<text x="342" y="259" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="268" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="278.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="279" fill="#0F172A" font-size="11" font-weight="400">dept_code*</text>
+<text x="342" y="279" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="299" fill="#0F172A" font-size="11" font-weight="400">dept_name*</text>
+<text x="342" y="299" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="319" fill="#0F172A" font-size="11" font-weight="400">level*</text>
+<text x="342" y="319" text-anchor="end" fill="#64748B" font-size="10">SMALLINT</text>
+<text x="94" y="339" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="342" y="339" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="359" fill="#94A3B8" font-size="10" font-style="italic">... 其余 3 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="390" width="290" height="190" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="390" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="424" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="408" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_role</text>
+<text x="70" y="424" fill="#E2E8F0" font-size="11">角色权限表 (FR-M1-02)</text>
+<rect x="67" y="436" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="446.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="447" fill="#0F172A" font-size="11" font-weight="600">role_id*</text>
+<text x="342" y="447" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="456" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="466.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="467" fill="#0F172A" font-size="11" font-weight="400">role_code*</text>
+<text x="342" y="467" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="94" y="487" fill="#0F172A" font-size="11" font-weight="400">role_name*</text>
+<text x="342" y="487" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="507" fill="#0F172A" font-size="11" font-weight="400">description</text>
+<text x="342" y="507" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="94" y="527" fill="#0F172A" font-size="11" font-weight="400">permissions</text>
+<text x="342" y="527" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="94" y="547" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="342" y="547" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="567" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="598" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="598" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="632" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="616" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_user</text>
+<text x="70" y="632" fill="#E2E8F0" font-size="11">用户表 (FR-M1-01)</text>
+<rect x="67" y="644" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="654.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="655" fill="#0F172A" font-size="11" font-weight="600">user_id*</text>
+<text x="342" y="655" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="664" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="674.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="675" fill="#0F172A" font-size="11" font-weight="600">role_id*</text>
+<text x="342" y="675" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="684" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="694.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="695" fill="#0F172A" font-size="11" font-weight="600">dept_id</text>
+<text x="342" y="695" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="704" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="714.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="715" fill="#0F172A" font-size="11" font-weight="400">username*</text>
+<text x="342" y="715" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="735" fill="#0F172A" font-size="11" font-weight="400">real_name*</text>
+<text x="342" y="735" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<rect x="67" y="744" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="754.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="755" fill="#0F172A" font-size="11" font-weight="400">email</text>
+<text x="342" y="755" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="94" y="775" fill="#0F172A" font-size="11" font-weight="400">password_hash*</text>
+<text x="342" y="775" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="94" y="795" fill="#0F172A" font-size="11" font-weight="400">salt*</text>
+<text x="342" y="795" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="815" fill="#0F172A" font-size="11" font-weight="400">role_code*</text>
+<text x="342" y="815" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="94" y="835" fill="#94A3B8" font-size="10" font-style="italic">... 其余 8 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="866" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="866" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="900" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="884" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_company</text>
+<text x="70" y="900" fill="#E2E8F0" font-size="11">会计主体与账套表 (FR-M1-02)</text>
+<rect x="67" y="912" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="922.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="923" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="342" y="923" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="932" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="942.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="943" fill="#0F172A" font-size="11" font-weight="400">company_code*</text>
+<text x="342" y="943" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="963" fill="#0F172A" font-size="11" font-weight="400">company_name*</text>
+<text x="342" y="963" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="94" y="983" fill="#0F172A" font-size="11" font-weight="400">stock_code</text>
+<text x="342" y="983" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="94" y="1003" fill="#0F172A" font-size="11" font-weight="400">industry_code*</text>
+<text x="342" y="1003" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1023" fill="#0F172A" font-size="11" font-weight="400">base_currency*</text>
+<text x="342" y="1023" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="94" y="1043" fill="#0F172A" font-size="11" font-weight="400">is_demo*</text>
+<text x="342" y="1043" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="1063" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="342" y="1063" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="1083" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="1114" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="1114" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="1148" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="1132" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_data_permission</text>
+<text x="70" y="1148" fill="#E2E8F0" font-size="11">数据源权限与脱敏策略表 (FR-M1-05)</text>
+<rect x="67" y="1160" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="1170.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="1171" fill="#0F172A" font-size="11" font-weight="600">perm_id*</text>
+<text x="342" y="1171" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1180" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1190.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1191" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="342" y="1191" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1200" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1210.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1211" fill="#0F172A" font-size="11" font-weight="600">source_id</text>
+<text x="342" y="1211" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1220" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1230.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1231" fill="#0F172A" font-size="11" font-weight="600">dept_id</text>
+<text x="342" y="1231" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1240" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1250.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1251" fill="#0F172A" font-size="11" font-weight="600">updated_by</text>
+<text x="342" y="1251" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="94" y="1271" fill="#0F172A" font-size="11" font-weight="400">role_code*</text>
+<text x="342" y="1271" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="94" y="1291" fill="#0F172A" font-size="11" font-weight="400">field_name*</text>
+<text x="342" y="1291" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="1311" fill="#0F172A" font-size="11" font-weight="400">mask_rule*</text>
+<text x="342" y="1311" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="1331" fill="#0F172A" font-size="11" font-weight="400">access_scope*</text>
+<text x="342" y="1331" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1351" fill="#94A3B8" font-size="10" font-style="italic">... 其余 3 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="1382" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1B3A6B" stroke-width="1.4"/>
+<rect x="60" y="1382" width="290" height="42" rx="6" fill="#1B3A6B"/>
+<rect x="60" y="1416" width="290" height="8" fill="#1B3A6B"/>
+<text x="70" y="1400" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_audit_log</text>
+<text x="70" y="1416" fill="#E2E8F0" font-size="11">操作审计日志表 (FR-M1-04)</text>
+<rect x="67" y="1428" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="1438.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="1439" fill="#0F172A" font-size="11" font-weight="600">log_id*</text>
+<text x="342" y="1439" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1448" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1458.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1459" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="342" y="1459" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="94" y="1479" fill="#0F172A" font-size="11" font-weight="400">operator_name*</text>
+<text x="342" y="1479" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="1499" fill="#0F172A" font-size="11" font-weight="400">module_code*</text>
+<text x="342" y="1499" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1519" fill="#0F172A" font-size="11" font-weight="400">action_type*</text>
+<text x="342" y="1519" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1539" fill="#0F172A" font-size="11" font-weight="400">target_type</text>
+<text x="342" y="1539" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1559" fill="#0F172A" font-size="11" font-weight="400">target_id</text>
+<text x="342" y="1559" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="94" y="1579" fill="#0F172A" font-size="11" font-weight="400">target_name</text>
+<text x="342" y="1579" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="94" y="1599" fill="#0F172A" font-size="11" font-weight="400">prompt_summary</text>
+<text x="342" y="1599" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="94" y="1619" fill="#94A3B8" font-size="10" font-style="italic">... 其余 8 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="162" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1F618D" stroke-width="1.4"/>
+<rect x="445" y="162" width="290" height="42" rx="6" fill="#1F618D"/>
+<rect x="445" y="196" width="290" height="8" fill="#1F618D"/>
+<text x="455" y="180" fill="#FFFFFF" font-size="12.5" font-weight="700">data_source</text>
+<text x="455" y="196" fill="#E2E8F0" font-size="11">数据源配置表 (FR-M2-01)</text>
+<rect x="452" y="208" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="463" y="218.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="479" y="219" fill="#0F172A" font-size="11" font-weight="600">source_id*</text>
+<text x="727" y="219" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="228" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="238.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="239" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="727" y="239" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="248" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="258.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="259" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="727" y="259" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="268" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="463" y="278.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="479" y="279" fill="#0F172A" font-size="11" font-weight="400">source_code*</text>
+<text x="727" y="279" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="299" fill="#0F172A" font-size="11" font-weight="400">source_name*</text>
+<text x="727" y="299" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="479" y="319" fill="#0F172A" font-size="11" font-weight="400">source_type*</text>
+<text x="727" y="319" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="339" fill="#0F172A" font-size="11" font-weight="400">conn_config*</text>
+<text x="727" y="339" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="479" y="359" fill="#0F172A" font-size="11" font-weight="400">extract_freq</text>
+<text x="727" y="359" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="379" fill="#0F172A" font-size="11" font-weight="400">retry_times*</text>
+<text x="727" y="379" text-anchor="end" fill="#64748B" font-size="10">SMALLINT</text>
+<text x="479" y="399" fill="#94A3B8" font-size="10" font-style="italic">... 其余 9 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="430" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1F618D" stroke-width="1.4"/>
+<rect x="445" y="430" width="290" height="42" rx="6" fill="#1F618D"/>
+<rect x="445" y="464" width="290" height="8" fill="#1F618D"/>
+<text x="455" y="448" fill="#FFFFFF" font-size="12.5" font-weight="700">etl_batch</text>
+<text x="455" y="464" fill="#E2E8F0" font-size="11">数据抽取与归档批次表 (FR-M2-02)</text>
+<rect x="452" y="476" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="463" y="486.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="479" y="487" fill="#0F172A" font-size="11" font-weight="600">batch_id*</text>
+<text x="727" y="487" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="496" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="506.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="507" fill="#0F172A" font-size="11" font-weight="600">source_id*</text>
+<text x="727" y="507" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="516" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="526.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="527" fill="#0F172A" font-size="11" font-weight="600">trigger_user_id</text>
+<text x="727" y="527" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="536" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="546.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="547" fill="#0F172A" font-size="11" font-weight="600">upstream_batch_id</text>
+<text x="727" y="547" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="556" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="463" y="566.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="479" y="567" fill="#0F172A" font-size="11" font-weight="400">batch_no*</text>
+<text x="727" y="567" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="587" fill="#0F172A" font-size="11" font-weight="400">trigger_type*</text>
+<text x="727" y="587" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="479" y="607" fill="#0F172A" font-size="11" font-weight="400">total_rows*</text>
+<text x="727" y="607" text-anchor="end" fill="#64748B" font-size="10">INT</text>
+<text x="479" y="627" fill="#0F172A" font-size="11" font-weight="400">success_rows*</text>
+<text x="727" y="627" text-anchor="end" fill="#64748B" font-size="10">INT</text>
+<text x="479" y="647" fill="#0F172A" font-size="11" font-weight="400">error_rows*</text>
+<text x="727" y="647" text-anchor="end" fill="#64748B" font-size="10">INT</text>
+<text x="479" y="667" fill="#94A3B8" font-size="10" font-style="italic">... 其余 11 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="698" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1F618D" stroke-width="1.4"/>
+<rect x="445" y="698" width="290" height="42" rx="6" fill="#1F618D"/>
+<rect x="445" y="732" width="290" height="8" fill="#1F618D"/>
+<text x="455" y="716" fill="#FFFFFF" font-size="12.5" font-weight="700">etl_quality_issue</text>
+<text x="455" y="732" fill="#E2E8F0" font-size="11">数据质量问题明细表 (FR-M2-03)</text>
+<rect x="452" y="744" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="463" y="754.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="479" y="755" fill="#0F172A" font-size="11" font-weight="600">issue_id*</text>
+<text x="727" y="755" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="764" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="774.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="775" fill="#0F172A" font-size="11" font-weight="600">batch_id*</text>
+<text x="727" y="775" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="784" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="794.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="795" fill="#0F172A" font-size="11" font-weight="600">handler_id</text>
+<text x="727" y="795" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="479" y="815" fill="#0F172A" font-size="11" font-weight="400">row_no*</text>
+<text x="727" y="815" text-anchor="end" fill="#64748B" font-size="10">INT</text>
+<text x="479" y="835" fill="#0F172A" font-size="11" font-weight="400">account_name</text>
+<text x="727" y="835" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="479" y="855" fill="#0F172A" font-size="11" font-weight="400">raw_payload</text>
+<text x="727" y="855" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="479" y="875" fill="#0F172A" font-size="11" font-weight="400">issue_type*</text>
+<text x="727" y="875" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="895" fill="#0F172A" font-size="11" font-weight="400">issue_desc*</text>
+<text x="727" y="895" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="479" y="915" fill="#0F172A" font-size="11" font-weight="400">severity*</text>
+<text x="727" y="915" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="479" y="935" fill="#94A3B8" font-size="10" font-style="italic">... 其余 3 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="162" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#5B2C6F" stroke-width="1.4"/>
+<rect x="830" y="162" width="290" height="42" rx="6" fill="#5B2C6F"/>
+<rect x="830" y="196" width="290" height="8" fill="#5B2C6F"/>
+<text x="840" y="180" fill="#FFFFFF" font-size="12.5" font-weight="700">ai_llm_config</text>
+<text x="840" y="196" fill="#E2E8F0" font-size="11">大模型服务配置表 (FR-M3-05)</text>
+<rect x="837" y="208" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="218.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="219" fill="#0F172A" font-size="11" font-weight="600">llm_id*</text>
+<text x="1112" y="219" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="228" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="238.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="239" fill="#0F172A" font-size="11" font-weight="600">fallback_llm_id</text>
+<text x="1112" y="239" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="248" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="258.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="259" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="259" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="864" y="279" fill="#0F172A" font-size="11" font-weight="400">provider_code*</text>
+<text x="1112" y="279" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="299" fill="#0F172A" font-size="11" font-weight="400">provider_name*</text>
+<text x="1112" y="299" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="319" fill="#0F172A" font-size="11" font-weight="400">model_name*</text>
+<text x="1112" y="319" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="339" fill="#0F172A" font-size="11" font-weight="400">api_endpoint</text>
+<text x="1112" y="339" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="864" y="359" fill="#0F172A" font-size="11" font-weight="400">api_key_enc</text>
+<text x="1112" y="359" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(512)</text>
+<text x="864" y="379" fill="#0F172A" font-size="11" font-weight="400">is_primary*</text>
+<text x="1112" y="379" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="864" y="399" fill="#94A3B8" font-size="10" font-style="italic">... 其余 5 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="430" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#5B2C6F" stroke-width="1.4"/>
+<rect x="830" y="430" width="290" height="42" rx="6" fill="#5B2C6F"/>
+<rect x="830" y="464" width="290" height="8" fill="#5B2C6F"/>
+<text x="840" y="448" fill="#FFFFFF" font-size="12.5" font-weight="700">ai_knowledge_base</text>
+<text x="840" y="464" fill="#E2E8F0" font-size="11">领域知识库与文档表 (FR-M3-03)</text>
+<rect x="837" y="476" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="486.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="487" fill="#0F172A" font-size="11" font-weight="600">kb_id*</text>
+<text x="1112" y="487" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="496" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="506.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="507" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="507" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="516" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="848" y="526.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="864" y="527" fill="#0F172A" font-size="11" font-weight="400">kb_code*</text>
+<text x="1112" y="527" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="547" fill="#0F172A" font-size="11" font-weight="400">kb_name*</text>
+<text x="1112" y="547" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="567" fill="#0F172A" font-size="11" font-weight="400">doc_title*</text>
+<text x="1112" y="567" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="864" y="587" fill="#0F172A" font-size="11" font-weight="400">doc_file_name</text>
+<text x="1112" y="587" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="864" y="607" fill="#0F172A" font-size="11" font-weight="400">doc_content</text>
+<text x="1112" y="607" text-anchor="end" fill="#64748B" font-size="10">LONGTEXT</text>
+<text x="864" y="627" fill="#0F172A" font-size="11" font-weight="400">top_k*</text>
+<text x="1112" y="627" text-anchor="end" fill="#64748B" font-size="10">SMALLINT</text>
+<text x="864" y="647" fill="#0F172A" font-size="11" font-weight="400">index_status*</text>
+<text x="1112" y="647" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="864" y="667" fill="#94A3B8" font-size="10" font-style="italic">... 其余 5 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="698" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#5B2C6F" stroke-width="1.4"/>
+<rect x="830" y="698" width="290" height="42" rx="6" fill="#5B2C6F"/>
+<rect x="830" y="732" width="290" height="8" fill="#5B2C6F"/>
+<text x="840" y="716" fill="#FFFFFF" font-size="12.5" font-weight="700">ai_agent</text>
+<text x="840" y="732" fill="#E2E8F0" font-size="11">AI智能体表 (FR-M3-01)</text>
+<rect x="837" y="744" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="754.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="755" fill="#0F172A" font-size="11" font-weight="600">agent_id*</text>
+<text x="1112" y="755" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="764" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="774.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="775" fill="#0F172A" font-size="11" font-weight="600">llm_id</text>
+<text x="1112" y="775" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="784" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="794.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="795" fill="#0F172A" font-size="11" font-weight="600">kb_id</text>
+<text x="1112" y="795" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="804" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="814.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="815" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="815" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="824" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="848" y="834.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="864" y="835" fill="#0F172A" font-size="11" font-weight="400">agent_code*</text>
+<text x="1112" y="835" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="855" fill="#0F172A" font-size="11" font-weight="400">agent_name*</text>
+<text x="1112" y="855" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="875" fill="#0F172A" font-size="11" font-weight="400">agent_type*</text>
+<text x="1112" y="875" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="895" fill="#0F172A" font-size="11" font-weight="400">model_provider</text>
+<text x="1112" y="895" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="915" fill="#0F172A" font-size="11" font-weight="400">model_name</text>
+<text x="1112" y="915" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="935" fill="#94A3B8" font-size="10" font-style="italic">... 其余 8 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="966" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#5B2C6F" stroke-width="1.4"/>
+<rect x="830" y="966" width="290" height="42" rx="6" fill="#5B2C6F"/>
+<rect x="830" y="1000" width="290" height="8" fill="#5B2C6F"/>
+<text x="840" y="984" fill="#FFFFFF" font-size="12.5" font-weight="700">agent_workflow</text>
+<text x="840" y="1000" fill="#E2E8F0" font-size="11">智能体编排工作流表 (FR-M3-02)</text>
+<rect x="837" y="1012" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="1022.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="1023" fill="#0F172A" font-size="11" font-weight="600">workflow_id*</text>
+<text x="1112" y="1023" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1032" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1042.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1043" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="1043" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1052" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="848" y="1062.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="864" y="1063" fill="#0F172A" font-size="11" font-weight="400">workflow_code*</text>
+<text x="1112" y="1063" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="1083" fill="#0F172A" font-size="11" font-weight="400">workflow_name*</text>
+<text x="1112" y="1083" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="864" y="1103" fill="#0F172A" font-size="11" font-weight="400">trigger_mode*</text>
+<text x="1112" y="1103" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="1123" fill="#0F172A" font-size="11" font-weight="400">dag_nodes*</text>
+<text x="1112" y="1123" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="864" y="1143" fill="#0F172A" font-size="11" font-weight="400">dag_edges*</text>
+<text x="1112" y="1143" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="864" y="1163" fill="#0F172A" font-size="11" font-weight="400">is_acyclic_verified*</text>
+<text x="1112" y="1163" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="864" y="1183" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="1112" y="1183" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="864" y="1203" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="1234" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#5B2C6F" stroke-width="1.4"/>
+<rect x="830" y="1234" width="290" height="42" rx="6" fill="#5B2C6F"/>
+<rect x="830" y="1268" width="290" height="8" fill="#5B2C6F"/>
+<text x="840" y="1252" fill="#FFFFFF" font-size="12.5" font-weight="700">agent_task</text>
+<text x="840" y="1268" fill="#E2E8F0" font-size="11">智能体任务执行日志表 (FR-M3-04)</text>
+<rect x="837" y="1280" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="1290.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="1291" fill="#0F172A" font-size="11" font-weight="600">task_id*</text>
+<text x="1112" y="1291" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1300" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1310.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1311" fill="#0F172A" font-size="11" font-weight="600">agent_id*</text>
+<text x="1112" y="1311" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1320" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1330.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1331" fill="#0F172A" font-size="11" font-weight="600">workflow_id</text>
+<text x="1112" y="1331" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1340" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1350.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1351" fill="#0F172A" font-size="11" font-weight="600">parent_task_id</text>
+<text x="1112" y="1351" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1360" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1370.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1371" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="1371" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1380" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="848" y="1390.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="864" y="1391" fill="#0F172A" font-size="11" font-weight="400">task_no*</text>
+<text x="1112" y="1391" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="1411" fill="#0F172A" font-size="11" font-weight="400">agent_version</text>
+<text x="1112" y="1411" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="864" y="1431" fill="#0F172A" font-size="11" font-weight="400">input_summary</text>
+<text x="1112" y="1431" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="864" y="1451" fill="#0F172A" font-size="11" font-weight="400">output_summary</text>
+<text x="1112" y="1451" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="864" y="1471" fill="#94A3B8" font-size="10" font-style="italic">... 其余 7 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="162" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="162" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="196" width="290" height="8" fill="#117864"/>
+<text x="1225" y="180" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_account</text>
+<text x="1225" y="196" fill="#E2E8F0" font-size="11">会计科目表 (FR-M4-01)</text>
+<rect x="1222" y="208" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="218.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="219" fill="#0F172A" font-size="11" font-weight="600">account_id*</text>
+<text x="1497" y="219" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="228" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1233" y="238.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1249" y="239" fill="#0F172A" font-size="11" font-weight="400">account_code*</text>
+<text x="1497" y="239" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="259" fill="#0F172A" font-size="11" font-weight="400">account_name*</text>
+<text x="1497" y="259" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1249" y="279" fill="#0F172A" font-size="11" font-weight="400">std_code</text>
+<text x="1497" y="279" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="299" fill="#0F172A" font-size="11" font-weight="400">category</text>
+<text x="1497" y="299" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="319" fill="#0F172A" font-size="11" font-weight="400">direction*</text>
+<text x="1497" y="319" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="339" fill="#0F172A" font-size="11" font-weight="400">is_leaf*</text>
+<text x="1497" y="339" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="359" fill="#0F172A" font-size="11" font-weight="400">parent_code</text>
+<text x="1497" y="359" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="379" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="1497" y="379" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="399" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="430" width="290" height="210" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="430" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="464" width="290" height="8" fill="#117864"/>
+<text x="1225" y="448" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_stmt_template</text>
+<text x="1225" y="464" fill="#E2E8F0" font-size="11">财务报表模板表 (FR-M4-01)</text>
+<rect x="1222" y="476" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="486.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="487" fill="#0F172A" font-size="11" font-weight="600">template_id*</text>
+<text x="1497" y="487" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="496" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="506.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="507" fill="#0F172A" font-size="11" font-weight="600">created_by</text>
+<text x="1497" y="507" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="516" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1233" y="526.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1249" y="527" fill="#0F172A" font-size="11" font-weight="400">template_code*</text>
+<text x="1497" y="527" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="547" fill="#0F172A" font-size="11" font-weight="400">template_name*</text>
+<text x="1497" y="547" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1249" y="567" fill="#0F172A" font-size="11" font-weight="400">stmt_type*</text>
+<text x="1497" y="567" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="587" fill="#0F172A" font-size="11" font-weight="400">version*</text>
+<text x="1497" y="587" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1249" y="607" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="1497" y="607" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="627" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="658" width="290" height="190" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="658" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="692" width="290" height="8" fill="#117864"/>
+<text x="1225" y="676" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_account_mapping</text>
+<text x="1225" y="692" fill="#E2E8F0" font-size="11">报表科目映射表 (FR-M4-01)</text>
+<rect x="1222" y="704" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="714.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="715" fill="#0F172A" font-size="11" font-weight="600">mapping_id*</text>
+<text x="1497" y="715" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="724" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="734.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="735" fill="#0F172A" font-size="11" font-weight="600">template_id*</text>
+<text x="1497" y="735" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="744" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="754.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="755" fill="#0F172A" font-size="11" font-weight="600">std_account_id*</text>
+<text x="1497" y="755" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="775" fill="#0F172A" font-size="11" font-weight="400">source_account_name*</text>
+<text x="1497" y="775" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1249" y="795" fill="#0F172A" font-size="11" font-weight="400">std_code*</text>
+<text x="1497" y="795" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="815" fill="#0F172A" font-size="11" font-weight="400">map_status*</text>
+<text x="1497" y="815" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="835" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="866" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="866" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="900" width="290" height="8" fill="#117864"/>
+<text x="1225" y="884" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_statement_header</text>
+<text x="1225" y="900" fill="#E2E8F0" font-size="11">财务报表版本头表 (FR-M4-02)</text>
+<rect x="1222" y="912" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="922.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="923" fill="#0F172A" font-size="11" font-weight="600">header_id*</text>
+<text x="1497" y="923" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="932" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="942.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="943" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="1497" y="943" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="952" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="962.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="963" fill="#0F172A" font-size="11" font-weight="600">template_id</text>
+<text x="1497" y="963" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="972" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="982.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="983" fill="#0F172A" font-size="11" font-weight="600">batch_id</text>
+<text x="1497" y="983" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="992" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1002.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1003" fill="#0F172A" font-size="11" font-weight="600">reviewer_id</text>
+<text x="1497" y="1003" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1012" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1022.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1023" fill="#0F172A" font-size="11" font-weight="600">created_by</text>
+<text x="1497" y="1023" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="1043" fill="#0F172A" font-size="11" font-weight="400">stmt_type*</text>
+<text x="1497" y="1043" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="1063" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="1497" y="1063" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="1249" y="1083" fill="#0F172A" font-size="11" font-weight="400">version*</text>
+<text x="1497" y="1083" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1249" y="1103" fill="#94A3B8" font-size="10" font-style="italic">... 其余 12 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="1134" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="1134" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="1168" width="290" height="8" fill="#117864"/>
+<text x="1225" y="1152" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_statement</text>
+<text x="1225" y="1168" fill="#E2E8F0" font-size="11">财务报表明细表 (FR-M4-02)</text>
+<rect x="1222" y="1180" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="1190.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="1191" fill="#0F172A" font-size="11" font-weight="600">stmt_id*</text>
+<text x="1497" y="1191" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1200" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1210.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1211" fill="#0F172A" font-size="11" font-weight="600">header_id*</text>
+<text x="1497" y="1211" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1220" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1230.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1231" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="1497" y="1231" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1240" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1250.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1251" fill="#0F172A" font-size="11" font-weight="600">account_id</text>
+<text x="1497" y="1251" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="1271" fill="#0F172A" font-size="11" font-weight="400">stmt_type*</text>
+<text x="1497" y="1271" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="1291" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="1497" y="1291" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="1249" y="1311" fill="#0F172A" font-size="11" font-weight="400">account_code*</text>
+<text x="1497" y="1311" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="1331" fill="#0F172A" font-size="11" font-weight="400">account_name*</text>
+<text x="1497" y="1331" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1249" y="1351" fill="#0F172A" font-size="11" font-weight="400">amount*</text>
+<text x="1497" y="1351" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(18,2)</text>
+<text x="1249" y="1371" fill="#94A3B8" font-size="10" font-style="italic">... 其余 8 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="1402" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#117864" stroke-width="1.4"/>
+<rect x="1215" y="1402" width="290" height="42" rx="6" fill="#117864"/>
+<rect x="1215" y="1436" width="290" height="8" fill="#117864"/>
+<text x="1225" y="1420" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_reconciliation</text>
+<text x="1225" y="1436" fill="#E2E8F0" font-size="11">三大报表勾稽校验表 (FR-M4-03)</text>
+<rect x="1222" y="1448" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="1458.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="1459" fill="#0F172A" font-size="11" font-weight="600">recon_id*</text>
+<text x="1497" y="1459" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1468" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1478.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1479" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="1497" y="1479" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1488" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1498.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1499" fill="#0F172A" font-size="11" font-weight="600">header_id*</text>
+<text x="1497" y="1499" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1508" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1518.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1519" fill="#0F172A" font-size="11" font-weight="600">reviewer_id</text>
+<text x="1497" y="1519" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="1539" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="1497" y="1539" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="1249" y="1559" fill="#0F172A" font-size="11" font-weight="400">rule_code*</text>
+<text x="1497" y="1559" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="1579" fill="#0F172A" font-size="11" font-weight="400">rule_name*</text>
+<text x="1497" y="1579" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1249" y="1599" fill="#0F172A" font-size="11" font-weight="400">left_value*</text>
+<text x="1497" y="1599" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(18,2)</text>
+<text x="1249" y="1619" fill="#0F172A" font-size="11" font-weight="400">right_value*</text>
+<text x="1497" y="1619" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(18,2)</text>
+<text x="1249" y="1639" fill="#94A3B8" font-size="10" font-style="italic">... 其余 6 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1600" y="162" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1E8449" stroke-width="1.4"/>
+<rect x="1600" y="162" width="290" height="42" rx="6" fill="#1E8449"/>
+<rect x="1600" y="196" width="290" height="8" fill="#1E8449"/>
+<text x="1610" y="180" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_indicator_def</text>
+<text x="1610" y="196" fill="#E2E8F0" font-size="11">财务指标定义与公式库表 (FR-M5-01)</text>
+<rect x="1607" y="208" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1618" y="218.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1634" y="219" fill="#0F172A" font-size="11" font-weight="600">ind_def_id*</text>
+<text x="1882" y="219" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="228" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="238.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="239" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1882" y="239" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="248" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1618" y="258.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1634" y="259" fill="#0F172A" font-size="11" font-weight="400">ind_code*</text>
+<text x="1882" y="259" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="279" fill="#0F172A" font-size="11" font-weight="400">ind_name*</text>
+<text x="1882" y="279" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1634" y="299" fill="#0F172A" font-size="11" font-weight="400">ind_category*</text>
+<text x="1882" y="299" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="319" fill="#0F172A" font-size="11" font-weight="400">formula_expr*</text>
+<text x="1882" y="319" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1634" y="339" fill="#0F172A" font-size="11" font-weight="400">formula_desc</text>
+<text x="1882" y="339" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1634" y="359" fill="#0F172A" font-size="11" font-weight="400">ref_accounts</text>
+<text x="1882" y="359" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="1634" y="379" fill="#0F172A" font-size="11" font-weight="400">unit*</text>
+<text x="1882" y="379" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1634" y="399" fill="#94A3B8" font-size="10" font-style="italic">... 其余 4 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1600" y="430" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#1E8449" stroke-width="1.4"/>
+<rect x="1600" y="430" width="290" height="42" rx="6" fill="#1E8449"/>
+<rect x="1600" y="464" width="290" height="8" fill="#1E8449"/>
+<text x="1610" y="448" fill="#FFFFFF" font-size="12.5" font-weight="700">fin_indicator</text>
+<text x="1610" y="464" fill="#E2E8F0" font-size="11">财务指标计算结果表 (FR-M5-02)</text>
+<rect x="1607" y="476" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1618" y="486.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1634" y="487" fill="#0F172A" font-size="11" font-weight="600">ind_id*</text>
+<text x="1882" y="487" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="496" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="506.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="507" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="1882" y="507" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="516" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="526.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="527" fill="#0F172A" font-size="11" font-weight="600">ind_def_id*</text>
+<text x="1882" y="527" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="536" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="546.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="547" fill="#0F172A" font-size="11" font-weight="600">source_stmt_id</text>
+<text x="1882" y="547" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="556" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="566.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="567" fill="#0F172A" font-size="11" font-weight="600">header_id</text>
+<text x="1882" y="567" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1634" y="587" fill="#0F172A" font-size="11" font-weight="400">ind_code*</text>
+<text x="1882" y="587" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="607" fill="#0F172A" font-size="11" font-weight="400">ind_name*</text>
+<text x="1882" y="607" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1634" y="627" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="1882" y="627" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="1634" y="647" fill="#0F172A" font-size="11" font-weight="400">value</text>
+<text x="1882" y="647" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(18,4)</text>
+<text x="1634" y="667" fill="#94A3B8" font-size="10" font-style="italic">... 其余 7 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="1800" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#B03A2E" stroke-width="1.4"/>
+<rect x="60" y="1800" width="290" height="42" rx="6" fill="#B03A2E"/>
+<rect x="60" y="1834" width="290" height="8" fill="#B03A2E"/>
+<text x="70" y="1818" fill="#FFFFFF" font-size="12.5" font-weight="700">risk_alert_rule</text>
+<text x="70" y="1834" fill="#E2E8F0" font-size="11">预警规则配置表 (FR-M6-01)</text>
+<rect x="67" y="1846" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="1856.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="1857" fill="#0F172A" font-size="11" font-weight="600">rule_id*</text>
+<text x="342" y="1857" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1866" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1876.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1877" fill="#0F172A" font-size="11" font-weight="600">owner_id</text>
+<text x="342" y="1877" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1886" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="1896.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="1897" fill="#0F172A" font-size="11" font-weight="600">created_by</text>
+<text x="342" y="1897" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="1906" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="1916.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="1917" fill="#0F172A" font-size="11" font-weight="400">rule_code*</text>
+<text x="342" y="1917" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1937" fill="#0F172A" font-size="11" font-weight="400">rule_name*</text>
+<text x="342" y="1937" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="94" y="1957" fill="#0F172A" font-size="11" font-weight="400">rule_category*</text>
+<text x="342" y="1957" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1977" fill="#0F172A" font-size="11" font-weight="400">ind_code</text>
+<text x="342" y="1977" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="1997" fill="#0F172A" font-size="11" font-weight="400">condition_expr*</text>
+<text x="342" y="1997" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="94" y="2017" fill="#0F172A" font-size="11" font-weight="400">alert_level*</text>
+<text x="342" y="2017" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="2037" fill="#94A3B8" font-size="10" font-style="italic">... 其余 4 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="2068" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#B03A2E" stroke-width="1.4"/>
+<rect x="60" y="2068" width="290" height="42" rx="6" fill="#B03A2E"/>
+<rect x="60" y="2102" width="290" height="8" fill="#B03A2E"/>
+<text x="70" y="2086" fill="#FFFFFF" font-size="12.5" font-weight="700">risk_alert</text>
+<text x="70" y="2102" fill="#E2E8F0" font-size="11">风险预警记录表 (FR-M6-02)</text>
+<rect x="67" y="2114" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="2124.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="2125" fill="#0F172A" font-size="11" font-weight="600">alert_id*</text>
+<text x="342" y="2125" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2134" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="2144.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="2145" fill="#0F172A" font-size="11" font-weight="600">rule_id*</text>
+<text x="342" y="2145" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2154" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="2164.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="2165" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="342" y="2165" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2174" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="2184.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="2185" fill="#0F172A" font-size="11" font-weight="600">owner_id</text>
+<text x="342" y="2185" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2194" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="2204.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="2205" fill="#0F172A" font-size="11" font-weight="600">confirmer_id</text>
+<text x="342" y="2205" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2214" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="78" y="2224.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="94" y="2225" fill="#0F172A" font-size="11" font-weight="400">alert_no*</text>
+<text x="342" y="2225" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="2245" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="342" y="2245" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="94" y="2265" fill="#0F172A" font-size="11" font-weight="400">ind_code</text>
+<text x="342" y="2265" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="94" y="2285" fill="#0F172A" font-size="11" font-weight="400">alert_level*</text>
+<text x="342" y="2285" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="94" y="2305" fill="#94A3B8" font-size="10" font-style="italic">... 其余 11 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="60" y="2336" width="290" height="210" rx="6" fill="#FFFFFF" stroke="#B03A2E" stroke-width="1.4"/>
+<rect x="60" y="2336" width="290" height="42" rx="6" fill="#B03A2E"/>
+<rect x="60" y="2370" width="290" height="8" fill="#B03A2E"/>
+<text x="70" y="2354" fill="#FFFFFF" font-size="12.5" font-weight="700">risk_score_record</text>
+<text x="70" y="2370" fill="#E2E8F0" font-size="11">财务风险综合评分记录表 (FR-M6-03)</text>
+<rect x="67" y="2382" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="78" y="2392.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="94" y="2393" fill="#0F172A" font-size="11" font-weight="600">score_id*</text>
+<text x="342" y="2393" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="67" y="2402" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="78" y="2412.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="94" y="2413" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="342" y="2413" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="94" y="2433" fill="#0F172A" font-size="11" font-weight="400">period*</text>
+<text x="342" y="2433" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="94" y="2453" fill="#0F172A" font-size="11" font-weight="400">total_score*</text>
+<text x="342" y="2453" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(5,2)</text>
+<text x="94" y="2473" fill="#0F172A" font-size="11" font-weight="400">risk_level*</text>
+<text x="342" y="2473" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="94" y="2493" fill="#0F172A" font-size="11" font-weight="400">dimension_detail*</text>
+<text x="342" y="2493" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="94" y="2513" fill="#0F172A" font-size="11" font-weight="400">formula_trace</text>
+<text x="342" y="2513" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="94" y="2533" fill="#94A3B8" font-size="10" font-style="italic">... 其余 1 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="1800" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#9C640C" stroke-width="1.4"/>
+<rect x="445" y="1800" width="290" height="42" rx="6" fill="#9C640C"/>
+<rect x="445" y="1834" width="290" height="8" fill="#9C640C"/>
+<text x="455" y="1818" fill="#FFFFFF" font-size="12.5" font-weight="700">qa_session</text>
+<text x="455" y="1834" fill="#E2E8F0" font-size="11">财务问答会话表 (FR-M7-04)</text>
+<rect x="452" y="1846" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="463" y="1856.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="479" y="1857" fill="#0F172A" font-size="11" font-weight="600">session_id*</text>
+<text x="727" y="1857" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="1866" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="1876.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="1877" fill="#0F172A" font-size="11" font-weight="600">user_id*</text>
+<text x="727" y="1877" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="1886" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="1896.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="1897" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="727" y="1897" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="1906" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="463" y="1916.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="479" y="1917" fill="#0F172A" font-size="11" font-weight="400">session_code*</text>
+<text x="727" y="1917" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="1937" fill="#0F172A" font-size="11" font-weight="400">period</text>
+<text x="727" y="1937" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(8)</text>
+<text x="479" y="1957" fill="#0F172A" font-size="11" font-weight="400">title*</text>
+<text x="727" y="1957" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="479" y="1977" fill="#0F172A" font-size="11" font-weight="400">context_summary</text>
+<text x="727" y="1977" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="479" y="1997" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="727" y="1997" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="479" y="2017" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="445" y="2048" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#9C640C" stroke-width="1.4"/>
+<rect x="445" y="2048" width="290" height="42" rx="6" fill="#9C640C"/>
+<rect x="445" y="2082" width="290" height="8" fill="#9C640C"/>
+<text x="455" y="2066" fill="#FFFFFF" font-size="12.5" font-weight="700">qa_message</text>
+<text x="455" y="2082" fill="#E2E8F0" font-size="11">财务问答消息与溯源审计表 (FR-M7-01)</text>
+<rect x="452" y="2094" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="463" y="2104.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="479" y="2105" fill="#0F172A" font-size="11" font-weight="600">msg_id*</text>
+<text x="727" y="2105" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="2114" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="2124.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="2125" fill="#0F172A" font-size="11" font-weight="600">session_id*</text>
+<text x="727" y="2125" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="2134" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="2144.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="2145" fill="#0F172A" font-size="11" font-weight="600">user_id*</text>
+<text x="727" y="2145" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="2154" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="2164.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="2165" fill="#0F172A" font-size="11" font-weight="600">agent_id</text>
+<text x="727" y="2165" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="2174" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="463" y="2184.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="479" y="2185" fill="#0F172A" font-size="11" font-weight="600">task_id</text>
+<text x="727" y="2185" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="452" y="2194" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="463" y="2204.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="479" y="2205" fill="#0F172A" font-size="11" font-weight="400">msg_code*</text>
+<text x="727" y="2205" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="2225" fill="#0F172A" font-size="11" font-weight="400">question_text*</text>
+<text x="727" y="2225" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="479" y="2245" fill="#0F172A" font-size="11" font-weight="400">intent_type</text>
+<text x="727" y="2245" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="479" y="2265" fill="#0F172A" font-size="11" font-weight="400">controlled_query_spec</text>
+<text x="727" y="2265" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="479" y="2285" fill="#94A3B8" font-size="10" font-style="italic">... 其余 9 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="830" y="1800" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#2E4053" stroke-width="1.4"/>
+<rect x="830" y="1800" width="290" height="42" rx="6" fill="#2E4053"/>
+<rect x="830" y="1834" width="290" height="8" fill="#2E4053"/>
+<text x="840" y="1818" fill="#FFFFFF" font-size="12.5" font-weight="700">peer_company</text>
+<text x="840" y="1834" fill="#E2E8F0" font-size="11">对标企业库表 (FR-M8-01)</text>
+<rect x="837" y="1846" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="848" y="1856.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="864" y="1857" fill="#0F172A" font-size="11" font-weight="600">peer_id*</text>
+<text x="1112" y="1857" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1866" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1876.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1877" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1112" y="1877" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1886" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="848" y="1896.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="864" y="1897" fill="#0F172A" font-size="11" font-weight="600">auditor_id</text>
+<text x="1112" y="1897" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="837" y="1906" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="848" y="1916.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="864" y="1917" fill="#0F172A" font-size="11" font-weight="400">company_code*</text>
+<text x="1112" y="1917" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="1937" fill="#0F172A" font-size="11" font-weight="400">company_name*</text>
+<text x="1112" y="1937" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="864" y="1957" fill="#0F172A" font-size="11" font-weight="400">industry_code*</text>
+<text x="1112" y="1957" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="864" y="1977" fill="#0F172A" font-size="11" font-weight="400">audit_status*</text>
+<text x="1112" y="1977" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="864" y="1997" fill="#0F172A" font-size="11" font-weight="400">fin_summary</text>
+<text x="1112" y="1997" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="864" y="2017" fill="#0F172A" font-size="11" font-weight="400">valuation_pe</text>
+<text x="1112" y="2017" text-anchor="end" fill="#64748B" font-size="10">DECIMAL(10,2)</text>
+<text x="864" y="2037" fill="#94A3B8" font-size="10" font-style="italic">... 其余 6 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="1800" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#7D3C98" stroke-width="1.4"/>
+<rect x="1215" y="1800" width="290" height="42" rx="6" fill="#7D3C98"/>
+<rect x="1215" y="1834" width="290" height="8" fill="#7D3C98"/>
+<text x="1225" y="1818" fill="#FFFFFF" font-size="12.5" font-weight="700">report_template</text>
+<text x="1225" y="1834" fill="#E2E8F0" font-size="11">报告模板表 (FR-M9-01)</text>
+<rect x="1222" y="1846" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="1856.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="1857" fill="#0F172A" font-size="11" font-weight="600">template_id*</text>
+<text x="1497" y="1857" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1866" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="1876.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="1877" fill="#0F172A" font-size="11" font-weight="600">operator_id</text>
+<text x="1497" y="1877" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="1886" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1233" y="1896.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1249" y="1897" fill="#0F172A" font-size="11" font-weight="400">template_code*</text>
+<text x="1497" y="1897" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<rect x="1222" y="1906" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1233" y="1916.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1249" y="1917" fill="#0F172A" font-size="11" font-weight="400">template_name*</text>
+<text x="1497" y="1917" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1249" y="1937" fill="#0F172A" font-size="11" font-weight="400">template_type*</text>
+<text x="1497" y="1937" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="1957" fill="#0F172A" font-size="11" font-weight="400">sections_config*</text>
+<text x="1497" y="1957" text-anchor="end" fill="#64748B" font-size="10">JSON</text>
+<text x="1249" y="1977" fill="#0F172A" font-size="11" font-weight="400">is_external_caliber*</text>
+<text x="1497" y="1977" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="1997" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="1497" y="1997" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="2017" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="2048" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#7D3C98" stroke-width="1.4"/>
+<rect x="1215" y="2048" width="290" height="42" rx="6" fill="#7D3C98"/>
+<rect x="1215" y="2082" width="290" height="8" fill="#7D3C98"/>
+<text x="1225" y="2066" fill="#FFFFFF" font-size="12.5" font-weight="700">report_doc</text>
+<text x="1225" y="2082" fill="#E2E8F0" font-size="11">分析报告表 (FR-M9-02)</text>
+<rect x="1222" y="2094" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="2104.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="2105" fill="#0F172A" font-size="11" font-weight="600">report_id*</text>
+<text x="1497" y="2105" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2114" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2124.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2125" fill="#0F172A" font-size="11" font-weight="600">company_id*</text>
+<text x="1497" y="2125" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2134" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2144.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2145" fill="#0F172A" font-size="11" font-weight="600">template_id</text>
+<text x="1497" y="2145" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2154" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2164.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2165" fill="#0F172A" font-size="11" font-weight="600">author_id</text>
+<text x="1497" y="2165" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2174" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2184.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2185" fill="#0F172A" font-size="11" font-weight="600">reviewer_id</text>
+<text x="1497" y="2185" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="2205" fill="#0F172A" font-size="11" font-weight="400">report_type*</text>
+<text x="1497" y="2205" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1249" y="2225" fill="#0F172A" font-size="11" font-weight="400">title*</text>
+<text x="1497" y="2225" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1249" y="2245" fill="#0F172A" font-size="11" font-weight="400">period</text>
+<text x="1497" y="2245" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1249" y="2265" fill="#0F172A" font-size="11" font-weight="400">scope_desc</text>
+<text x="1497" y="2265" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1249" y="2285" fill="#94A3B8" font-size="10" font-style="italic">... 其余 11 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1215" y="2316" width="290" height="210" rx="6" fill="#FFFFFF" stroke="#7D3C98" stroke-width="1.4"/>
+<rect x="1215" y="2316" width="290" height="42" rx="6" fill="#7D3C98"/>
+<rect x="1215" y="2350" width="290" height="8" fill="#7D3C98"/>
+<text x="1225" y="2334" fill="#FFFFFF" font-size="12.5" font-weight="700">report_review_log</text>
+<text x="1225" y="2350" fill="#E2E8F0" font-size="11">报告审核链留痕表 (FR-M9-05)</text>
+<rect x="1222" y="2362" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1233" y="2372.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1249" y="2373" fill="#0F172A" font-size="11" font-weight="600">review_id*</text>
+<text x="1497" y="2373" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2382" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2392.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2393" fill="#0F172A" font-size="11" font-weight="600">report_id*</text>
+<text x="1497" y="2393" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1222" y="2402" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1233" y="2412.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1249" y="2413" fill="#0F172A" font-size="11" font-weight="600">actor_id*</text>
+<text x="1497" y="2413" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1249" y="2433" fill="#0F172A" font-size="11" font-weight="400">action*</text>
+<text x="1497" y="2433" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1249" y="2453" fill="#0F172A" font-size="11" font-weight="400">from_status*</text>
+<text x="1497" y="2453" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="2473" fill="#0F172A" font-size="11" font-weight="400">to_status*</text>
+<text x="1497" y="2473" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1249" y="2493" fill="#0F172A" font-size="11" font-weight="400">review_note</text>
+<text x="1497" y="2493" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1249" y="2513" fill="#94A3B8" font-size="10" font-style="italic">... 其余 1 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1600" y="1800" width="290" height="250" rx="6" fill="#FFFFFF" stroke="#4D5656" stroke-width="1.4"/>
+<rect x="1600" y="1800" width="290" height="42" rx="6" fill="#4D5656"/>
+<rect x="1600" y="1834" width="290" height="8" fill="#4D5656"/>
+<text x="1610" y="1818" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_announcement</text>
+<text x="1610" y="1834" fill="#E2E8F0" font-size="11">公告与站内消息通知表 (FR-M10-02)</text>
+<rect x="1607" y="1846" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1618" y="1856.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1634" y="1857" fill="#0F172A" font-size="11" font-weight="600">notice_id*</text>
+<text x="1882" y="1857" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="1866" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="1876.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="1877" fill="#0F172A" font-size="11" font-weight="600">target_dept_id</text>
+<text x="1882" y="1877" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="1886" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="1896.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="1897" fill="#0F172A" font-size="11" font-weight="600">target_user_id</text>
+<text x="1882" y="1897" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="1906" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="1916.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="1917" fill="#0F172A" font-size="11" font-weight="600">publisher_id</text>
+<text x="1882" y="1917" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1634" y="1937" fill="#0F172A" font-size="11" font-weight="400">notice_type*</text>
+<text x="1882" y="1937" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="1957" fill="#0F172A" font-size="11" font-weight="400">title*</text>
+<text x="1882" y="1957" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1634" y="1977" fill="#0F172A" font-size="11" font-weight="400">content*</text>
+<text x="1882" y="1977" text-anchor="end" fill="#64748B" font-size="10">TEXT</text>
+<text x="1634" y="1997" fill="#0F172A" font-size="11" font-weight="400">target_scope*</text>
+<text x="1882" y="1997" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1634" y="2017" fill="#0F172A" font-size="11" font-weight="400">valid_from</text>
+<text x="1882" y="2017" text-anchor="end" fill="#64748B" font-size="10">DATE</text>
+<text x="1634" y="2037" fill="#94A3B8" font-size="10" font-style="italic">... 其余 5 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1600" y="2068" width="290" height="230" rx="6" fill="#FFFFFF" stroke="#4D5656" stroke-width="1.4"/>
+<rect x="1600" y="2068" width="290" height="42" rx="6" fill="#4D5656"/>
+<rect x="1600" y="2102" width="290" height="8" fill="#4D5656"/>
+<text x="1610" y="2086" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_param</text>
+<text x="1610" y="2102" fill="#E2E8F0" font-size="11">系统运行参数配置表 (FR-M10-03)</text>
+<rect x="1607" y="2114" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1618" y="2124.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1634" y="2125" fill="#0F172A" font-size="11" font-weight="600">param_id*</text>
+<text x="1882" y="2125" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="2134" width="22" height="14" rx="3" fill="#DBEAFE"/>
+<text x="1618" y="2144.5" text-anchor="middle" fill="#1E40AF" font-size="9" font-weight="700">FK</text>
+<text x="1634" y="2145" fill="#0F172A" font-size="11" font-weight="600">updated_by</text>
+<text x="1882" y="2145" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<rect x="1607" y="2154" width="22" height="14" rx="3" fill="#DCFCE7"/>
+<text x="1618" y="2164.5" text-anchor="middle" fill="#166534" font-size="9" font-weight="700">UQ</text>
+<text x="1634" y="2165" fill="#0F172A" font-size="11" font-weight="400">param_code*</text>
+<text x="1882" y="2165" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1634" y="2185" fill="#0F172A" font-size="11" font-weight="400">param_name*</text>
+<text x="1882" y="2185" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1634" y="2205" fill="#0F172A" font-size="11" font-weight="400">param_value*</text>
+<text x="1882" y="2205" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1634" y="2225" fill="#0F172A" font-size="11" font-weight="400">value_range</text>
+<text x="1882" y="2225" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(128)</text>
+<text x="1634" y="2245" fill="#0F172A" font-size="11" font-weight="400">unit</text>
+<text x="1882" y="2245" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(16)</text>
+<text x="1634" y="2265" fill="#0F172A" font-size="11" font-weight="400">description</text>
+<text x="1882" y="2265" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1634" y="2285" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+<g filter="url(#shadow)">
+<rect x="1600" y="2316" width="290" height="210" rx="6" fill="#FFFFFF" stroke="#4D5656" stroke-width="1.4"/>
+<rect x="1600" y="2316" width="290" height="42" rx="6" fill="#4D5656"/>
+<rect x="1600" y="2350" width="290" height="8" fill="#4D5656"/>
+<text x="1610" y="2334" fill="#FFFFFF" font-size="12.5" font-weight="700">sys_dict_item</text>
+<text x="1610" y="2350" fill="#E2E8F0" font-size="11">统一数据字典表 (FR-M10-04)</text>
+<rect x="1607" y="2362" width="22" height="14" rx="3" fill="#FEF3C7"/>
+<text x="1618" y="2372.5" text-anchor="middle" fill="#92400E" font-size="9" font-weight="700">PK</text>
+<text x="1634" y="2373" fill="#0F172A" font-size="11" font-weight="600">dict_id*</text>
+<text x="1882" y="2373" text-anchor="end" fill="#64748B" font-size="10">BIGINT</text>
+<text x="1634" y="2393" fill="#0F172A" font-size="11" font-weight="400">dict_type*</text>
+<text x="1882" y="2393" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="2413" fill="#0F172A" font-size="11" font-weight="400">item_code*</text>
+<text x="1882" y="2413" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(32)</text>
+<text x="1634" y="2433" fill="#0F172A" font-size="11" font-weight="400">item_name*</text>
+<text x="1882" y="2433" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(64)</text>
+<text x="1634" y="2453" fill="#0F172A" font-size="11" font-weight="400">sort_order*</text>
+<text x="1882" y="2453" text-anchor="end" fill="#64748B" font-size="10">INT</text>
+<text x="1634" y="2473" fill="#0F172A" font-size="11" font-weight="400">status*</text>
+<text x="1882" y="2473" text-anchor="end" fill="#64748B" font-size="10">TINYINT</text>
+<text x="1634" y="2493" fill="#0F172A" font-size="11" font-weight="400">remark</text>
+<text x="1882" y="2493" text-anchor="end" fill="#64748B" font-size="10">VARCHAR(255)</text>
+<text x="1634" y="2513" fill="#94A3B8" font-size="10" font-style="italic">... 其余 2 个审计/扩展字段（详见XLS）</text>
+</g>
+</svg>

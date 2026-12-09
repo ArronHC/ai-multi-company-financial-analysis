@@ -1,0 +1,38 @@
+# Dependencies & build artifacts
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime state & logs (local seeded DB is tracked in data/ai_fas_real.db)
+backend/.runtime/
+*.log
+*.tmp
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.xlsx
+~$*.xls
+
+# Local-only workspace archives, scratch & course reference templates
+.codex_work/
+archive_v1/
+templates/

@@ -1,0 +1,2371 @@
+{
+  "schema_version": "V2.0",
+  "generated_at": "2026-12-09 10:28:49",
+  "unit": "万元",
+  "currency": "CNY",
+  "source_name": "东方财富公开财报(沪深交易所法定披露)",
+  "company_count": 5,
+  "statement_count": 90,
+  "companies": [
+    {
+      "company_id": 1,
+      "company_code": "CATL",
+      "short_name": "宁德时代",
+      "company_name": "宁德时代新能源科技股份有限公司",
+      "stock_code": "300750.SZ",
+      "em_code": "SZ300750",
+      "exchange": "SZ",
+      "industry_code": "POWER_EQUIP",
+      "industry_name": "电力设备/动力电池",
+      "market_segment": "创业板",
+      "company_profile": "全球领先的新能源创新科技公司，主营动力电池系统、储能电池系统及电池材料回收业务。",
+      "is_demo": 0,
+      "is_watchlist": 1,
+      "data_provider": "eastmoney",
+      "periods": [
+        {
+          "period": "2022-12",
+          "report_date": "2022-12-31",
+          "report_type": "FY",
+          "report_label": "2022年报",
+          "disclosure_date": "2023-03-10",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "19104340.95",
+              "AR": "5796651.69",
+              "INV": "7666889.88",
+              "OTHER_CA": "1190702.86",
+              "CA_TOTAL": "38773485.70",
+              "FA": "8907083.47",
+              "INTANGIBLE": "953996.32",
+              "NCA_TOTAL": "21321749.49",
+              "ASSET_TOTAL": "60095235.19",
+              "ST_DEBT": "1441540.25",
+              "AP": "9453497.60",
+              "CONTRACT_LIAB": "2244478.53",
+              "CL_TOTAL": "29576141.93",
+              "LT_DEBT": "5909935.84",
+              "NCL_TOTAL": "12828177.06",
+              "LIAB_TOTAL": "42404318.99",
+              "CAPITAL": "244251.45",
+              "SURPLUS": "121430.29",
+              "RETAINED": "6324275.31",
+              "PARENT_EQUITY": "16448125.16",
+              "EQUITY_TOTAL": "17690916.20"
+            },
+            "2": {
+              "REV": "32859398.75",
+              "COGS": "26204960.92",
+              "SELL_EXP": "1109940.12",
+              "ADMIN_EXP": "697866.94",
+              "RND_EXP": "1551045.35",
+              "FIN_EXP": "-279998.58",
+              "OPEX": "3078853.83",
+              "INTEREST_EXP": "213237.54",
+              "OPER_PROFIT": "3682198.31",
+              "TOTAL_PROFIT": "3667285.62",
+              "TAX_EXP": "321571.27",
+              "NET_PROFIT": "3345714.35",
+              "PARENT_NET_PROFIT": "3072916.35"
+            },
+            "3": {
+              "OCF": "6120884.33",
+              "CAPEX": "4821526.81",
+              "ICF": "-6413984.13",
+              "FCF_FIN": "8226643.12"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2023-12",
+          "report_date": "2023-12-31",
+          "report_type": "FY",
+          "report_label": "2023年报",
+          "disclosure_date": "2024-03-16",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "26430651.50",
+              "AR": "6402053.30",
+              "INV": "4543389.00",
+              "OTHER_CA": "828602.50",
+              "CA_TOTAL": "44978800.20",
+              "FA": "11538796.00",
+              "INTANGIBLE": "1567587.60",
+              "NCA_TOTAL": "26738003.90",
+              "ASSET_TOTAL": "71716804.10",
+              "ST_DEBT": "1518101.20",
+              "AP": "11703877.40",
+              "CONTRACT_LIAB": "2398235.20",
+              "CL_TOTAL": "28700106.90",
+              "LT_DEBT": "8344898.20",
+              "NCL_TOTAL": "21028382.10",
+              "LIAB_TOTAL": "49728489.00",
+              "CAPITAL": "439904.10",
+              "SURPLUS": "219256.60",
+              "RETAINED": "10324462.60",
+              "PARENT_EQUITY": "19770805.20",
+              "EQUITY_TOTAL": "21988315.10"
+            },
+            "2": {
+              "REV": "40091704.50",
+              "COGS": "32398213.00",
+              "SELL_EXP": "304274.40",
+              "ADMIN_EXP": "846182.40",
+              "RND_EXP": "1835610.80",
+              "FIN_EXP": "-492769.70",
+              "OPEX": "2493297.90",
+              "INTEREST_EXP": "344651.60",
+              "OPER_PROFIT": "5371830.20",
+              "TOTAL_PROFIT": "5391405.30",
+              "TAX_EXP": "715301.90",
+              "NET_PROFIT": "4676103.40",
+              "PARENT_NET_PROFIT": "4412124.80"
+            },
+            "3": {
+              "OCF": "9282612.40",
+              "CAPEX": "3362489.70",
+              "ICF": "-2918776.40",
+              "FCF_FIN": "1471636.30"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2024-12",
+          "report_date": "2024-12-31",
+          "report_type": "FY",
+          "report_label": "2024年报",
+          "disclosure_date": "2025-03-15",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "30351199.30",
+              "AR": "6413551.00",
+              "INV": "5983553.30",
+              "OTHER_CA": "628646.50",
+              "CA_TOTAL": "51014208.90",
+              "FA": "11258905.30",
+              "INTANGIBLE": "1441980.40",
+              "NCA_TOTAL": "27651603.50",
+              "ASSET_TOTAL": "78665812.30",
+              "ST_DEBT": "1969628.20",
+              "AP": "13097740.80",
+              "CONTRACT_LIAB": "2783444.60",
+              "CL_TOTAL": "31717153.40",
+              "LT_DEBT": "8123845.60",
+              "NCL_TOTAL": "19603041.60",
+              "LIAB_TOTAL": "51320194.90",
+              "CAPITAL": "440346.60",
+              "SURPLUS": "219477.90",
+              "RETAINED": "12660154.10",
+              "PARENT_EQUITY": "24693003.30",
+              "EQUITY_TOTAL": "27345617.40"
+            },
+            "2": {
+              "REV": "36201255.40",
+              "COGS": "27351895.90",
+              "SELL_EXP": "356279.70",
+              "ADMIN_EXP": "968983.90",
+              "RND_EXP": "1860675.60",
+              "FIN_EXP": "-413191.80",
+              "OPEX": "2772747.40",
+              "INTEREST_EXP": "387907.60",
+              "OPER_PROFIT": "6405179.90",
+              "TOTAL_PROFIT": "6318203.90",
+              "TAX_EXP": "917524.50",
+              "NET_PROFIT": "5400679.40",
+              "PARENT_NET_PROFIT": "5074468.20"
+            },
+            "3": {
+              "OCF": "9699034.50",
+              "CAPEX": "3117994.30",
+              "ICF": "-4887531.10",
+              "FCF_FIN": "-1452423.60"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "-0.10",
+            "diff_liab_struct": "-0.10",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (千元法定披露单位舍入尾差 0.10 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 24.4448967369,
+            "XSJLL": 14.9184865009,
+            "ROEJQ": 24.13,
+            "ZCFZL": 65.2382444159,
+            "LD": 1.608410699934,
+            "SD": 1.419757158913,
+            "EPSJB": 11.58,
+            "TOTALOPERATEREVE": 362012554000,
+            "PARENTNETPROFIT": 50744682000
+          }
+        },
+        {
+          "period": "2025-09",
+          "report_date": "2025-09-30",
+          "report_type": "Q3",
+          "report_label": "2025三季报",
+          "disclosure_date": "2025-10-21",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "32424158.60",
+              "AR": "6648123.50",
+              "INV": "8021155.80",
+              "OTHER_CA": "1057855.00",
+              "CA_TOTAL": "57422813.70",
+              "FA": "12862270.20",
+              "INTANGIBLE": "1502538.80",
+              "NCA_TOTAL": "32185399.50",
+              "ASSET_TOTAL": "89608213.10",
+              "ST_DEBT": "1531446.30",
+              "AP": "13195847.70",
+              "CONTRACT_LIAB": "4067819.70",
+              "CL_TOTAL": "34094032.80",
+              "LT_DEBT": "7844192.50",
+              "NCL_TOTAL": "20812973.20",
+              "LIAB_TOTAL": "54907006.00",
+              "CAPITAL": "456285.40",
+              "SURPLUS": "227270.10",
+              "RETAINED": "15171504.90",
+              "PARENT_EQUITY": "31424797.60",
+              "EQUITY_TOTAL": "34701207.10"
+            },
+            "2": {
+              "REV": "28307198.70",
+              "COGS": "21142714.70",
+              "SELL_EXP": "240852.20",
+              "ADMIN_EXP": "823171.50",
+              "RND_EXP": "1506782.60",
+              "FIN_EXP": "-701578.60",
+              "OPEX": "1869227.70",
+              "INTEREST_EXP": "218347.70",
+              "OPER_PROFIT": "6055231.20",
+              "TOTAL_PROFIT": "6071240.20",
+              "TAX_EXP": "841553.50",
+              "NET_PROFIT": "5229686.60",
+              "PARENT_NET_PROFIT": "4903410.90"
+            },
+            "3": {
+              "OCF": "8066043.00",
+              "CAPEX": "3008778.00",
+              "ICF": "-5729149.00",
+              "FCF_FIN": "427653.90"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "-0.10",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.10",
+            "passed": true,
+            "note": "通过 (千元法定披露单位舍入尾差 0.10 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 25.3097598103,
+            "XSJLL": 18.4747585073,
+            "ROEJQ": 17.76,
+            "ZCFZL": 61.2745239532,
+            "LD": 1.684248209558,
+            "SD": 1.44898252987,
+            "EPSJB": 11.02,
+            "TOTALOPERATEREVE": 283071987000,
+            "PARENTNETPROFIT": 49034109000
+          }
+        },
+        {
+          "period": "2025-12",
+          "report_date": "2025-12-31",
+          "report_type": "FY",
+          "report_label": "2025年报",
+          "disclosure_date": "2026-03-10",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "33351292.70",
+              "AR": "7640326.40",
+              "INV": "9452623.90",
+              "OTHER_CA": "1237930.40",
+              "CA_TOTAL": "63848154.30",
+              "FA": "14640059.20",
+              "INTANGIBLE": "1526387.50",
+              "NCA_TOTAL": "33634600.10",
+              "ASSET_TOTAL": "97482754.40",
+              "ST_DEBT": "1293549.80",
+              "AP": "16032896.20",
+              "CONTRACT_LIAB": "4923337.70",
+              "CL_TOTAL": "39962598.80",
+              "LT_DEBT": "7823493.50",
+              "NCL_TOTAL": "20417523.20",
+              "LIAB_TOTAL": "60380122.00",
+              "CAPITAL": "456380.30",
+              "SURPLUS": "227494.70",
+              "RETAINED": "17462883.70",
+              "PARENT_EQUITY": "33710774.70",
+              "EQUITY_TOTAL": "37102632.40"
+            },
+            "2": {
+              "REV": "42370183.40",
+              "COGS": "31238329.70",
+              "SELL_EXP": "373511.80",
+              "ADMIN_EXP": "1166674.10",
+              "RND_EXP": "2214658.10",
+              "FIN_EXP": "-793986.30",
+              "OPEX": "2960857.70",
+              "INTEREST_EXP": "273401.70",
+              "OPER_PROFIT": "8951863.60",
+              "TOTAL_PROFIT": "8952654.50",
+              "TAX_EXP": "1274023.60",
+              "NET_PROFIT": "7678630.90",
+              "PARENT_NET_PROFIT": "7220128.20"
+            },
+            "3": {
+              "OCF": "13321998.20",
+              "CAPEX": "4234455.80",
+              "ICF": "-9447579.00",
+              "FCF_FIN": "-630954.30"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 26.2728475704,
+            "XSJLL": 18.1227228297,
+            "ROEJQ": 24.91,
+            "ZCFZL": 61.9392859503,
+            "LD": 1.59769775283,
+            "SD": 1.361160986357,
+            "EPSJB": 16.14,
+            "TOTALOPERATEREVE": 423701834000,
+            "PARENTNETPROFIT": 72201282000
+          }
+        },
+        {
+          "period": "2026-09",
+          "report_date": "2026-09-30",
+          "report_type": "Q3",
+          "report_label": "2026三季报",
+          "disclosure_date": "2026-10-21",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ300750",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ300750",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ300750"
+          },
+          "statements": {
+            "1": {
+              "CASH": "36981378.60",
+              "AR": "11291165.00",
+              "INV": "14476953.70",
+              "OTHER_CA": "2063055.40",
+              "CA_TOTAL": "76713130.90",
+              "FA": "18412594.70",
+              "INTANGIBLE": "1613168.30",
+              "NCA_TOTAL": "41604225.80",
+              "ASSET_TOTAL": "118317356.70",
+              "ST_DEBT": "3989757.90",
+              "AP": "18044168.30",
+              "CONTRACT_LIAB": "4066890.80",
+              "CL_TOTAL": "48917970.30",
+              "LT_DEBT": "7635482.30",
+              "NCL_TOTAL": "27077709.80",
+              "LIAB_TOTAL": "75995680.00",
+              "CAPITAL": "462725.00",
+              "SURPLUS": "230637.10",
+              "RETAINED": "20205285.70",
+              "PARENT_EQUITY": "38688099.00",
+              "EQUITY_TOTAL": "42321676.60"
+            },
+            "2": {
+              "REV": "44213742.40",
+              "COGS": "34169501.30",
+              "SELL_EXP": "337102.50",
+              "ADMIN_EXP": "931530.90",
+              "RND_EXP": "1851698.60",
+              "FIN_EXP": "-144690.50",
+              "OPEX": "2975641.50",
+              "INTEREST_EXP": "252877.90",
+              "OPER_PROFIT": "8093305.90",
+              "TOTAL_PROFIT": "8102800.40",
+              "TAX_EXP": "1152955.10",
+              "NET_PROFIT": "6949845.30",
+              "PARENT_NET_PROFIT": "6453006.30"
+            },
+            "3": {
+              "OCF": "6162548.70",
+              "CAPEX": "4216747.20",
+              "ICF": "-5742582.50",
+              "FCF_FIN": "3523995.20"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.10",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "-0.10",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (千元法定披露单位舍入尾差 0.10 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 22.7174641973,
+            "XSJLL": 15.7187447222,
+            "ROEJQ": 17.64,
+            "ZCFZL": 64.2303733954,
+            "LD": 1.568199384184,
+            "SD": 1.272255917781,
+            "EPSJB": 14.13,
+            "TOTALOPERATEREVE": 442137424000,
+            "PARENTNETPROFIT": 64530063000
+          }
+        }
+      ]
+    },
+    {
+      "company_id": 2,
+      "company_code": "BYD",
+      "short_name": "比亚迪",
+      "company_name": "比亚迪股份有限公司",
+      "stock_code": "002594.SZ",
+      "em_code": "SZ002594",
+      "exchange": "SZ",
+      "industry_code": "AUTOMOTIVE",
+      "industry_name": "汽车/新能源整车",
+      "market_segment": "深市主板",
+      "company_profile": "全球新能源汽车与垂直整合制造龙头，涵盖新能源乘用车、动力电池、汽车电子及轨道交通业务。",
+      "is_demo": 0,
+      "is_watchlist": 1,
+      "data_provider": "eastmoney",
+      "periods": [
+        {
+          "period": "2022-12",
+          "report_date": "2022-12-31",
+          "report_type": "FY",
+          "report_label": "2022年报",
+          "disclosure_date": "2023-03-29",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5147126.30",
+              "AR": "3882849.40",
+              "INV": "7910719.90",
+              "OTHER_CA": "1313620.10",
+              "CA_TOTAL": "24080350.70",
+              "FA": "13188036.90",
+              "INTANGIBLE": "2322349.70",
+              "NCA_TOTAL": "25305713.90",
+              "ASSET_TOTAL": "49386064.60",
+              "ST_DEBT": "515309.80",
+              "AP": "14043731.00",
+              "CONTRACT_LIAB": "3551657.10",
+              "CL_TOTAL": "33334456.10",
+              "LT_DEBT": "759359.60",
+              "NCL_TOTAL": "3912624.80",
+              "LIAB_TOTAL": "37247080.90",
+              "CAPITAL": "291114.30",
+              "SURPLUS": "683854.10",
+              "RETAINED": "4094323.20",
+              "PARENT_EQUITY": "11102929.90",
+              "EQUITY_TOTAL": "12138983.70"
+            },
+            "2": {
+              "REV": "42406063.50",
+              "COGS": "35181568.00",
+              "SELL_EXP": "1506067.60",
+              "ADMIN_EXP": "1000737.00",
+              "RND_EXP": "1865445.30",
+              "FIN_EXP": "-161795.70",
+              "OPEX": "4210454.20",
+              "INTEREST_EXP": "131635.00",
+              "OPER_PROFIT": "2154181.90",
+              "TOTAL_PROFIT": "2107972.90",
+              "TAX_EXP": "336662.50",
+              "NET_PROFIT": "1771310.40",
+              "PARENT_NET_PROFIT": "1662244.80"
+            },
+            "3": {
+              "OCF": "14083765.70",
+              "CAPEX": "9745686.20",
+              "ICF": "-12059599.70",
+              "FCF_FIN": "-1948868.30"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2023-12",
+          "report_date": "2023-12-31",
+          "report_type": "FY",
+          "report_label": "2023年报",
+          "disclosure_date": "2024-03-27",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "10909440.80",
+              "AR": "6186601.90",
+              "INV": "8767674.80",
+              "OTHER_CA": "1321480.20",
+              "CA_TOTAL": "30212144.60",
+              "FA": "23090382.00",
+              "INTANGIBLE": "3723626.10",
+              "NCA_TOTAL": "37742622.40",
+              "ASSET_TOTAL": "67954767.00",
+              "ST_DEBT": "1832321.60",
+              "AP": "19442981.70",
+              "CONTRACT_LIAB": "3469851.00",
+              "CL_TOTAL": "45366667.10",
+              "LT_DEBT": "1197513.90",
+              "NCL_TOTAL": "7541888.60",
+              "LIAB_TOTAL": "52908555.70",
+              "CAPITAL": "291114.30",
+              "SURPLUS": "737408.70",
+              "RETAINED": "6712397.20",
+              "PARENT_EQUITY": "13881006.50",
+              "EQUITY_TOTAL": "15046211.30"
+            },
+            "2": {
+              "REV": "60231535.40",
+              "COGS": "49039894.50",
+              "SELL_EXP": "1537080.00",
+              "ADMIN_EXP": "1346170.80",
+              "RND_EXP": "3957494.50",
+              "FIN_EXP": "-147489.40",
+              "OPEX": "6693255.90",
+              "INTEREST_EXP": "182760.50",
+              "OPER_PROFIT": "3810309.50",
+              "TOTAL_PROFIT": "3726863.70",
+              "TAX_EXP": "592456.70",
+              "NET_PROFIT": "3134407.00",
+              "PARENT_NET_PROFIT": "3004081.10"
+            },
+            "3": {
+              "OCF": "16972502.50",
+              "CAPEX": "12209350.90",
+              "ICF": "-12566364.40",
+              "FCF_FIN": "1281712.70"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2024-12",
+          "report_date": "2024-12-31",
+          "report_type": "FY",
+          "report_label": "2024年报",
+          "disclosure_date": "2025-03-25",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "10273873.40",
+              "AR": "6229898.80",
+              "INV": "11603623.70",
+              "OTHER_CA": "1772918.40",
+              "CA_TOTAL": "37057224.40",
+              "FA": "26228730.20",
+              "INTANGIBLE": "3842392.50",
+              "NCA_TOTAL": "41278361.10",
+              "ASSET_TOTAL": "78335585.50",
+              "ST_DEBT": "1210327.20",
+              "AP": "24164342.40",
+              "CONTRACT_LIAB": "4372958.50",
+              "CL_TOTAL": "49598517.60",
+              "LT_DEBT": "825778.60",
+              "NCL_TOTAL": "8868247.00",
+              "LIAB_TOTAL": "58466764.60",
+              "CAPITAL": "290926.60",
+              "SURPLUS": "737408.70",
+              "RETAINED": "9864779.40",
+              "PARENT_EQUITY": "18525110.40",
+              "EQUITY_TOTAL": "19868820.90"
+            },
+            "2": {
+              "REV": "77710245.50",
+              "COGS": "62604661.60",
+              "SELL_EXP": "2408531.70",
+              "ADMIN_EXP": "1864466.10",
+              "RND_EXP": "5319474.50",
+              "FIN_EXP": "121620.60",
+              "OPEX": "9714092.90",
+              "INTEREST_EXP": "209378.10",
+              "OPER_PROFIT": "5048604.70",
+              "TOTAL_PROFIT": "4968067.70",
+              "TAX_EXP": "809273.70",
+              "NET_PROFIT": "4158794.00",
+              "PARENT_NET_PROFIT": "4025434.60"
+            },
+            "3": {
+              "OCF": "13345387.30",
+              "CAPEX": "9735976.80",
+              "ICF": "-12908228.20",
+              "FCF_FIN": "-1026754.70"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 19.4383427858,
+            "XSJLL": 5.351667561,
+            "ROEJQ": 26.05,
+            "ZCFZL": 74.6362770213,
+            "LD": 0.747143789636,
+            "SD": 0.51319277131,
+            "EPSJB": 4.61,
+            "TOTALOPERATEREVE": 777102455000,
+            "PARENTNETPROFIT": 40254346000
+          }
+        },
+        {
+          "period": "2025-09",
+          "report_date": "2025-09-30",
+          "report_type": "Q3",
+          "report_label": "2025三季报",
+          "disclosure_date": "2025-10-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "11972509.70",
+              "AR": "3936411.80",
+              "INV": "15297330.60",
+              "OTHER_CA": "2836820.60",
+              "CA_TOTAL": "43019370.70",
+              "FA": "27603862.90",
+              "INTANGIBLE": "4132348.20",
+              "NCA_TOTAL": "47173138.40",
+              "ASSET_TOTAL": "90192509.10",
+              "ST_DEBT": "1529137.30",
+              "AP": "22279426.70",
+              "CONTRACT_LIAB": "6134963.60",
+              "CL_TOTAL": "49429243.80",
+              "LT_DEBT": "6119812.60",
+              "NCL_TOTAL": "14923425.80",
+              "LIAB_TOTAL": "64352669.60",
+              "CAPITAL": "911719.80",
+              "SURPLUS": "737408.70",
+              "RETAINED": "10718774.20",
+              "PARENT_EQUITY": "24551545.50",
+              "EQUITY_TOTAL": "25839839.50"
+            },
+            "2": {
+              "REV": "56626554.60",
+              "COGS": "46505365.20",
+              "SELL_EXP": "1850818.90",
+              "ADMIN_EXP": "1526811.20",
+              "RND_EXP": "4374844.70",
+              "FIN_EXP": "-293581.60",
+              "OPEX": "7458893.20",
+              "INTEREST_EXP": "173155.60",
+              "OPER_PROFIT": "2890563.90",
+              "TOTAL_PROFIT": "2865984.60",
+              "TAX_EXP": "442818.20",
+              "NET_PROFIT": "2423166.40",
+              "PARENT_NET_PROFIT": "2333317.30"
+            },
+            "3": {
+              "OCF": "4084549.80",
+              "CAPEX": "11493328.40",
+              "ICF": "-12757134.40",
+              "FCF_FIN": "10166270.60"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 17.873574459,
+            "XSJLL": 4.2792050781,
+            "ROEJQ": 10.83,
+            "ZCFZL": 71.3503485402,
+            "LD": 0.870322250408,
+            "SD": 0.56084289317,
+            "EPSJB": 2.56,
+            "TOTALOPERATEREVE": 566265546000,
+            "PARENTNETPROFIT": 23333173000
+          }
+        },
+        {
+          "period": "2025-12",
+          "report_date": "2025-12-31",
+          "report_type": "FY",
+          "report_label": "2025年报",
+          "disclosure_date": "2026-03-28",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "7542474.70",
+              "AR": "3700468.50",
+              "INV": "13842058.00",
+              "OTHER_CA": "3072347.50",
+              "CA_TOTAL": "37146755.80",
+              "FA": "29277592.90",
+              "INTANGIBLE": "4148522.90",
+              "NCA_TOTAL": "51226232.50",
+              "ASSET_TOTAL": "88372988.30",
+              "ST_DEBT": "3848471.00",
+              "AP": "18674237.50",
+              "CONTRACT_LIAB": "5147105.50",
+              "CL_TOTAL": "46845135.70",
+              "LT_DEBT": "6070556.90",
+              "NCL_TOTAL": "15673934.10",
+              "LIAB_TOTAL": "62519069.80",
+              "CAPITAL": "911719.80",
+              "SURPLUS": "779468.80",
+              "RETAINED": "11605742.80",
+              "PARENT_EQUITY": "24627460.60",
+              "EQUITY_TOTAL": "25853918.50"
+            },
+            "2": {
+              "REV": "80396495.80",
+              "COGS": "66130516.10",
+              "SELL_EXP": "2618456.80",
+              "ADMIN_EXP": "2019994.40",
+              "RND_EXP": "5797810.50",
+              "FIN_EXP": "-64935.00",
+              "OPEX": "10371326.70",
+              "INTEREST_EXP": "255165.70",
+              "OPER_PROFIT": "4018470.90",
+              "TOTAL_PROFIT": "3975304.90",
+              "TAX_EXP": "599229.10",
+              "NET_PROFIT": "3376075.80",
+              "PARENT_NET_PROFIT": "3261902.20"
+            },
+            "3": {
+              "OCF": "5913554.40",
+              "CAPEX": "15680785.30",
+              "ICF": "-19746310.90",
+              "FCF_FIN": "10461387.00"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 17.7445292336,
+            "XSJLL": 4.1992822777,
+            "ROEJQ": 15.31,
+            "ZCFZL": 70.7445464985,
+            "LD": 0.79296932851,
+            "SD": 0.497483835872,
+            "EPSJB": 3.58,
+            "TOTALOPERATEREVE": 803964958000,
+            "PARENTNETPROFIT": 32619022000
+          }
+        },
+        {
+          "period": "2026-09",
+          "report_date": "2026-09-30",
+          "report_type": "Q3",
+          "report_label": "2026三季报",
+          "disclosure_date": "2026-10-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ002594",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ002594",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ002594"
+          },
+          "statements": {
+            "1": {
+              "CASH": "3098801.10",
+              "AR": "5647262.10",
+              "INV": "22157750.90",
+              "OTHER_CA": "3400433.70",
+              "CA_TOTAL": "42191910.00",
+              "FA": "26715439.80",
+              "INTANGIBLE": "4613691.50",
+              "NCA_TOTAL": "52702230.90",
+              "ASSET_TOTAL": "94894140.90",
+              "ST_DEBT": "1867021.70",
+              "AP": "17270505.30",
+              "CONTRACT_LIAB": "9294639.80",
+              "CL_TOTAL": "50472033.70",
+              "LT_DEBT": "5948001.20",
+              "NCL_TOTAL": "16542183.60",
+              "LIAB_TOTAL": "67014217.30",
+              "CAPITAL": "911719.80",
+              "SURPLUS": "780608.00",
+              "RETAINED": "13520755.90",
+              "PARENT_EQUITY": "26605351.90",
+              "EQUITY_TOTAL": "27879923.60"
+            },
+            "2": {
+              "REV": "56630367.20",
+              "COGS": "46142856.80",
+              "SELL_EXP": "2019933.50",
+              "ADMIN_EXP": "1537514.10",
+              "RND_EXP": "3627713.80",
+              "FIN_EXP": "736830.60",
+              "OPEX": "7921992.00",
+              "INTEREST_EXP": "281084.10",
+              "OPER_PROFIT": "2701174.30",
+              "TOTAL_PROFIT": "2670093.20",
+              "TAX_EXP": "415683.30",
+              "NET_PROFIT": "2254409.90",
+              "PARENT_NET_PROFIT": "2234497.80"
+            },
+            "3": {
+              "OCF": "5446957.20",
+              "CAPEX": "8737903.80",
+              "ICF": "-6885738.90",
+              "FCF_FIN": "-2308157.40"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 18.5192343235,
+            "XSJLL": 3.9809205051,
+            "ROEJQ": 8.72,
+            "ZCFZL": 70.6199736511,
+            "LD": 0.835946303467,
+            "SD": 0.396935840134,
+            "EPSJB": 2.45,
+            "TOTALOPERATEREVE": 566303672000,
+            "PARENTNETPROFIT": 22344978000
+          }
+        }
+      ]
+    },
+    {
+      "company_id": 3,
+      "company_code": "MOUTAI",
+      "short_name": "贵州茅台",
+      "company_name": "贵州茅台酒股份有限公司",
+      "stock_code": "600519.SH",
+      "em_code": "SH600519",
+      "exchange": "SH",
+      "industry_code": "FOOD_BEV",
+      "industry_name": "食品饮料/白酒",
+      "market_segment": "沪市主板",
+      "company_profile": "中国高端酱香型白酒龙头企业，拥有极强品牌护城河与卓越盈利及现金流创造能力。",
+      "is_demo": 0,
+      "is_watchlist": 1,
+      "data_provider": "eastmoney",
+      "periods": [
+        {
+          "period": "2022-12",
+          "report_date": "2022-12-31",
+          "report_type": "FY",
+          "report_label": "2022年报",
+          "disclosure_date": "2023-03-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5827431.87",
+              "AR": "2093.71",
+              "INV": "3882437.42",
+              "OTHER_CA": "16084.37",
+              "CA_TOTAL": "21661143.57",
+              "FA": "1974262.25",
+              "INTANGIBLE": "708317.72",
+              "NCA_TOTAL": "3788939.04",
+              "ASSET_TOTAL": "25450082.61",
+              "ST_DEBT": "0.00",
+              "AP": "240837.11",
+              "CONTRACT_LIAB": "1547192.09",
+              "CL_TOTAL": "4906566.88",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "49707.60",
+              "LIAB_TOTAL": "4956274.48",
+              "CAPITAL": "125619.78",
+              "SURPLUS": "3252012.34",
+              "RETAINED": "16127800.28",
+              "PARENT_EQUITY": "19748004.12",
+              "EQUITY_TOTAL": "20493808.13"
+            },
+            "2": {
+              "REV": "12409984.38",
+              "COGS": "1009346.86",
+              "SELL_EXP": "329772.42",
+              "ADMIN_EXP": "901219.11",
+              "RND_EXP": "13518.57",
+              "FIN_EXP": "-139180.58",
+              "OPEX": "1105329.52",
+              "INTEREST_EXP": "1202.32",
+              "OPER_PROFIT": "8787952.18",
+              "TOTAL_PROFIT": "8770148.97",
+              "TAX_EXP": "2232544.98",
+              "NET_PROFIT": "6537604.00",
+              "PARENT_NET_PROFIT": "6271746.79"
+            },
+            "3": {
+              "OCF": "3669859.58",
+              "CAPEX": "530654.64",
+              "ICF": "-553682.63",
+              "FCF_FIN": "-5742452.90"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "-0.01",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2023-12",
+          "report_date": "2023-12-31",
+          "report_type": "FY",
+          "report_label": "2023年报",
+          "disclosure_date": "2024-04-03",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "6907013.64",
+              "AR": "6037.34",
+              "INV": "4643518.51",
+              "OTHER_CA": "7140.39",
+              "CA_TOTAL": "22517251.78",
+              "FA": "1990928.07",
+              "INTANGIBLE": "857226.73",
+              "NCA_TOTAL": "4752714.23",
+              "ASSET_TOTAL": "27269966.01",
+              "ST_DEBT": "0.00",
+              "AP": "309309.11",
+              "CONTRACT_LIAB": "1412575.58",
+              "CL_TOTAL": "4869761.15",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "34557.93",
+              "LIAB_TOTAL": "4904319.08",
+              "CAPITAL": "125619.78",
+              "SURPLUS": "3899876.31",
+              "RETAINED": "17298317.83",
+              "PARENT_EQUITY": "21566857.16",
+              "EQUITY_TOTAL": "22365646.93"
+            },
+            "2": {
+              "REV": "14769360.50",
+              "COGS": "1186727.39",
+              "SELL_EXP": "464861.36",
+              "ADMIN_EXP": "972938.93",
+              "RND_EXP": "15737.19",
+              "FIN_EXP": "-178950.37",
+              "OPEX": "1274587.11",
+              "INTEREST_EXP": "1262.46",
+              "OPER_PROFIT": "10370865.52",
+              "TOTAL_PROFIT": "10366255.37",
+              "TAX_EXP": "2614107.74",
+              "NET_PROFIT": "7752147.63",
+              "PARENT_NET_PROFIT": "7473407.16"
+            },
+            "3": {
+              "OCF": "6659324.77",
+              "CAPEX": "261975.59",
+              "ICF": "-972441.40",
+              "FCF_FIN": "-5888910.20"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2024-12",
+          "report_date": "2024-12-31",
+          "report_type": "FY",
+          "report_label": "2024年报",
+          "disclosure_date": "2025-04-03",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5929582.30",
+              "AR": "1897.42",
+              "INV": "5434328.52",
+              "OTHER_CA": "16017.66",
+              "CA_TOTAL": "25172667.46",
+              "FA": "2187144.67",
+              "INTANGIBLE": "885020.58",
+              "NCA_TOTAL": "4721790.53",
+              "ASSET_TOTAL": "29894457.99",
+              "ST_DEBT": "0.00",
+              "AP": "351496.92",
+              "CONTRACT_LIAB": "959245.30",
+              "CL_TOTAL": "5651599.06",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "41727.42",
+              "LIAB_TOTAL": "5693326.48",
+              "CAPITAL": "125619.78",
+              "SURPLUS": "4663579.35",
+              "RETAINED": "18278741.52",
+              "PARENT_EQUITY": "23310598.44",
+              "EQUITY_TOTAL": "24201131.51"
+            },
+            "2": {
+              "REV": "17089915.23",
+              "COGS": "1378948.24",
+              "SELL_EXP": "563930.01",
+              "ADMIN_EXP": "931565.01",
+              "RND_EXP": "21837.55",
+              "FIN_EXP": "-147021.99",
+              "OPEX": "1370310.58",
+              "INTEREST_EXP": "1447.46",
+              "OPER_PROFIT": "11968857.95",
+              "TOTAL_PROFIT": "11963857.82",
+              "TAX_EXP": "3030385.02",
+              "NET_PROFIT": "8933472.80",
+              "PARENT_NET_PROFIT": "8622814.64"
+            },
+            "3": {
+              "OCF": "9246369.22",
+              "CAPEX": "467871.21",
+              "ICF": "-178520.26",
+              "FCF_FIN": "-7106750.65"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 91.9312166361,
+            "XSJLL": 52.2733593678,
+            "ROEJQ": 36.02,
+            "ZCFZL": 19.0447556579,
+            "LD": 4.454078781594,
+            "SD": 3.492522865077,
+            "EPSJB": 68.64,
+            "TOTALOPERATEREVE": 174144069958.25,
+            "PARENTNETPROFIT": 86228146421.62
+          }
+        },
+        {
+          "period": "2025-09",
+          "report_date": "2025-09-30",
+          "report_type": "Q3",
+          "report_label": "2025三季报",
+          "disclosure_date": "2025-10-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5175305.78",
+              "AR": "2553.17",
+              "INV": "5585886.27",
+              "OTHER_CA": "5325.16",
+              "CA_TOTAL": "25658716.17",
+              "FA": "2117075.81",
+              "INTANGIBLE": "864922.54",
+              "NCA_TOTAL": "4815102.32",
+              "ASSET_TOTAL": "30473818.49",
+              "ST_DEBT": "0.00",
+              "AP": "282227.19",
+              "CONTRACT_LIAB": "774902.70",
+              "CL_TOTAL": "3876337.93",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "26978.08",
+              "LIAB_TOTAL": "3903316.01",
+              "CAPITAL": "125619.78",
+              "SURPLUS": "4850378.46",
+              "RETAINED": "21087500.91",
+              "PARENT_EQUITY": "25706996.44",
+              "EQUITY_TOTAL": "26570502.49"
+            },
+            "2": {
+              "REV": "12845370.77",
+              "COGS": "1118397.21",
+              "SELL_EXP": "447867.23",
+              "ADMIN_EXP": "550338.37",
+              "RND_EXP": "11308.66",
+              "FIN_EXP": "-63473.04",
+              "OPEX": "946041.22",
+              "INTEREST_EXP": "650.56",
+              "OPER_PROFIT": "8948969.46",
+              "TOTAL_PROFIT": "8940344.45",
+              "TAX_EXP": "2250463.97",
+              "NET_PROFIT": "6689880.47",
+              "PARENT_NET_PROFIT": "6462674.67"
+            },
+            "3": {
+              "OCF": "3819680.22",
+              "CAPEX": "228286.23",
+              "ICF": "-542336.81",
+              "FCF_FIN": "-4324380.35"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "-0.01",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.01",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 91.2933832134,
+            "XSJLL": 52.0800885914,
+            "ROEJQ": 24.64,
+            "ZCFZL": 12.8087525579,
+            "LD": 6.619318711183,
+            "SD": 5.178297216913,
+            "EPSJB": 51.53,
+            "TOTALOPERATEREVE": 130903889634.88,
+            "PARENTNETPROFIT": 64626746712.18
+          }
+        },
+        {
+          "period": "2025-12",
+          "report_date": "2025-12-31",
+          "report_type": "FY",
+          "report_label": "2025年报",
+          "disclosure_date": "2026-04-17",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5169061.09",
+              "AR": "260.90",
+              "INV": "6142742.18",
+              "OTHER_CA": "5102.70",
+              "CA_TOTAL": "25251866.24",
+              "FA": "2248812.23",
+              "INTANGIBLE": "868561.87",
+              "NCA_TOTAL": "5131618.16",
+              "ASSET_TOTAL": "30383484.40",
+              "ST_DEBT": "0.00",
+              "AP": "400730.90",
+              "CONTRACT_LIAB": "800673.98",
+              "CL_TOTAL": "4961047.68",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "26511.33",
+              "LIAB_TOTAL": "4987559.01",
+              "CAPITAL": "125227.02",
+              "SURPLUS": "5054317.66",
+              "RETAINED": "19190514.88",
+              "PARENT_EQUITY": "24463781.10",
+              "EQUITY_TOTAL": "25395925.39"
+            },
+            "2": {
+              "REV": "16883810.25",
+              "COGS": "1489227.76",
+              "SELL_EXP": "725349.96",
+              "ADMIN_EXP": "832006.17",
+              "RND_EXP": "19011.22",
+              "FIN_EXP": "-81524.03",
+              "OPEX": "1494843.32",
+              "INTEREST_EXP": "2873.49",
+              "OPER_PROFIT": "11480895.02",
+              "TOTAL_PROFIT": "11475526.16",
+              "TAX_EXP": "2944493.68",
+              "NET_PROFIT": "8531032.48",
+              "PARENT_NET_PROFIT": "8232006.71"
+            },
+            "3": {
+              "OCF": "6152220.50",
+              "CAPEX": "312759.49",
+              "ICF": "-3164189.89",
+              "FCF_FIN": "-7342708.12"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 91.1795516835,
+            "XSJLL": 50.5278865155,
+            "ROEJQ": 32.53,
+            "ZCFZL": 16.4153621922,
+            "LD": 5.090026917619,
+            "SD": 3.851832372105,
+            "EPSJB": 65.66,
+            "TOTALOPERATEREVE": 172054171890.91,
+            "PARENTNETPROFIT": 82320067101.68
+          }
+        },
+        {
+          "period": "2026-09",
+          "report_date": "2026-09-30",
+          "report_type": "Q3",
+          "report_label": "2026三季报",
+          "disclosure_date": "2026-10-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH600519",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH600519",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH600519"
+          },
+          "statements": {
+            "1": {
+              "CASH": "4992681.38",
+              "AR": "36453.84",
+              "INV": "6139082.10",
+              "OTHER_CA": "16501.21",
+              "CA_TOTAL": "26964686.18",
+              "FA": "2181935.95",
+              "INTANGIBLE": "852216.31",
+              "NCA_TOTAL": "4865803.01",
+              "ASSET_TOTAL": "31830489.19",
+              "ST_DEBT": "0.00",
+              "AP": "302743.42",
+              "CONTRACT_LIAB": "208448.57",
+              "CL_TOTAL": "3752050.79",
+              "LT_DEBT": "0.00",
+              "NCL_TOTAL": "36276.70",
+              "LIAB_TOTAL": "3788327.49",
+              "CAPITAL": "125008.16",
+              "SURPLUS": "4925142.96",
+              "RETAINED": "21963376.24",
+              "PARENT_EQUITY": "27120474.05",
+              "EQUITY_TOTAL": "28042161.70"
+            },
+            "2": {
+              "REV": "13097074.36",
+              "COGS": "1364571.89",
+              "SELL_EXP": "483062.88",
+              "ADMIN_EXP": "532262.24",
+              "RND_EXP": "14765.24",
+              "FIN_EXP": "-36697.58",
+              "OPEX": "993392.78",
+              "INTEREST_EXP": "3191.26",
+              "OPER_PROFIT": "8897984.63",
+              "TOTAL_PROFIT": "8901766.20",
+              "TAX_EXP": "2230051.88",
+              "NET_PROFIT": "6671714.32",
+              "PARENT_NET_PROFIT": "6446742.60"
+            },
+            "3": {
+              "OCF": "8405897.98",
+              "CAPEX": "144999.84",
+              "ICF": "2582515.68",
+              "FCF_FIN": "-4031615.95"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 89.581093798,
+            "XSJLL": 50.9404935478,
+            "ROEJQ": 24.47,
+            "ZCFZL": 11.9015685357,
+            "LD": 7.186652766903,
+            "SD": 5.550459004164,
+            "EPSJB": 51.53,
+            "TOTALOPERATEREVE": 133283652508.95,
+            "PARENTNETPROFIT": 64467425981.95
+          }
+        }
+      ]
+    },
+    {
+      "company_id": 4,
+      "company_code": "MIDEA",
+      "short_name": "美的集团",
+      "company_name": "美的集团股份有限公司",
+      "stock_code": "000333.SZ",
+      "em_code": "SZ000333",
+      "exchange": "SZ",
+      "industry_code": "HOME_APPL",
+      "industry_name": "家用电器/智能制造",
+      "market_segment": "深市主板",
+      "company_profile": "全球化科技集团，业务覆盖智能家居、新能源及工业技术、智能建筑科技及机器人与自动化。",
+      "is_demo": 0,
+      "is_watchlist": 1,
+      "data_provider": "eastmoney",
+      "periods": [
+        {
+          "period": "2022-12",
+          "report_date": "2022-12-31",
+          "report_type": "FY",
+          "report_label": "2022年报",
+          "disclosure_date": "2023-04-29",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5527009.90",
+              "AR": "2823797.30",
+              "INV": "4604489.70",
+              "OTHER_CA": "4654237.80",
+              "CA_TOTAL": "26109927.10",
+              "FA": "2608299.20",
+              "INTANGIBLE": "1690891.50",
+              "NCA_TOTAL": "16145599.60",
+              "ASSET_TOTAL": "42255526.70",
+              "ST_DEBT": "516948.00",
+              "AP": "6423322.50",
+              "CONTRACT_LIAB": "2796003.80",
+              "CL_TOTAL": "20634174.10",
+              "LT_DEBT": "5068594.80",
+              "NCL_TOTAL": "6428972.40",
+              "LIAB_TOTAL": "27063146.50",
+              "CAPITAL": "699727.30",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "11967920.20",
+              "PARENT_EQUITY": "14293523.60",
+              "EQUITY_TOTAL": "15192380.20"
+            },
+            "2": {
+              "REV": "34391753.10",
+              "COGS": "26053870.10",
+              "SELL_EXP": "2871612.10",
+              "ADMIN_EXP": "1158266.40",
+              "RND_EXP": "1261850.60",
+              "FIN_EXP": "-338749.10",
+              "OPEX": "4952980.00",
+              "INTEREST_EXP": "183091.50",
+              "OPER_PROFIT": "3476327.20",
+              "TOTAL_PROFIT": "3495593.10",
+              "TAX_EXP": "514570.00",
+              "NET_PROFIT": "2981023.10",
+              "PARENT_NET_PROFIT": "2955350.70"
+            },
+            "3": {
+              "OCF": "3465782.80",
+              "CAPEX": "735211.50",
+              "ICF": "-1350951.00",
+              "FCF_FIN": "-1085488.10"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2023-12",
+          "report_date": "2023-12-31",
+          "report_type": "FY",
+          "report_label": "2023年报",
+          "disclosure_date": "2024-03-28",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "8167384.60",
+              "AR": "3288473.90",
+              "INV": "4733925.50",
+              "OTHER_CA": "6290089.10",
+              "CA_TOTAL": "28132098.00",
+              "FA": "3093796.30",
+              "INTANGIBLE": "1845773.60",
+              "NCA_TOTAL": "20471720.40",
+              "ASSET_TOTAL": "48603818.40",
+              "ST_DEBT": "881917.60",
+              "AP": "7253046.50",
+              "CONTRACT_LIAB": "4176547.50",
+              "CL_TOTAL": "25124572.10",
+              "LT_DEBT": "4613873.60",
+              "NCL_TOTAL": "6049281.40",
+              "LIAB_TOTAL": "31173853.50",
+              "CAPITAL": "702576.90",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "13628434.70",
+              "PARENT_EQUITY": "16287882.50",
+              "EQUITY_TOTAL": "17429964.90"
+            },
+            "2": {
+              "REV": "37203728.00",
+              "COGS": "27640940.40",
+              "SELL_EXP": "3195284.40",
+              "ADMIN_EXP": "1347690.80",
+              "RND_EXP": "1458331.10",
+              "FIN_EXP": "-326165.60",
+              "OPEX": "5675140.70",
+              "INTEREST_EXP": "280810.40",
+              "OPER_PROFIT": "4031744.10",
+              "TOTAL_PROFIT": "4027716.30",
+              "TAX_EXP": "653181.10",
+              "NET_PROFIT": "3374535.20",
+              "PARENT_NET_PROFIT": "3371993.50"
+            },
+            "3": {
+              "OCF": "5790261.10",
+              "CAPEX": "631405.10",
+              "ICF": "-3121985.50",
+              "FCF_FIN": "-1791021.30"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2024-12",
+          "report_date": "2024-12-31",
+          "report_type": "FY",
+          "report_label": "2024年报",
+          "disclosure_date": "2025-03-29",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "14041030.80",
+              "AR": "3579897.40",
+              "INV": "6333918.80",
+              "OTHER_CA": "3998158.40",
+              "CA_TOTAL": "38906378.60",
+              "FA": "3352890.80",
+              "INTANGIBLE": "1700897.80",
+              "NCA_TOTAL": "21528806.70",
+              "ASSET_TOTAL": "60435185.30",
+              "ST_DEBT": "3100854.90",
+              "AP": "9280042.60",
+              "CONTRACT_LIAB": "4925471.70",
+              "CL_TOTAL": "35181980.60",
+              "LT_DEBT": "1049175.70",
+              "NCL_TOTAL": "2486465.60",
+              "LIAB_TOTAL": "37668446.20",
+              "CAPITAL": "765595.60",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "15359153.20",
+              "PARENT_EQUITY": "21675005.70",
+              "EQUITY_TOTAL": "22766739.10"
+            },
+            "2": {
+              "REV": "40714960.00",
+              "COGS": "29958493.50",
+              "SELL_EXP": "3875364.90",
+              "ADMIN_EXP": "1450586.40",
+              "RND_EXP": "1623277.10",
+              "FIN_EXP": "-332924.80",
+              "OPEX": "6616303.60",
+              "INTEREST_EXP": "245336.10",
+              "OPER_PROFIT": "4639375.20",
+              "TOTAL_PROFIT": "4668974.60",
+              "TAX_EXP": "793253.20",
+              "NET_PROFIT": "3875721.40",
+              "PARENT_NET_PROFIT": "3853723.70"
+            },
+            "3": {
+              "OCF": "6051157.20",
+              "CAPEX": "783963.60",
+              "ICF": "-8790180.20",
+              "FCF_FIN": "2269795.40"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 26.4189538686,
+            "XSJLL": 9.5191580687,
+            "ROEJQ": 21.29,
+            "ZCFZL": 62.3286683296,
+            "LD": 1.105860953149,
+            "SD": 0.925827916578,
+            "EPSJB": 5.44,
+            "TOTALOPERATEREVE": 409084266000,
+            "PARENTNETPROFIT": 38537237000
+          }
+        },
+        {
+          "period": "2025-09",
+          "report_date": "2025-09-30",
+          "report_type": "Q3",
+          "report_label": "2025三季报",
+          "disclosure_date": "2025-10-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "8981924.10",
+              "AR": "4647225.30",
+              "INV": "4804664.90",
+              "OTHER_CA": "1705495.70",
+              "CA_TOTAL": "36759139.80",
+              "FA": "4311984.30",
+              "INTANGIBLE": "2165620.80",
+              "NCA_TOTAL": "22572160.50",
+              "ASSET_TOTAL": "59331300.30",
+              "ST_DEBT": "3531982.90",
+              "AP": "9819595.80",
+              "CONTRACT_LIAB": "3651181.70",
+              "CL_TOTAL": "32997155.40",
+              "LT_DEBT": "1255164.90",
+              "NCL_TOTAL": "2923374.90",
+              "LIAB_TOTAL": "35920530.30",
+              "CAPITAL": "768286.20",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "16122293.70",
+              "PARENT_EQUITY": "22055923.30",
+              "EQUITY_TOTAL": "23410770.00"
+            },
+            "2": {
+              "REV": "36305675.10",
+              "COGS": "26911944.90",
+              "SELL_EXP": "3283529.90",
+              "ADMIN_EXP": "1097626.00",
+              "RND_EXP": "1294447.50",
+              "FIN_EXP": "-674942.70",
+              "OPEX": "5000660.70",
+              "INTEREST_EXP": "168730.80",
+              "OPER_PROFIT": "4573670.50",
+              "TOTAL_PROFIT": "4585876.00",
+              "TAX_EXP": "722093.30",
+              "NET_PROFIT": "3863782.70",
+              "PARENT_NET_PROFIT": "3788338.30"
+            },
+            "3": {
+              "OCF": "5706608.50",
+              "CAPEX": "665549.60",
+              "ICF": "1885135.30",
+              "FCF_FIN": "-6884310.20"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 25.873999517,
+            "XSJLL": 10.6423656614,
+            "ROEJQ": 16.79,
+            "ZCFZL": 60.5422940646,
+            "LD": 1.114009354879,
+            "SD": 0.968400897369,
+            "EPSJB": 4.98,
+            "TOTALOPERATEREVE": 364716076000,
+            "PARENTNETPROFIT": 37883383000
+          }
+        },
+        {
+          "period": "2025-12",
+          "report_date": "2025-12-31",
+          "report_type": "FY",
+          "report_label": "2025年报",
+          "disclosure_date": "2026-03-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "8524715.00",
+              "AR": "4045009.70",
+              "INV": "6462883.40",
+              "OTHER_CA": "2537647.50",
+              "CA_TOTAL": "41666234.10",
+              "FA": "4498339.40",
+              "INTANGIBLE": "2161886.00",
+              "NCA_TOTAL": "19212942.50",
+              "ASSET_TOTAL": "60879176.60",
+              "ST_DEBT": "4390455.00",
+              "AP": "10368049.10",
+              "CONTRACT_LIAB": "4699306.00",
+              "CL_TOTAL": "34338370.00",
+              "LT_DEBT": "1265884.30",
+              "NCL_TOTAL": "2898384.30",
+              "LIAB_TOTAL": "37236754.30",
+              "CAPITAL": "759714.50",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "16722802.00",
+              "PARENT_EQUITY": "22322130.50",
+              "EQUITY_TOTAL": "23642422.30"
+            },
+            "2": {
+              "REV": "45645173.10",
+              "COGS": "33598952.80",
+              "SELL_EXP": "4289149.00",
+              "ADMIN_EXP": "1609231.10",
+              "RND_EXP": "1778762.40",
+              "FIN_EXP": "-590354.60",
+              "OPEX": "7086787.90",
+              "INTEREST_EXP": "221133.10",
+              "OPER_PROFIT": "5297877.30",
+              "TOTAL_PROFIT": "5308534.30",
+              "TAX_EXP": "856514.70",
+              "NET_PROFIT": "4452019.60",
+              "PARENT_NET_PROFIT": "4394541.10"
+            },
+            "3": {
+              "OCF": "5334593.00",
+              "CAPEX": "1114188.90",
+              "ICF": "2534027.30",
+              "FCF_FIN": "-6495777.90"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 26.3910058433,
+            "XSJLL": 9.7535386496,
+            "ROEJQ": 19.7,
+            "ZCFZL": 61.1650097449,
+            "LD": 1.21340162914,
+            "SD": 1.025189917285,
+            "EPSJB": 5.8,
+            "TOTALOPERATEREVE": 458502407000,
+            "PARENTNETPROFIT": 43945411000
+          }
+        },
+        {
+          "period": "2026-09",
+          "report_date": "2026-09-30",
+          "report_type": "Q3",
+          "report_label": "2026三季报",
+          "disclosure_date": "2026-10-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ000333",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ000333",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SZ000333"
+          },
+          "statements": {
+            "1": {
+              "CASH": "11039841.20",
+              "AR": "5203143.90",
+              "INV": "5662633.80",
+              "OTHER_CA": "2680868.10",
+              "CA_TOTAL": "44367138.10",
+              "FA": "4442900.10",
+              "INTANGIBLE": "1963495.10",
+              "NCA_TOTAL": "18543943.10",
+              "ASSET_TOTAL": "62911081.20",
+              "ST_DEBT": "4562085.50",
+              "AP": "9297150.20",
+              "CONTRACT_LIAB": "4127568.40",
+              "CL_TOTAL": "35179288.10",
+              "LT_DEBT": "1869796.60",
+              "NCL_TOTAL": "4091342.80",
+              "LIAB_TOTAL": "39270630.90",
+              "CAPITAL": "762993.40",
+              "SURPLUS": "1070292.80",
+              "RETAINED": "17997350.70",
+              "PARENT_EQUITY": "22351917.60",
+              "EQUITY_TOTAL": "23640450.30"
+            },
+            "2": {
+              "REV": "36736493.60",
+              "COGS": "27381657.20",
+              "SELL_EXP": "3028129.40",
+              "ADMIN_EXP": "1142874.10",
+              "RND_EXP": "1251286.10",
+              "FIN_EXP": "412768.90",
+              "OPEX": "5835058.50",
+              "INTEREST_EXP": "131847.20",
+              "OPER_PROFIT": "5071505.10",
+              "TOTAL_PROFIT": "5083266.90",
+              "TAX_EXP": "933410.70",
+              "NET_PROFIT": "4149856.20",
+              "PARENT_NET_PROFIT": "4139337.10"
+            },
+            "3": {
+              "OCF": "4018738.00",
+              "CAPEX": "505258.30",
+              "ICF": "1043537.20",
+              "FCF_FIN": "-2049516.90"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 25.4646959556,
+            "XSJLL": 11.2962773344,
+            "ROEJQ": 18.06,
+            "ZCFZL": 62.4224383859,
+            "LD": 1.261172141229,
+            "SD": 1.100207150013,
+            "EPSJB": 5.54,
+            "TOTALOPERATEREVE": 369087029000,
+            "PARENTNETPROFIT": 41393371000
+          }
+        }
+      ]
+    },
+    {
+      "company_id": 5,
+      "company_code": "LONGI",
+      "short_name": "隆基绿能",
+      "company_name": "隆基绿能科技股份有限公司",
+      "stock_code": "601012.SH",
+      "em_code": "SH601012",
+      "exchange": "SH",
+      "industry_code": "SOLAR_PV",
+      "industry_name": "光伏设备/新能源",
+      "market_segment": "沪市主板",
+      "company_profile": "全球知名单晶硅片及光伏组件制造企业，聚焦高效光伏电池组件技术与绿电解决方案。",
+      "is_demo": 0,
+      "is_watchlist": 1,
+      "data_provider": "eastmoney",
+      "periods": [
+        {
+          "period": "2022-12",
+          "report_date": "2022-12-31",
+          "report_type": "FY",
+          "report_label": "2022年报",
+          "disclosure_date": "2023-04-28",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2022-12-31&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5437204.96",
+              "AR": "907574.65",
+              "INV": "1931755.55",
+              "OTHER_CA": "110913.40",
+              "CA_TOTAL": "9081661.89",
+              "FA": "2514689.24",
+              "INTANGIBLE": "56555.79",
+              "NCA_TOTAL": "4873897.42",
+              "ASSET_TOTAL": "13955559.30",
+              "ST_DEBT": "7864.12",
+              "AP": "1353544.26",
+              "CONTRACT_LIAB": "1469097.52",
+              "CL_TOTAL": "6052917.17",
+              "LT_DEBT": "291200.00",
+              "NCL_TOTAL": "1677211.96",
+              "LIAB_TOTAL": "7730129.13",
+              "CAPITAL": "758166.50",
+              "SURPLUS": "258528.98",
+              "RETAINED": "3944189.56",
+              "PARENT_EQUITY": "6214678.63",
+              "EQUITY_TOTAL": "6225430.17"
+            },
+            "2": {
+              "REV": "12899811.16",
+              "COGS": "10916409.40",
+              "SELL_EXP": "328292.43",
+              "ADMIN_EXP": "293284.04",
+              "RND_EXP": "128198.59",
+              "FIN_EXP": "-184092.69",
+              "OPEX": "565682.37",
+              "INTEREST_EXP": "47465.66",
+              "OPER_PROFIT": "1665765.07",
+              "TOTAL_PROFIT": "1640459.11",
+              "TAX_EXP": "164175.90",
+              "NET_PROFIT": "1476283.21",
+              "PARENT_NET_PROFIT": "1481157.68"
+            },
+            "3": {
+              "OCF": "2437013.54",
+              "CAPEX": "500772.91",
+              "ICF": "-505136.54",
+              "FCF_FIN": "429989.53"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "-0.01",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2023-12",
+          "report_date": "2023-12-31",
+          "report_type": "FY",
+          "report_label": "2023年报",
+          "disclosure_date": "2024-04-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2023-12-31&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5700119.21",
+              "AR": "1085584.53",
+              "INV": "2153956.08",
+              "OTHER_CA": "403271.10",
+              "CA_TOTAL": "9986063.20",
+              "FA": "3705877.85",
+              "INTANGIBLE": "104131.01",
+              "NCA_TOTAL": "6410856.94",
+              "ASSET_TOTAL": "16396920.14",
+              "ST_DEBT": "0.00",
+              "AP": "2073494.59",
+              "CONTRACT_LIAB": "1046551.04",
+              "CL_TOTAL": "7156030.68",
+              "LT_DEBT": "527420.00",
+              "NCL_TOTAL": "2169687.98",
+              "LIAB_TOTAL": "9325718.66",
+              "CAPITAL": "757804.35",
+              "SURPLUS": "378902.18",
+              "RETAINED": "4595845.23",
+              "PARENT_EQUITY": "7049231.13",
+              "EQUITY_TOTAL": "7071201.49"
+            },
+            "2": {
+              "REV": "12949767.42",
+              "COGS": "10549233.97",
+              "SELL_EXP": "303000.75",
+              "ADMIN_EXP": "491537.55",
+              "RND_EXP": "228293.61",
+              "FIN_EXP": "-183191.30",
+              "OPEX": "839640.61",
+              "INTEREST_EXP": "51586.98",
+              "OPER_PROFIT": "1211317.01",
+              "TOTAL_PROFIT": "1198916.80",
+              "TAX_EXP": "130251.04",
+              "NET_PROFIT": "1068665.76",
+              "PARENT_NET_PROFIT": "1075142.56"
+            },
+            "3": {
+              "OCF": "811736.37",
+              "CAPEX": "925556.40",
+              "ICF": "-563634.55",
+              "FCF_FIN": "31473.12"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "-0.01",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {}
+        },
+        {
+          "period": "2024-12",
+          "report_date": "2024-12-31",
+          "report_type": "FY",
+          "report_label": "2024年报",
+          "disclosure_date": "2025-04-30",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2024-12-31&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5315678.26",
+              "AR": "1394074.76",
+              "INV": "1338220.91",
+              "OTHER_CA": "275648.78",
+              "CA_TOTAL": "9002301.05",
+              "FA": "3620117.88",
+              "INTANGIBLE": "106214.83",
+              "NCA_TOTAL": "6281835.44",
+              "ASSET_TOTAL": "15284136.49",
+              "ST_DEBT": "30022.37",
+              "AP": "1984589.29",
+              "CONTRACT_LIAB": "631133.86",
+              "CL_TOTAL": "6029308.74",
+              "LT_DEBT": "1394912.69",
+              "NCL_TOTAL": "3115083.57",
+              "LIAB_TOTAL": "9144392.32",
+              "CAPITAL": "757804.80",
+              "SURPLUS": "378902.40",
+              "RETAINED": "3617138.69",
+              "PARENT_EQUITY": "6089207.67",
+              "EQUITY_TOTAL": "6139744.18"
+            },
+            "2": {
+              "REV": "8258227.31",
+              "COGS": "7643984.57",
+              "SELL_EXP": "290581.91",
+              "ADMIN_EXP": "343006.59",
+              "RND_EXP": "181535.06",
+              "FIN_EXP": "-23716.78",
+              "OPEX": "791406.78",
+              "INTEREST_EXP": "84569.91",
+              "OPER_PROFIT": "-975495.51",
+              "TOTAL_PROFIT": "-1020589.78",
+              "TAX_EXP": "-155387.24",
+              "NET_PROFIT": "-865202.54",
+              "PARENT_NET_PROFIT": "-859210.24"
+            },
+            "3": {
+              "OCF": "-472497.89",
+              "CAPEX": "801306.83",
+              "ICF": "-723192.70",
+              "FCF_FIN": "829715.21"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "-0.01",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.01",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 7.4379490722,
+            "XSJLL": -10.4768554987,
+            "ROEJQ": -13.07,
+            "ZCFZL": 59.8293028923,
+            "LD": 1.493090076021,
+            "SD": 1.271137449586,
+            "EPSJB": -1.14,
+            "TOTALOPERATEREVE": 82582273118.72,
+            "PARENTNETPROFIT": -8592102400.42
+          }
+        },
+        {
+          "period": "2025-09",
+          "report_date": "2025-09-30",
+          "report_type": "Q3",
+          "report_label": "2025三季报",
+          "disclosure_date": "2025-10-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-09-30&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5136597.54",
+              "AR": "1220018.73",
+              "INV": "1451584.48",
+              "OTHER_CA": "240820.95",
+              "CA_TOTAL": "8914394.53",
+              "FA": "3641359.53",
+              "INTANGIBLE": "105047.81",
+              "NCA_TOTAL": "6482853.27",
+              "ASSET_TOTAL": "15397247.80",
+              "ST_DEBT": "30017.58",
+              "AP": "3114121.28",
+              "CONTRACT_LIAB": "807346.92",
+              "CL_TOTAL": "6221028.97",
+              "LT_DEBT": "1543409.76",
+              "NCL_TOTAL": "3391632.99",
+              "LIAB_TOTAL": "9612661.96",
+              "CAPITAL": "757806.01",
+              "SURPLUS": "378902.40",
+              "RETAINED": "3276791.75",
+              "PARENT_EQUITY": "5738155.96",
+              "EQUITY_TOTAL": "5784585.84"
+            },
+            "2": {
+              "REV": "5091456.79",
+              "COGS": "5029637.58",
+              "SELL_EXP": "133699.48",
+              "ADMIN_EXP": "188183.32",
+              "RND_EXP": "112015.68",
+              "FIN_EXP": "-19463.29",
+              "OPEX": "414435.19",
+              "INTEREST_EXP": "74289.09",
+              "OPER_PROFIT": "-404515.54",
+              "TOTAL_PROFIT": "-418531.21",
+              "TAX_EXP": "-73175.24",
+              "NET_PROFIT": "-345355.98",
+              "PARENT_NET_PROFIT": "-340346.94"
+            },
+            "3": {
+              "OCF": "181866.03",
+              "CAPEX": "517099.92",
+              "ICF": "-468881.95",
+              "FCF_FIN": "106170.33"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.01",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 1.214175261,
+            "XSJLL": -6.7830483781,
+            "ROEJQ": -5.76,
+            "ZCFZL": 62.4310401628,
+            "LD": 1.432945348314,
+            "SD": 1.199610239005,
+            "EPSJB": -0.45,
+            "TOTALOPERATEREVE": 50914567855,
+            "PARENTNETPROFIT": -3403469441
+          }
+        },
+        {
+          "period": "2025-12",
+          "report_date": "2025-12-31",
+          "report_type": "FY",
+          "report_label": "2025年报",
+          "disclosure_date": "2026-04-29",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2025-12-31&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5547293.41",
+              "AR": "1155110.43",
+              "INV": "1454172.47",
+              "OTHER_CA": "302748.77",
+              "CA_TOTAL": "9105831.28",
+              "FA": "3559222.09",
+              "INTANGIBLE": "108697.24",
+              "NCA_TOTAL": "6274529.60",
+              "ASSET_TOTAL": "15380360.88",
+              "ST_DEBT": "30019.34",
+              "AP": "3255037.61",
+              "CONTRACT_LIAB": "665602.74",
+              "CL_TOTAL": "7054404.76",
+              "LT_DEBT": "682526.75",
+              "NCL_TOTAL": "2854860.88",
+              "LIAB_TOTAL": "9909265.65",
+              "CAPITAL": "757806.42",
+              "SURPLUS": "378903.21",
+              "RETAINED": "2975182.20",
+              "PARENT_EQUITY": "5427561.11",
+              "EQUITY_TOTAL": "5471095.23"
+            },
+            "2": {
+              "REV": "7034705.00",
+              "COGS": "6977739.96",
+              "SELL_EXP": "203535.70",
+              "ADMIN_EXP": "261822.76",
+              "RND_EXP": "154679.69",
+              "FIN_EXP": "11653.62",
+              "OPEX": "631691.77",
+              "INTEREST_EXP": "98811.94",
+              "OPER_PROFIT": "-734444.90",
+              "TOTAL_PROFIT": "-756163.37",
+              "TAX_EXP": "-105191.92",
+              "NET_PROFIT": "-650971.45",
+              "PARENT_NET_PROFIT": "-641955.68"
+            },
+            "3": {
+              "OCF": "435938.28",
+              "CAPEX": "589397.27",
+              "ICF": "-510894.24",
+              "FCF_FIN": "280612.99"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.00",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.01",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 0.8097714984,
+            "XSJLL": -9.2537135119,
+            "ROEJQ": -11.15,
+            "ZCFZL": 64.428043823,
+            "LD": 1.290800795534,
+            "SD": 1.084663988888,
+            "EPSJB": -0.85,
+            "TOTALOPERATEREVE": 70347049950.42,
+            "PARENTNETPROFIT": -6419556843.85
+          }
+        },
+        {
+          "period": "2026-09",
+          "report_date": "2026-09-30",
+          "report_type": "Q3",
+          "report_label": "2026三季报",
+          "disclosure_date": "2026-10-31",
+          "accounting_standard": "CAS",
+          "source_name": "东方财富公开财报(沪深交易所法定披露)",
+          "source_urls": {
+            "balance_sheet": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/zcfzbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH601012",
+            "income_statement": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/lrbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH601012",
+            "cash_flow": "https://emweb.securities.eastmoney.com/PC_HSF10/NewFinanceAnalysis/xjllbAjaxNew?companyType=4&reportDateType=0&reportType=1&dates=2026-09-30&code=SH601012"
+          },
+          "statements": {
+            "1": {
+              "CASH": "5221458.03",
+              "AR": "1027007.32",
+              "INV": "2008498.28",
+              "OTHER_CA": "230768.04",
+              "CA_TOTAL": "9118745.52",
+              "FA": "3095274.72",
+              "INTANGIBLE": "125128.58",
+              "NCA_TOTAL": "5764422.77",
+              "ASSET_TOTAL": "14883168.29",
+              "ST_DEBT": "101525.64",
+              "AP": "3100620.46",
+              "CONTRACT_LIAB": "870499.19",
+              "CL_TOTAL": "6823674.69",
+              "LT_DEBT": "553709.05",
+              "NCL_TOTAL": "3178594.79",
+              "LIAB_TOTAL": "10002269.48",
+              "CAPITAL": "757806.98",
+              "SURPLUS": "378903.21",
+              "RETAINED": "2503855.12",
+              "PARENT_EQUITY": "4672126.90",
+              "EQUITY_TOTAL": "4880898.80"
+            },
+            "2": {
+              "REV": "4386435.78",
+              "COGS": "4252545.83",
+              "SELL_EXP": "153436.64",
+              "ADMIN_EXP": "208710.71",
+              "RND_EXP": "116356.76",
+              "FIN_EXP": "142531.35",
+              "OPEX": "621035.46",
+              "INTEREST_EXP": "77863.18",
+              "OPER_PROFIT": "-516148.06",
+              "TOTAL_PROFIT": "-522532.64",
+              "TAX_EXP": "-27664.76",
+              "NET_PROFIT": "-494867.88",
+              "PARENT_NET_PROFIT": "-471327.08"
+            },
+            "3": {
+              "OCF": "-346733.28",
+              "CAPEX": "243221.25",
+              "ICF": "-193493.01",
+              "FCF_FIN": "295061.87"
+            }
+          },
+          "reconciliation": {
+            "diff_ale": "0.01",
+            "diff_asset_struct": "0.00",
+            "diff_liab_struct": "0.00",
+            "diff_pnl": "0.00",
+            "passed": true,
+            "note": "通过 (误差 <= 0.05 万元)"
+          },
+          "official_zyzb": {
+            "XSMLL": 3.0523632207,
+            "XSJLL": -11.28177644,
+            "ROEJQ": -9.33,
+            "ZCFZL": 67.2052434616,
+            "LD": 1.336339425411,
+            "SD": 1.041996807076,
+            "EPSJB": -0.62,
+            "TOTALOPERATEREVE": 43864357778.38,
+            "PARENTNETPROFIT": -4713270772.66
+          }
+        }
+      ]
+    }
+  ]
+}
