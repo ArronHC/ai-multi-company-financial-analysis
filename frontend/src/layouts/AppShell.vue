@@ -196,7 +196,7 @@
       </main>
 
       <footer class="footer">
-        <span>真实 A 股上市公司公开披露财务报表数据（巨潮资讯 / 交易所年报与季报）</span>
+        <span>真实 A 股上市公司公开披露财务报表数据（东方财富 F10 / 交易所年报与季报）</span>
         <span>·</span>
         <span>AI 辅助分析与解读，不构成任何投资建议</span>
       </footer>
@@ -278,23 +278,8 @@ async function checkHealthAndSync() {
   await companyStore.ensureLoaded();
 
   try {
-    const ov = await unwrap<{
-      unread_count?: number;
-      all_available_periods?: Array<{ period: string; report_type?: string; label?: string } | string>;
-      available_periods?: Array<{ period: string; report_type?: string; label?: string } | string>;
-    }>(
-      http.get('/overview', {
-        params: { period: companyStore.selectedPeriod, report_type: companyStore.reportType },
-      })
-    );
+    const ov = await companyStore.fetchOverview(companyStore.selectedPeriod, companyStore.reportType);
     unreadCount.value = ov.unread_count ?? 0;
-    const periodsToSync =
-      Array.isArray(ov.all_available_periods) && ov.all_available_periods.length > 0
-        ? ov.all_available_periods
-        : ov.available_periods;
-    if (Array.isArray(periodsToSync) && periodsToSync.length > 0) {
-      companyStore.syncPeriodsFromApi(periodsToSync);
-    }
   } catch {
     // Ignore when backend is offline or unauthenticated
   }
@@ -313,14 +298,23 @@ async function onUserCommand(cmd: string) {
   }
 }
 
+let syncedInitialRoute = false;
+
 watch(
   () => route.path,
   () => {
+    if (!syncedInitialRoute) {
+      syncedInitialRoute = true;
+      return;
+    }
     checkHealthAndSync();
   }
 );
 
-onMounted(checkHealthAndSync);
+onMounted(() => {
+  syncedInitialRoute = true;
+  checkHealthAndSync();
+});
 </script>
 
 <style scoped>

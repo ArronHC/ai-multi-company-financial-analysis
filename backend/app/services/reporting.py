@@ -10,7 +10,7 @@ from . import companies as company_service, finance, statements
 
 VALUATION_MAX_AGE_DAYS = 30
 REPORT_NAMES = {
-    "monthly": "经营分析月报",
+    "monthly": "法定报告期分析报告",
     "special": "专项分析报告",
     "ir": "投资者关系材料",
     "benchmark": "同业对标报告",

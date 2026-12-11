@@ -77,7 +77,7 @@
               :total="taskTotal"
               :page-sizes="[10, 20, 50]"
               layout="total, sizes, prev, pager, next"
-              small
+              size="small"
               @current-change="loadTasks"
               @size-change="onTaskFilter"
             />
@@ -138,7 +138,7 @@ const taskPageSize = ref(20);
 const selectedWfId = ref<number>(1);
 const taskStatusFilter = ref<number | undefined>(undefined);
 const edgesText = ref('n1>n2,n2>n3,n3>n4,n4>n5');
-const wfForm = reactive({ workflow_code: 'WF-MONTH-CLOSE', workflow_name: '月度财务分析闭环', trigger_mode: 'on_statement_active', revision: 1 });
+const wfForm = reactive({ workflow_code: 'WF-PUBLIC-CLOSE', workflow_name: '多上市公司公开财报分析闭环', trigger_mode: 'on_statement_active', revision: 1 });
 
 const quickQuestion = ref('对比宁德时代、比亚迪与贵州茅台2025年报毛利率和ROE');
 const asking = ref(false);

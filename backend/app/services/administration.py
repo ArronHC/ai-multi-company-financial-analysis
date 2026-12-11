@@ -218,7 +218,7 @@ def save_permission(ctx, body):
     ctx.company(body.company_id)
     if body.source_id is not None:
         source = ctx.scoped_get("data_source", body.source_id)
-        require(source.company_id == body.company_id, "数据源与策略账套不一致")
+        require(source.company_id == body.company_id, "数据源与策略上市公司主体不一致")
     if body.dept_id is not None:
         ctx.need("org_department", body.dept_id)
     keys = body.model_dump(exclude={"mask_rule", "access_scope"})

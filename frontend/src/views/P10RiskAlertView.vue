@@ -53,7 +53,7 @@
       <div v-if="riskScore" class="score-layout">
         <KpiCard
           :label="`${companyStore.getCompanyShortName(scoreCompanyId)} 风险综合评分`"
-          :value="riskScore.total_score ?? '—'"
+          :value="riskScore.total_score !== null && riskScore.total_score !== undefined ? Number(riskScore.total_score).toFixed(2) : '—'"
           unit="/ 100"
           :badge="riskScore.risk_level || '暂无评分'"
           :badge-type="(riskScore.total_score ?? 100) < 70 ? 'danger' : (riskScore.total_score ?? 100) < 82 ? 'warning' : 'success'"
@@ -65,7 +65,7 @@
             <div v-for="d in scoreDimensions" :key="d.key" class="dim-row">
               <div class="dim-meta">
                 <strong>{{ d.label }}</strong>
-                <span class="tabular">得分 {{ d.score }} · 权重 {{ Math.round(d.weight * 100) }}%</span>
+                <span class="tabular">得分 {{ d.scoreText }} · 权重 {{ Math.round(d.weight * 100) }}%</span>
               </div>
               <el-progress
                 :percentage="Math.min(100, Math.max(0, Number(d.score)))"
@@ -151,7 +151,7 @@
               :total="alertTotal"
               :page-sizes="[10, 20, 50]"
               layout="total, sizes, prev, pager, next"
-              small
+              size="small"
               @current-change="loadAlerts"
               @size-change="onFilterChange"
             />
@@ -267,12 +267,17 @@ const timelineEvents = computed(() => timelineAlert.value?.timeline || timelineA
 const scoreDimensions = computed(() => {
   const detail = riskScore.value?.dimension_detail;
   if (!detail || typeof detail !== 'object') return [];
-  return Object.entries(detail).map(([key, val]: [string, any]) => ({
-    key,
-    label: IND_CATEGORY_LABELS[key] || key,
-    score: val?.score ?? 0,
-    weight: val?.weight ?? 0,
-  }));
+  return Object.entries(detail).map(([key, val]: [string, any]) => {
+    const raw = val?.score;
+    const numeric = raw !== null && raw !== undefined ? Number(raw) : 0;
+    return {
+      key,
+      label: IND_CATEGORY_LABELS[key] || key,
+      score: Number.isFinite(numeric) ? Number(numeric.toFixed(2)) : 0,
+      scoreText: raw !== null && raw !== undefined && Number.isFinite(numeric) ? numeric.toFixed(2) : '—',
+      weight: val?.weight ?? 0,
+    };
+  });
 });
 
 function onScopeChange(val: string | number) {

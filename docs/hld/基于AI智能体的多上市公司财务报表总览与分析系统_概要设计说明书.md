@@ -18,7 +18,7 @@
 | --- | --- | --- |
 | 1 | V1.0 | 按初始需求定义书、18 页交互原型与 34 张基线表完成概要设计初稿 | 2026-11-15 |
 | 2 | V1.1 | 纳入 CR-01 多版本口径约束、6 张扩展表（共 40 张业务表）及认证与范围隔离设计 | 2026-11-23 |
-| 3 | V2.0 | **CR-02 重大架构升级**：彻底告别单一虚构主体假设，转向多真实 A 股上市公司公开财报总览与分析系统（预置宁德时代、比亚迪、贵州茅台、美的集团、隆基绿能 5 家真实公司及 2022–2026 年 6 个法定报告期）；扩展 4 张核心表共 16 个字段、38 个 CAS 标准科目与 13 项核心指标；新增多公司档案/总览大盘/横向对比/公开财报同步等 6 个接口（总计 103 个 `/api/v1` 端点）。 | 2026-12-09 |
+| 3 | V2.0 | **CR-02 重大架构升级**：彻底告别单一虚构主体假设，转向多真实 A 股上市公司公开财报总览与分析系统（预置宁德时代、比亚迪、贵州茅台、美的集团、隆基绿能 5 家真实公司及 2022–2026 年 6 个法定报告期）；扩展 4 张核心表共 16 个字段、38 个 CAS 标准科目与 14 项核心指标；新增多公司档案/总览大盘/横向对比/公开财报同步等 6 个接口（总计 103 个 `/api/v1` 端点）。 | 2026-12-09 |
 
 ## 1 文档概述
 
@@ -26,9 +26,9 @@
 
 **编写目的**：本说明书旨在对《基于AI智能体的多上市公司财务报表总览与分析系统》（V2.0）的总体分层架构、真实公开财报采集与校验链路、十大业务模块划分、双引擎 40 表数据库升级设计以及全量 103 个 REST 接口进行规范化设计，作为前后端开发、真实财报采入、系统联调、测试与结项答辩的唯一架构设计依据。
 
-**项目背景**：为消除传统单一虚构账套无法验证真实财务逻辑与跨行业比较能力的局限，项目在 V2.0（CR-02）阶段全面转向面向沪深交易所公开披露的多上市公司财务报表总览与分析场景。系统预置 5 家跨行业代表性 A 股真实上市公司（宁德时代 `300750.SZ`、比亚迪 `002594.SZ`、贵州茅台 `600519.SH`、美的集团 `000333.SZ`、隆基绿能 `601012.SH`），覆盖 2022–2026 年 6 个法定报告期（`2022-12`、`2023-12`、`2024-12`、`2025-12` 年报 `FY` 及 `2025-09`、`2026-09` 三季报 `Q3`），主数据源对接东方财富证券 F10 公开财报接口（中国企业会计准则 CAS 合并报表），同时保留公开财报文件上传通道与 CR-01 多版本修订口径。
+**项目背景**：为消除传统单一虚构主体无法验证真实财务逻辑与跨行业比较能力的局限，项目在 V2.0（CR-02）阶段全面转向面向沪深交易所公开披露的多上市公司财务报表总览与分析场景。系统预置 5 家跨行业代表性 A 股真实上市公司（宁德时代 `300750.SZ`、比亚迪 `002594.SZ`、贵州茅台 `600519.SH`、美的集团 `000333.SZ`、隆基绿能 `601012.SH`），覆盖 2022–2026 年 6 个法定报告期（`2022-12`、`2023-12`、`2024-12`、`2025-12` 年报 `FY` 及 `2025-09`、`2026-09` 三季报 `Q3`），主数据源对接东方财富证券 F10 公开财报接口（中国企业会计准则 CAS 合并报表），同时保留公开财报文件上传通道与 CR-01 多版本修订口径。
 
-**技术栈基线**：前端采用 Vue 3 + TypeScript + Vite + Element Plus + Pinia + Axios + ECharts 5；后端采用 Python 3.12 + FastAPI + Pydantic 2 + SQLAlchemy 2.0 模块化单体架构；数据库以 PostgreSQL 14 为生产基准、SQLite 3（`outputs/db_design/db/ai_fas.db`）为便携交付库，另提供 MySQL 8.0 兼容脚本。
+**技术栈基线**：前端采用 Vue 3 + TypeScript + Vite + Element Plus + Pinia + Axios + ECharts 5；后端采用 Python 3.12 + FastAPI + Pydantic 2 + SQLAlchemy 2.0 模块化单体架构；数据库以 PostgreSQL 14 为生产基准、SQLite 3（`docs/db_design/db/ai_fas.db`）为便携交付库，另提供 MySQL 8.0 兼容脚本。
 
 **文档组织**：严格遵循课程《概要设计说明书》五章标准结构：第 1 章文档概述、第 2 章系统结构图、第 3 章模块详细概述（M1~M10）、第 4 章数据库设计（40 业务表 + 1 运行时表）、第 5 章接口设计（103 个 REST 端点）。
 
@@ -50,11 +50,11 @@
 
 | 序号 | 文档名 | 作者 | 时间 | 版本 |
 | --- | --- | --- | --- | --- |
-| 1 | 基于AI智能体的多上市公司财务报表分析系统_需求定义书.md / .docx | 项目组 | 2026-12 | V2.0 |
-| 2 | outputs/rtm_v2/需求口径变更说明_CR02.md & 需求跟踪矩阵_V2.0.xlsx | 项目组 | 2026-12 | V2.0 |
-| 3 | outputs/hld/接口契约_API_Contract.md | 架构开发组 | 2026-12 | V2.0 |
-| 4 | outputs/db_design/sql/ai_fas_pg14.sql / ai_fas_sqlite.sql / ai_fas_mysql.sql | 数据库设计组 | 2026-12 | V2.0 |
-| 5 | outputs/db_design/ai_fas_db_v2.xlsx & README.md | 数据库设计组 | 2026-12 | V2.0 |
+| 1 | 基于AI智能体的多上市公司财务报表总览与分析系统_需求定义书.md / .docx | 项目组 | 2026-12 | V2.0 |
+| 2 | docs/rtm/需求口径变更说明_CR02.md & 需求跟踪矩阵_V2.0.xlsx | 项目组 | 2026-12 | V2.0 |
+| 3 | docs/hld/接口契约_API_Contract.md | 架构开发组 | 2026-12 | V2.0 |
+| 4 | docs/db_design/sql/ai_fas_pg14.sql / ai_fas_sqlite.sql / ai_fas_mysql.sql | 数据库设计组 | 2026-12 | V2.0 |
+| 5 | docs/db_design/ai_fas_db_v2.xlsx & README.md | 数据库设计组 | 2026-12 | V2.0 |
 | 6 | 概要设计说明书.docx（课程五章规范模板） | 实训课程组 | 2026-09 | V1.1 |
 
 ### 1.4 需求与设计追踪总览
@@ -81,7 +81,7 @@
 | FR-M4-03 | 三大报表勾稽校验 | P-08 | services/statements.py | /api/v1/statement-versions/{header_id}/reconcile | fin_reconciliation,fin_statement_header (AC-18) |
 | FR-M4-04 | 报表版本与口径管理(CR-01) | P-08 | services/statements.py | /api/v1/statement-versions/{header_id}/activate<br>/api/v1/statement-versions/diff | fin_statement_header,fin_statement (AC-19) |
 | FR-M4-05 | 多法定报告期报表对比 | P-08 | services/statements.py | /api/v1/statement-versions/multi-period | fin_statement_header,fin_statement (AC-20) |
-| FR-M5-01 | 指标库与AST计算规则(13项) | P-09 | services/finance.py | /api/v1/indicator-definitions<br>/api/v1/indicator-runs | fin_indicator_def,fin_indicator (AC-21) |
+| FR-M5-01 | 指标库与AST计算规则(14项) | P-09 | services/finance.py | /api/v1/indicator-definitions<br>/api/v1/indicator-runs | fin_indicator_def,fin_indicator (AC-21) |
 | FR-M5-02 | 偿债能力分析 | P-09 | services/finance.py | /api/v1/indicators | fin_indicator_def,fin_indicator (AC-22) |
 | FR-M5-03 | 盈利能力分析 | P-09 | services/finance.py | /api/v1/indicators | fin_indicator_def,fin_indicator (AC-23) |
 | FR-M5-04 | 营运与研发效率分析 | P-09 | services/finance.py | /api/v1/indicators | fin_indicator_def,fin_indicator (AC-24) |
@@ -117,11 +117,11 @@
 
 ### 2.1 总体分层与多公司总览架构
 
-- **表现层（Vue 3 + TypeScript + Element Plus + ECharts 5）**：面向多上市公司分析体验重构四域 18 页交互视图，以**多公司财务报表总览大盘（P-01）**为默认入口，串联**跨公司横向对比工作台（P-12）**、**单公司深度驾驶舱（P-14）**、**公开财报同步与质量中心（P-04/P-05）**、**报表解析与溯源（P-08）**、**13 项指标分析（P-09）**、**全自选池风险预警中心（P-10）**、**单/多公司 AI 智能问答（P-11）**及**单/多公司研报审批发布（P-13）**。
+- **表现层（Vue 3 + TypeScript + Element Plus + ECharts 5）**：面向多上市公司分析体验重构四域 18 页交互视图，以**多公司财务报表总览大盘（P-01）**为默认入口，串联**跨公司横向对比工作台（P-12）**、**单公司深度驾驶舱（P-14）**、**公开财报同步与质量中心（P-04/P-05）**、**报表解析与溯源（P-08）**、**14 项指标分析（P-09）**、**全自选池风险预警中心（P-10）**、**单/多公司 AI 智能问答（P-11）**及**单/多公司研报审批发布（P-13）**。
 
 - **控制层（FastAPI 7 路由模块，103 个 `/api/v1` 端点）**：`administration.py`、`sources.py`、`agents.py`、`statements.py`、`finance.py`、`intelligence.py`、`portal.py`，统一经 `TransactionRoute` 事务包装、`Context` 安全上下文与 `Envelope<T>` 响应信封对外提供服务。
 
-- **业务层（9 大函数式服务模块）**：`administration`、`sources`、`agents`、`statements`、`finance`、`expressions`、`qa`、`reporting`、`portal`。新增多公司档案池服务、多公司总览大盘聚合、跨公司横向对比矩阵计算、东方财富 F10 公开财报批量同步与多公司 AI 问答/研报上下文编排。
+- **业务层（11 个函数式服务模块）**：`administration`、`companies`、`sources`、`eastmoney`、`agents`、`statements`、`finance`、`expressions`、`qa`、`reporting`、`portal`。新增多公司档案池服务、多公司总览大盘聚合、跨公司横向对比矩阵计算、东方财富 F10 公开财报批量同步与多公司 AI 问答/研报上下文编排。
 
 - **持久层（SQLAlchemy 2.0 双引擎动态映射）**：统一映射 40 张业务数据表并维护运行时辅助表 `fas_runtime_state`，兼容 PostgreSQL 14 生产库与 SQLite 3 本地交付库。
 
@@ -137,7 +137,7 @@
 
 4. **CR-01 三表勾稽与唯一生效激活**：校验资产=负债+权益（容限 `0.01` 万元）及跨表勾稽，受部分唯一索引 `uq_stmt_header_one_active` 保护完成原子激活；历史修订版本自动归档为只读。
 
-5. **法定报告期同口径指标计算与全池联动**：由 `expressions.py` AST 安全引擎自动计算 13 项标准财务指标（含 `RND_RATIO` 与 `OCF_TO_PROFIT`），同比严格匹配同类型法定报告期（`FY` 对比上一 `FY`，`Q3` 对比上年 `Q3`），并即时刷新总览大盘（`/overview`）、横向对比（`/comparisons`）、风险预警（`/alerts`）及 AI 智能体取数视图。
+5. **法定报告期同口径指标计算与全池联动**：由 `expressions.py` AST 安全引擎自动计算 14 项标准财务指标（含 `RND_RATIO` 与 `OCF_TO_PROFIT`），同比严格匹配同类型法定报告期（`FY` 对比上一 `FY`，`Q3` 对比上年 `Q3`），并即时刷新总览大盘（`/overview`）、横向对比（`/comparisons`）、风险预警（`/alerts`）及 AI 智能体取数视图。
 
 ## 3 模块详细概述
 
@@ -233,7 +233,7 @@
 | 2 | M2 公开财报数据采集与质量管理 | `POST /api/v1/data-sources` | 新增或更新public_api/file数据源配置，校验主机白名单与唯一编码。（权限：admin） |
 | 3 | M2 公开财报数据采集与质量管理 | `POST /api/v1/data-sources/{id}/test` | 通过adapters/outbound执行受控连通性探测。（权限：admin） |
 | 4 | M2 公开财报数据采集与质量管理 | `POST /api/v1/data-sources/{id}/extract` | 对指定数据源执行单次幂等抽取、清洗与质量评分。（权限：admin/analyst） |
-| 5 | M2 公开财报数据采集与质量管理 | `POST /api/v1/data-sources/sync-public` | [V2.0新增] 一键从东方财富F10公开接口拉取指定多公司与法定报告期三大合并报表，写入溯源字段并可选自动勾稽与重算13项指标。（权限：admin/analyst/cfo） |
+| 5 | M2 公开财报数据采集与质量管理 | `POST /api/v1/data-sources/sync-public` | [V2.0新增] 一键从东方财富F10公开接口拉取指定多公司与法定报告期三大合并报表，写入溯源字段并可选自动勾稽与重算14项指标。（权限：admin/analyst/cfo） |
 | 6 | M2 公开财报数据采集与质量管理 | `PUT /api/v1/data-sources/{id}/schedule` | 保存公开财报定期巡检Cron表达式与重试策略。（权限：admin） |
 | 7 | M2 公开财报数据采集与质量管理 | `GET /api/v1/etl-batches` | 分页查询采集与同步批次、缺失率、质量评分及阻断状态。（权限：admin/analyst/auditor/cfo） |
 | 8 | M2 公开财报数据采集与质量管理 | `POST /api/v1/etl-batches/{id}/validate` | 重扫归档报文重新校验质量评分并更新阻断标志。（权限：admin/analyst） |
@@ -338,7 +338,7 @@
 
 | 序号 | 功能点 | 功能点详细说明 |
 | --- | --- | --- |
-| 1 | 标准指标库与AST安全公式引擎 | （FR-M5-01, CR-02）内置13项上市公司标准财务指标（含ROE、净利率、毛利率、资产负债率、流动比率、速动比率、营收增长率、研发费用率RND_RATIO、净现比OCF_TO_PROFIT等），通过AST白名单解析禁止eval。 |
+| 1 | 标准指标库与AST安全公式引擎 | （FR-M5-01, CR-02）内置14项上市公司标准财务指标（含ROE、净利率、毛利率、资产负债率、流动比率、速动比率、总资产周转率ASSET_TURNOVER、营收增长率、研发费用率RND_RATIO、净现比OCF_TO_PROFIT等），通过AST白名单解析禁止eval。 |
 | 2 | 偿债能力分析 | （FR-M5-02）计算流动比率、速动比率、资产负债率、利息保障倍数；零分母或科目缺失统一输出null。 |
 | 3 | 盈利能力分析 | （FR-M5-03）计算毛利率、净利率、净资产收益率（ROE）并输出同口径上期同比与行业参考均值。 |
 | 4 | 营运与研发投入分析 | （FR-M5-04）计算应收账款周转率（期初期末平均口径）与研发费用率（RND_EXP / REV × 100%）。 |
@@ -362,7 +362,7 @@
 
 | 序号 | 模块名称 | 接口路径 | 说明与权限 |
 | --- | --- | --- | --- |
-| 1 | M5 财务指标计算与比率分析 | `GET /api/v1/indicator-definitions` | 查询13项标准财务指标定义、公式与引用标准科目。（权限：已登录五角色） |
+| 1 | M5 财务指标计算与比率分析 | `GET /api/v1/indicator-definitions` | 查询14项标准财务指标定义、公式与引用标准科目。（权限：已登录五角色） |
 | 2 | M5 财务指标计算与比率分析 | `POST /api/v1/indicator-definitions` | 新增或更新指标公式，通过AST白名单校验语法与科目合法性。（权限：analyst/admin） |
 | 3 | M5 财务指标计算与比率分析 | `GET /api/v1/indicators` | [V2.0升级] 查询指定公司法定报告期指标值、计算过程、同口径同比（FY/Q3严格匹配）与行业均值。（权限：已登录五角色） |
 | 4 | M5 财务指标计算与比率分析 | `POST /api/v1/indicator-runs` | [V2.0升级] 基于生效法定报告期报表触发单公司或多公司指标重算并记录source_snapshot。（权限：analyst/cfo） |
@@ -375,7 +375,7 @@
 | --- | --- | --- |
 | 1 | 多公司预警规则配置 | （FR-M6-01）由CFO/admin维护适用于全自选池上市公司的净现比、资产负债率、净利率、流动比率及披露完整性预警规则。 |
 | 2 | 全自选池异常指标识别 | （FR-M6-02, CR-02）支持单公司或全自选池批量运行预警检测，按（规则+公司+法定报告期）去重合并避免刷屏。 |
-| 3 | 多公司财务风险综合评分 | （FR-M6-03, CR-02）按偿债30%/盈利30%/现金流40%权重输出单公司评分或全自选池横向风险评分分布及公式轨迹。 |
+| 3 | 多公司财务风险综合评分 | （FR-M6-03, CR-02）按五维财务风险权重（偿债20%/盈利25%/营运15%/成长15%/现金流25%，结果保留2位小数）输出单公司评分或全自选池横向风险评分分布及公式轨迹。 |
 | 4 | 合规与公开披露风险提示 | （FR-M6-04）识别关键披露项缺口与极端周期亏损信号（如光伏周期毛利/净利承压），仅做风险提示不作法律或投资定性。 |
 | 5 | 预警推送与闭环处置跟踪 | （FR-M6-05）CFO指派责任人、写入risk_alert_event处置时间线与站内通知，关闭预警强制要求填写处置说明。 |
 
@@ -412,7 +412,7 @@
 | 序号 | 功能点 | 功能点详细说明 |
 | --- | --- | --- |
 | 1 | 单/多公司自然语言查询 | （FR-M7-01, CR-02）支持scope_type='single'单公司深挖与scope_type='multi'多公司横向对比提问（如“对比宁德时代、比亚迪与贵州茅台2025年毛利率与净现比”），受控查询取数，严禁原始SQL执行。 |
-| 2 | 对话式报告与跨公司解读 | （FR-M7-02）结合生效公开报表、13项指标与CAS知识库生成对比归因与结构化ECharts图表数据，缺失数据不捏造。 |
+| 2 | 对话式报告与跨公司解读 | （FR-M7-02）结合生效公开报表、14项指标与CAS知识库生成对比归因与结构化ECharts图表数据，缺失数据不捏造。 |
 | 3 | 公开财报溯源与引用 | （FR-M7-03）每条回答强制绑定逐公司的报告期、报表版本、公开披露出处citations与计算过程calc_process。 |
 | 4 | 多轮对话与上下文隔离 | （FR-M7-04）会话按user_id严格隔离，多公司会话逐一校验company_ids授权范围，历史消息读取重验权限。 |
 | 5 | 问答审计与反馈 | （FR-M7-05）用户评分与文字反馈绑定agent_version与task_id并写入sys_audit_log，固定附带“AI辅助解读，不构成投资建议”。 |
@@ -486,7 +486,7 @@
 | 序号 | 功能点 | 功能点详细说明 |
 | --- | --- | --- |
 | 1 | 单/多公司报告模板管理 | （FR-M9-01）维护单公司法定报告期深度研报模板、多公司横向对比总览研报模板、专项归因模板与IR对外口径模板。 |
-| 2 | 法定报告期深度报告生成 | （FR-M9-02）基于单公司生效三大报表、13项指标与风险信号自动生成结构化草稿，固化snapshot_meta与出处引用。 |
+| 2 | 法定报告期深度报告生成 | （FR-M9-02）基于单公司生效三大报表、14项指标与风险信号自动生成结构化草稿，固化snapshot_meta与出处引用。 |
 | 3 | 多公司横向对比研报生成 | （FR-M9-03, CR-02）支持scope_type='multi'与company_ids数组，一键生成跨5家真实上市公司的横向对比分析报告草稿。 |
 | 4 | 披露/IR材料辅助生成 | （FR-M9-04）IR口径报告自动执行字段脱敏并显式标注“非最终稿/非实时/已脱敏/不构成投资建议”。 |
 | 5 | 报告审核与发布流 | （FR-M9-05）基于乐观锁revision控制“草稿/退回→待审核→已审核→已发布只读”状态机，全链路留痕report_review_log。 |
@@ -565,7 +565,7 @@
 
 - **双引擎支持**：生产基准为 PostgreSQL 14（`pg_advisory_xact_lock` + `NUMERIC(18,2)` + `JSONB` + 部分唯一索引），本地交付库为 SQLite 3（`BEGIN IMMEDIATE` + `PRAGMA foreign_keys = ON` + 部分唯一索引），另提供 MySQL 8.0 InnoDB/utf8mb4 兼容建表脚本；应用启动时自动维护运行时辅助表 `fas_runtime_state`。
 
-- **V2.0 向后兼容扩展（CR-02）**：保持 40 张业务表主体结构与全部 83 条外键稳定，重点对 4 张核心表增补 16 个字段：`fin_company`（+6 列多公司档案与自选池字段）、`fin_statement_header`（+6 列法定报告期与公开披露溯源字段）、`qa_session`（+2 列多公司问答范围字段）、`report_doc`（+2 列多公司研报范围字段）；`fin_account` 扩展至 38 个标准科目；`fin_indicator_def` 补齐至 13 项标准财务指标；`sys_user_scope` 预置 5 角色 × 5 真实上市公司 = 25 条授权记录。
+- **V2.0 向后兼容扩展（CR-02）**：保持 40 张业务表主体结构与全部 83 条外键稳定，重点对 4 张核心表增补 16 个字段：`fin_company`（+6 列多公司档案与自选池字段）、`fin_statement_header`（+6 列法定报告期与公开披露溯源字段）、`qa_session`（+2 列多公司问答范围字段）、`report_doc`（+2 列多公司研报范围字段）；`fin_account` 扩展至 38 个标准科目；`fin_indicator_def` 补齐至 14 项标准财务指标；`sys_user_scope` 预置 5 角色 × 5 真实上市公司 = 25 条授权记录。
 
 - **预置 5 家真实上市公司（方案 A，全部 `is_demo=0`, `is_watchlist=1`, `data_provider='eastmoney'`）**：
 
@@ -787,11 +787,11 @@
 
 #### 4.5.4 上市公司主体与档案表（fin_company）
 
-上市公司主体与档案表（FR-M1-02,FR-M4-02,CR-02）：维护多真实上市公司证券代码、交易所、板块、行业、自选状态与公开数据源，支撑多公司总览与账套授权隔离
+上市公司主体与档案表（FR-M1-02,FR-M4-02,CR-02）：维护多真实上市公司证券代码、交易所、板块、行业、自选状态与公开数据源，支撑多公司总览与上市公司主体授权隔离
 
 | 字段 | 类型 | 约束 | 键 | 说明 |
 | --- | --- | --- | --- | --- |
-| `company_id` | BIGINT | GENERATED BY DEFAULT AS IDENTITY NOT NULL | PK | 主体账套主键 |
+| `company_id` | BIGINT | GENERATED BY DEFAULT AS IDENTITY NOT NULL | PK | 上市公司主体主键 |
 | `company_code` | VARCHAR(32) | NOT NULL | UQ | 公司简称编码 [如 CATL / BYD / MOUTAI / MIDEA / LONGI] |
 | `company_name` | VARCHAR(128) | NOT NULL | — | 上市公司全称 [如 宁德时代新能源科技股份有限公司] |
 | `stock_code` | VARCHAR(16) | — | — | 证券代码 [如 300750.SZ / 002594.SZ / 600519.SH] |
@@ -842,7 +842,7 @@
 | `source_code` | VARCHAR(32) | NOT NULL | UQ | 数据源编码 [全局唯一，如 DS-EM-CATL / DS-FILE-PUBLIC] |
 | `source_name` | VARCHAR(64) | NOT NULL | — | 数据源名称 |
 | `source_type` | VARCHAR(32) | NOT NULL | — | 数据源类型 [public_api 公开财报接口 / file 财报文件上传] |
-| `company_id` | BIGINT | NOT NULL | FK | 所属账套ID [关联 fin_company] |
+| `company_id` | BIGINT | NOT NULL | FK | 所属上市公司ID [关联 fin_company] |
 | `conn_config` | TEXT | NOT NULL | — | 连接配置与凭证(加密) [含endpoint与加密token] |
 | `extract_freq` | VARCHAR(32) | — | — | 调度Cron表达式 [如 0 2 * * *] |
 | `retry_times` | SMALLINT | NOT NULL DEFAULT 3 | — | 失败重试次数 |
@@ -859,13 +859,13 @@
 
 #### 4.5.7 数据源权限与脱敏策略表（sys_data_permission）
 
-数据源权限与脱敏策略表（FR-M1-05）：配置不同角色对账套/数据源的访问范围及敏感字段脱敏规则（P-15）
+数据源权限与脱敏策略表（FR-M1-05）：配置不同角色对上市公司主体/数据源的访问范围及敏感字段脱敏规则（P-15）
 
 | 字段 | 类型 | 约束 | 键 | 说明 |
 | --- | --- | --- | --- | --- |
 | `perm_id` | BIGINT | GENERATED BY DEFAULT AS IDENTITY NOT NULL | PK | 策略主键 |
 | `role_code` | VARCHAR(16) | NOT NULL | — | 授权角色编码 [analyst/cfo/ir/auditor/admin] |
-| `company_id` | BIGINT | NOT NULL | FK | 授权账套ID [关联 fin_company] |
+| `company_id` | BIGINT | NOT NULL | FK | 授权上市公司ID [关联 fin_company] |
 | `source_id` | BIGINT | DEFAULT NULL | FK | 数据源ID(空表示全源) [关联 data_source] |
 | `dept_id` | BIGINT | DEFAULT NULL | FK | 数据隔离部门ID [关联 org_department] |
 | `field_name` | VARCHAR(64) | NOT NULL | — | 受控字段名 [如 api_token / internal_note / valuation_note] |
@@ -1276,7 +1276,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 | `period` | VARCHAR(8) | NOT NULL | UQ | 法定报告期 [如 2025-12 / 2026-09] |
 | `total_score` | NUMERIC(5,2) | NOT NULL | — | 综合风险评分(0-100) [如 72.00] |
 | `risk_level` | VARCHAR(16) | NOT NULL | — | 风险等级 [低风险/中风险/高风险] |
-| `dimension_detail` | JSONB | NOT NULL | — | 分维度权重与得分JSON [偿债30%/盈利30%/现金流40%] |
+| `dimension_detail` | JSONB | NOT NULL | — | 分维度权重与得分JSON [五维权重: 偿债20%/盈利25%/营运15%/成长15%/现金流25%] |
 | `formula_trace` | TEXT | DEFAULT NULL | — | 归一化与加权公式明细 |
 | `created_at` | TIMESTAMP | NOT NULL DEFAULT CURRENT_TIMESTAMP | — | 评估时间 |
 
@@ -1289,7 +1289,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 | `session_id` | BIGINT | GENERATED BY DEFAULT AS IDENTITY NOT NULL | PK | 会话主键 |
 | `session_code` | VARCHAR(32) | NOT NULL | UQ | 会话编号 |
 | `user_id` | BIGINT | NOT NULL | FK | 所属用户ID [按用户隔离，关联 sys_user] |
-| `company_id` | BIGINT | NOT NULL | FK | 授权账套ID [关联 fin_company] |
+| `company_id` | BIGINT | NOT NULL | FK | 授权上市公司ID [关联 fin_company] |
 | `period` | VARCHAR(8) | — | — | 默认分析期间 |
 | `title` | VARCHAR(128) | NOT NULL | — | 会话标题 |
 | `context_summary` | TEXT | DEFAULT NULL | — | 超长上下文自动摘要 |
@@ -1306,12 +1306,12 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 | 字段 | 类型 | 约束 | 键 | 说明 |
 | --- | --- | --- | --- | --- |
 | `msg_id` | BIGINT | GENERATED BY DEFAULT AS IDENTITY NOT NULL | PK | 消息主键 |
-| `msg_code` | VARCHAR(32) | NOT NULL | UQ | 问答记录编号 [如 QA-DEMO-001] |
+| `msg_code` | VARCHAR(32) | NOT NULL | UQ | 问答记录编号 [如 QA-CATL-001] |
 | `session_id` | BIGINT | NOT NULL | FK | 所属会话ID [关联 qa_session] |
 | `user_id` | BIGINT | NOT NULL | FK | 提问用户ID [关联 sys_user] |
 | `question_text` | TEXT | NOT NULL | — | 用户自然语言问题 [禁止原始SQL和写操作] |
 | `intent_type` | VARCHAR(32) | — | — | 识别意图类型 [indicator_query/attribution/compare] |
-| `controlled_query_spec` | JSONB | DEFAULT NULL | — | 受控查询结构化参数JSON [只读授权账套] |
+| `controlled_query_spec` | JSONB | DEFAULT NULL | — | 受控查询结构化参数JSON [只读授权上市公司主体] |
 | `answer_text` | TEXT | NOT NULL | — | 智能体解读回答 [须标注不构成投资建议] |
 | `chart_data` | JSONB | DEFAULT NULL | — | 附带图表数据JSON |
 | `citations` | JSONB | NOT NULL | — | 数据溯源引用树JSON [缺失引用视为无效结论] |
@@ -1348,7 +1348,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 
 #### 4.5.29 报告模板表（report_template）
 
-报告模板表（FR-M9-01,FR-M9-04）：维护经营月报、专项分析、同业对标与IR披露模板及内外口径隔离标识（P-13）
+报告模板表（FR-M9-01,FR-M9-04）：维护法定报告期分析报告、专项分析、同业对标与IR披露模板及内外口径隔离标识（P-13）
 
 | 字段 | 类型 | 约束 | 键 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -1467,7 +1467,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 
 #### 4.5.35 用户数据范围授权表（sys_user_scope）
 
-用户数据范围授权表（FR-M1-02,FR-M1-05）：维护用户对多上市公司账套、部门、科目及指标的数据访问范围
+用户数据范围授权表（FR-M1-02,FR-M1-05）：维护用户对多上市公司主体、部门、科目及指标的数据访问范围
 
 | 字段 | 类型 | 约束 | 键 | 说明 |
 | --- | --- | --- | --- | --- |
@@ -1577,13 +1577,13 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 
 完整 V2.0 建表 DDL 与干净基础元数据脚本交付于：
 
-- `outputs/db_design/sql/ai_fas_pg14.sql`（PostgreSQL 14 正式基准，40 表 + 完整中文注释 + 部分唯一索引）
+- `docs/db_design/sql/ai_fas_pg14.sql`（PostgreSQL 14 正式基准，40 表 + 完整中文注释 + 部分唯一索引）
 
-- `outputs/db_design/sql/ai_fas_mysql.sql`（MySQL 8.0/5.7 InnoDB/utf8mb4，40 表）
+- `docs/db_design/sql/ai_fas_mysql.sql / ai_fas_mysql_full.sql`（MySQL 8.0/5.7 InnoDB/utf8mb4，40 表）
 
-- `outputs/db_design/sql/ai_fas_sqlite.sql`（SQLite 3 本地交付建表脚本，已验证零错误执行通过 `integrity_check` 与 `foreign_key_check`）
+- `docs/db_design/sql/ai_fas_sqlite.sql`（SQLite 3 本地交付建表脚本；另附全量业务导出 `docs/db_design/sql/ai_fas_mysql_full.sql`，已验证零错误执行通过 `integrity_check` 与 `foreign_key_check`）
 
-- `outputs/db_design/ai_fas_db_v2.xlsx`（41 页完整数据表结构说明书，含 `目录索引` + 40 张表 15 列规范字典）
+- `docs/db_design/ai_fas_db_v2.xlsx`（41 页完整数据表结构说明书，含 `目录索引` + 40 张表 15 列规范字典）
 
 ## 5 接口设计
 
@@ -1591,7 +1591,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 
 | 常量/配置 | 取值 | 说明 |
 | --- | --- | --- |
-| `DATABASE_URL` | 默认 `outputs/db_design/db/ai_fas.db`，可切换 PostgreSQL 14 | 双引擎持久化切换（`backend/app/core/config.py`） |
+| `DATABASE_URL` | 默认 `docs/db_design/db/ai_fas.db`，可切换 PostgreSQL 14 | 双引擎持久化切换（`backend/app/core/config.py`） |
 | `JWT_SECRET` | 环境变量配置（未配启动生成） | HS256 令牌签名密钥，多进程部署须统一配置 |
 | `CREDENTIAL_SECRET` | 环境变量 Fernet 密钥 | 数据源令牌与大模型 API Key 加密密钥 |
 | `OUTBOUND_HOSTS` | 允许出站主机白名单 | 包含 `datacenter.eastmoney.com` 等公开财报数据源域名 |
@@ -1641,7 +1641,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 | `save_source` | `api/sources.py` | `POST /api/v1/data-sources` | admin | {source_code, source_name, source_type, company_id, endpoint, token?, ...} | Envelope<SourceItem> | 新增或更新public_api/file数据源配置，校验主机白名单与唯一编码。 非空凭证经Fernet加密存储。 |
 | `test_source` | `api/sources.py` | `POST /api/v1/data-sources/{id}/test` | admin | 无 | Envelope<{connected, latency_ms, message}> | 通过adapters/outbound执行受控连通性探测。 受OUTBOUND_HOSTS白名单限制。 |
 | `extract` | `api/sources.py` | `POST /api/v1/data-sources/{id}/extract` | admin/analyst | {idempotency_key?} | Envelope<BatchResult> | 对指定数据源执行单次幂等抽取、清洗与质量评分。 重复idempotency_key幂等返回不重复建批。 |
-| `sync_public` | `api/sources.py` | `POST /api/v1/data-sources/sync-public` | admin/analyst/cfo | {company_ids?, periods?, provider?, auto_reconcile?, auto_calc_indicators?, idempotency_key?} | Envelope<PublicSyncResult> | [V2.0新增] 一键从东方财富F10公开接口拉取指定多公司与法定报告期三大合并报表，写入溯源字段并可选自动勾稽与重算13项指标。 单公司锁+幂等保护；拉取原始JSON同步归档etl_archive_file。 |
+| `sync_public` | `api/sources.py` | `POST /api/v1/data-sources/sync-public` | admin/analyst/cfo | {company_ids?, periods?, provider?, auto_reconcile?, auto_calc_indicators?, idempotency_key?} | Envelope<PublicSyncResult> | [V2.0新增] 一键从东方财富F10公开接口拉取指定多公司与法定报告期三大合并报表，写入溯源字段并可选自动勾稽与重算14项指标。 单公司锁+幂等保护；拉取原始JSON同步归档etl_archive_file。 |
 | `schedule` | `api/sources.py` | `PUT /api/v1/data-sources/{id}/schedule` | admin | {extract_freq, retry_times, retry_interval_sec} | Envelope<SourceScheduleOut> | 保存公开财报定期巡检Cron表达式与重试策略。 ETL_SCHEDULER_SECONDS>0时启用后台调度。 |
 | `batches` | `api/sources.py` | `GET /api/v1/etl-batches` | admin/analyst/auditor/cfo | ?source_id=&page=&page_size= | Envelope<Page<BatchItem>> | 分页查询采集与同步批次、缺失率、质量评分及阻断状态。 阻断批次会拦截下游指标重算。 |
 | `validate` | `api/sources.py` | `POST /api/v1/etl-batches/{id}/validate` | admin/analyst | 无 | Envelope<BatchValidation> | 重扫归档报文重新校验质量评分并更新阻断标志。 质量问题解决后调用本接口解除阻断。 |
@@ -1690,7 +1690,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 
 | 函数名 | 文件名 | 接口路径 | 权限 | 请求参数 | 返回值 | 功能说明与注意事项 |
 | --- | --- | --- | --- | --- | --- | --- |
-| `definitions` | `api/finance.py` | `GET /api/v1/indicator-definitions` | 已登录五角色 | ?category= | Envelope<IndicatorDef[]> | 查询13项标准财务指标定义、公式与引用标准科目。 支持按五大能力分类筛选。 |
+| `definitions` | `api/finance.py` | `GET /api/v1/indicator-definitions` | 已登录五角色 | ?category= | Envelope<IndicatorDef[]> | 查询14项标准财务指标定义、公式与引用标准科目。 支持按五大能力分类筛选。 |
 | `save_definition` | `api/finance.py` | `POST /api/v1/indicator-definitions` | analyst/admin | {ind_code, ind_name, ind_category, formula_expr, formula_desc, unit, is_external_visible} | Envelope<IndicatorDef> | 新增或更新指标公式，通过AST白名单校验语法与科目合法性。 非法表达式或未知科目拦截返回400。 |
 | `indicators` | `api/finance.py` | `GET /api/v1/indicators` | 已登录五角色 | ?company_id=&period=&category= | Envelope<IndicatorQueryOut> | [V2.0升级] 查询指定公司法定报告期指标值、计算过程、同口径同比（FY/Q3严格匹配）与行业均值。 IR角色仅返回is_external_visible=1指标；缺失返回null。 |
 | `run_indicators` | `api/finance.py` | `POST /api/v1/indicator-runs` | analyst/cfo | {company_id, period} 或 {company_ids, period} | Envelope<IndicatorRunOut> | [V2.0升级] 基于生效法定报告期报表触发单公司或多公司指标重算并记录source_snapshot。 关联批次质量阻断或报表未勾稽返回400。 |

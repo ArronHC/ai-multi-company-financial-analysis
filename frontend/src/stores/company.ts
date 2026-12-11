@@ -64,7 +64,11 @@ interface CompanyState {
   availablePeriods: PeriodOption[];
   loaded: boolean;
   loading: boolean;
+  overviewCache: Record<string, { ts: number; data: Record<string, any> }>;
 }
+
+let companiesPromise: Promise<CompanySummary[]> | null = null;
+const overviewInFlight = new Map<string, Promise<Record<string, any>>>();
 
 export const useCompanyStore = defineStore('company', {
   state: (): CompanyState => ({
@@ -75,6 +79,7 @@ export const useCompanyStore = defineStore('company', {
     availablePeriods: [...DEFAULT_PERIODS],
     loaded: false,
     loading: false,
+    overviewCache: {},
   }),
   getters: {
     currentCompany: (state): CompanySummary | null => {
@@ -150,43 +155,77 @@ export const useCompanyStore = defineStore('company', {
       }
     },
     async loadCompanies(force = false) {
-      if (this.loading) return this.companies;
       if (this.loaded && !force && this.companies.length > 0) return this.companies;
+      if (companiesPromise) return companiesPromise;
       this.loading = true;
-      try {
-        const res = await unwrap<{ items?: CompanySummary[] } | CompanySummary[]>(
-          http.get('/companies', { params: { watchlist_only: 1 } })
-        );
-        const items = Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [];
-        this.companies = items;
-        this.loaded = true;
+      companiesPromise = (async () => {
+        try {
+          const res = await unwrap<{ items?: CompanySummary[] } | CompanySummary[]>(
+            http.get('/companies', { params: { watchlist_only: 1 } })
+          );
+          const items = Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [];
+          this.companies = items;
+          this.loaded = true;
 
-        // Collect all periods across companies
-        const periodSet = new Set<string>();
-        for (const c of items) {
-          if (c.latest_period) periodSet.add(c.latest_period);
-          if (Array.isArray(c.available_periods)) {
-            c.available_periods.forEach((p) => periodSet.add(p));
+          // Collect all periods across companies
+          const periodSet = new Set<string>();
+          for (const c of items) {
+            if (c.latest_period) periodSet.add(c.latest_period);
+            if (Array.isArray(c.available_periods)) {
+              c.available_periods.forEach((p) => periodSet.add(p));
+            }
           }
+          if (periodSet.size > 0) {
+            this.syncPeriodsFromApi(Array.from(periodSet));
+          }
+          // Reset selectedCompanyId if no longer in pool
+          if (this.selectedCompanyId !== null && !items.some((c) => c.company_id === this.selectedCompanyId)) {
+            this.selectedCompanyId = null;
+          }
+          return items;
+        } catch {
+          return this.companies;
+        } finally {
+          this.loading = false;
+          companiesPromise = null;
         }
-        if (periodSet.size > 0) {
-          this.syncPeriodsFromApi(Array.from(periodSet));
-        }
-        // Reset selectedCompanyId if no longer in pool
-        if (this.selectedCompanyId !== null && !items.some((c) => c.company_id === this.selectedCompanyId)) {
-          this.selectedCompanyId = null;
-        }
-        return items;
-      } catch {
-        return this.companies;
-      } finally {
-        this.loading = false;
-      }
+      })();
+      return companiesPromise;
     },
     async ensureLoaded() {
       if (!this.loaded || this.companies.length === 0) {
         await this.loadCompanies();
       }
+    },
+    async fetchOverview(period?: string, reportType?: 'FY' | 'Q3', force = false): Promise<Record<string, any>> {
+      const targetPeriod = period || this.selectedPeriod;
+      const targetType = reportType || this.reportType;
+      const key = `${targetPeriod}::${targetType}`;
+      const cached = this.overviewCache[key];
+      if (!force && cached && Date.now() - cached.ts < 2000) {
+        return cached.data;
+      }
+      const existing = overviewInFlight.get(key);
+      if (existing) return existing;
+      const req = unwrap<Record<string, any>>(
+        http.get('/overview', { params: { period: targetPeriod, report_type: targetType } })
+      )
+        .then((data) => {
+          this.overviewCache[key] = { ts: Date.now(), data };
+          const periodsToSync =
+            Array.isArray(data.all_available_periods) && data.all_available_periods.length > 0
+              ? data.all_available_periods
+              : data.available_periods;
+          if (Array.isArray(periodsToSync) && periodsToSync.length > 0) {
+            this.syncPeriodsFromApi(periodsToSync);
+          }
+          return data;
+        })
+        .finally(() => {
+          overviewInFlight.delete(key);
+        });
+      overviewInFlight.set(key, req);
+      return req;
     },
     getCompanyLabel(companyId?: number | null): string {
       if (!companyId) return '全部上市公司';

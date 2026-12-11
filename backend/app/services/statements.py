@@ -449,7 +449,7 @@ def diff_versions(ctx, left_id, right_id):
     left = ctx.scoped_get("fin_statement_header", left_id)
     right = ctx.scoped_get("fin_statement_header", right_id)
     require((left.company_id, left.period, left.stmt_type) == (right.company_id, right.period, right.stmt_type),
-            "仅可比较同账套、期间和类型的报表版本")
+            "仅可比较同上市公司主体、期间和类型的报表版本")
     a = details(ctx, left)
     b = details(ctx, right)
     a_rows = {row["account_code"]: row for row in a["lines"]}

@@ -80,16 +80,16 @@ class Context(Repository):
         if company_id is None:
             if self.user:
                 company_id = min(self.scopes, default=None)
-                require(company_id is not None, "当前用户未分配账套范围", 403)
+                require(company_id is not None, "当前用户未分配上市公司范围", 403)
             else:
                 public_list = self.accessible_companies()
-                require(public_list, "未配置公开上市公司账套", 404)
+                require(public_list, "未配置公开上市公司主体", 404)
                 company_id = public_list[0].company_id
         if self.user:
-            require(company_id in self.scopes, "无权访问该账套", 403)
+            require(company_id in self.scopes, "无权访问该上市公司主体", 403)
         row = self.get("fin_company", company_id)
         require(row and row.status == 1 and (self.user or self.is_public_company(row)),
-                "账套不存在或无公开访问权限", 404 if self.user else 403)
+                "上市公司主体不存在或无公开访问权限", 404 if self.user else 403)
         self.audit_fields.setdefault("company_id", row.company_id)
         return row
 

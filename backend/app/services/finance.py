@@ -1,5 +1,5 @@
 from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from json import loads
 from statistics import mean
 
@@ -317,7 +317,7 @@ def transition_alert(ctx, identity, *, action, note, owner_id=None):
         assignee = ctx.need("sys_user", owner_id)
         scope = ctx.one("sys_user_scope", user_id=owner_id, company_id=row.company_id, status=1)
         require(assignee.status == 1 and scope and scope.dept_id in (None, assignee.dept_id),
-                "责任人不可用或无该账套权限")
+                "责任人不可用或无该上市公司主体权限")
         ctx.change(row, owner_id=owner_id, status=1, updated_at=now())
         notify_user(ctx, row, row.owner_id, "财务风险预警已指派")
     else:
@@ -333,28 +333,35 @@ def transition_alert(ctx, identity, *, action, note, owner_id=None):
 def risk_scores(ctx, company_id, period, metrics=None):
     if metrics is None:
         metrics = {item["ind_code"]: item for item in indicators(ctx, company_id, period)["items"]}
-    weights = loads(sources.setting(ctx, "risk.score_weights", '{"solvency":30,"profitability":30,"cashflow":40}'))
+    weights = loads(sources.setting(
+        ctx,
+        "risk.score_weights",
+        '{"solvency":20,"profitability":25,"operation":15,"growth":15,"cashflow":25}',
+    ))
     factors = {"solvency": ("CURRENT_RATIO", Decimal(50), Decimal(0)),
                "profitability": ("NET_MARGIN", Decimal(5), Decimal(20)),
                "cashflow": ("OCF_RATIO", Decimal(2), Decimal(70)),
                "operation": ("AR_TURNOVER", Decimal(10), Decimal(0)),
                "growth": ("REV_GROWTH", Decimal(2), Decimal(50))}
+    q2 = Decimal("0.01")
     detail = {}
     weighted = Decimal(0)
     for category, weight in weights.items():
         code, multiplier, base = factors[category]
         metric = metrics.get(code, {}).get("value")
-        score = max(Decimal(0), min(Decimal(100), base + metric * multiplier)) if metric is not None else None
-        contribution = Decimal(str(weight)) / 100 * score if score is not None else None
+        raw_score = max(Decimal(0), min(Decimal(100), base + metric * multiplier)) if metric is not None else None
+        score = raw_score.quantize(q2, rounding=ROUND_HALF_UP) if raw_score is not None else None
+        weight_ratio = Decimal(str(weight)) / Decimal(100)
+        contribution = (weight_ratio * score).quantize(q2, rounding=ROUND_HALF_UP) if score is not None else None
         if contribution is not None:
-            weighted += contribution
-        detail[category] = {"weight": Decimal(str(weight)) / 100, "score": score,
+            weighted += weight_ratio * score
+        detail[category] = {"weight": weight_ratio, "score": score,
                             "contribution": contribution, "indicator": code, "indicator_value": metric}
     complete = all(item["score"] is not None or not item["weight"] for item in detail.values())
-    total = round(weighted, 2) if complete else None
+    total = weighted.quantize(q2, rounding=ROUND_HALF_UP) if complete else None
     level = None if total is None else ("低风险" if total >= 80 else "中风险" if total >= 60 else "高风险")
-    trace = " + ".join(f'{item["score"]} × {item["weight"]}' for item in detail.values() if item["score"] is not None)
+    trace = " + ".join(f'{item["score"]:.2f} × {item["weight"]:.2f}' for item in detail.values() if item["score"] is not None)
     return {"total_score": total, "risk_level": level, "dimension_detail": detail,
-            "formula_trace": f"{trace} = {total}" if total is not None else "可用指标不足，暂不生成综合评分"}
+            "formula_trace": f"{trace} = {total:.2f}" if total is not None else "可用指标不足，暂不生成综合评分"}
 
 

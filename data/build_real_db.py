@@ -1,6 +1,7 @@
 """Build the V2.0 real listed-company SQLite database (`data/ai_fas_real.db`)
-from the baseline 40-table schema + `data/verified_financials.json`,
-and sync a runtime copy to `backend/.runtime/ai_fas.local.db`.
+directly from the canonical DDL (`docs/db_design/sql/ai_fas_sqlite.sql`)
++ `data/verified_financials.json`, and sync copies to
+`backend/.runtime/ai_fas.local.db` and `docs/db_design/db/ai_fas.db`.
 """
 from __future__ import annotations
 
@@ -13,6 +14,7 @@ from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+SQLITE_DDL = ROOT / "docs" / "db_design" / "sql" / "ai_fas_sqlite.sql"
 BASELINE_DB = ROOT / "docs" / "db_design" / "db" / "ai_fas.db"
 VERIFIED_JSON = ROOT / "data" / "verified_financials.json"
 TARGET_DB = ROOT / "data" / "ai_fas_real.db"
@@ -167,15 +169,13 @@ def pct_change(new: Decimal | None, old: Decimal | None) -> Decimal | None:
     return (new - old) / abs(old) * 100
 
 
-def ensure_column(cur: sqlite3.Cursor, table: str, col: str, ddl_type: str) -> None:
-    cols = {row[1] for row in cur.execute(f'PRAGMA table_info("{table}")').fetchall()}
-    if col not in cols:
-        cur.execute(f'ALTER TABLE "{table}" ADD COLUMN "{col}" {ddl_type}')
+def q2(val: Decimal) -> Decimal:
+    return val.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 
 def main() -> None:
-    if not BASELINE_DB.exists():
-        raise FileNotFoundError(f"Baseline DB not found: {BASELINE_DB}")
+    if not SQLITE_DDL.exists():
+        raise FileNotFoundError(f"Canonical SQLite DDL not found: {SQLITE_DDL}")
     if not VERIFIED_JSON.exists():
         raise FileNotFoundError(f"Verified financials JSON not found: {VERIFIED_JSON}")
 
@@ -185,41 +185,20 @@ def main() -> None:
     TARGET_DB.parent.mkdir(parents=True, exist_ok=True)
     if TARGET_DB.exists():
         TARGET_DB.unlink()
-    shutil.copyfile(BASELINE_DB, TARGET_DB)
 
     conn = sqlite3.connect(TARGET_DB)
     conn.row_factory = sqlite3.Row
+    conn.executescript(SQLITE_DDL.read_text(encoding="utf-8-sig"))
     cur = conn.cursor()
 
     try:
         cur.execute("PRAGMA foreign_keys = OFF")
         cur.execute("BEGIN TRANSACTION")
 
-        # 1. Backward-compatible schema extensions (40 tables intact)
-        ensure_column(cur, "fin_company", "exchange", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_company", "industry_name", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_company", "market_segment", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_company", "is_watchlist", "INTEGER NOT NULL DEFAULT 1")
-        ensure_column(cur, "fin_company", "data_provider", "TEXT DEFAULT 'eastmoney'")
-        ensure_column(cur, "fin_company", "company_profile", "TEXT DEFAULT NULL")
-
-        ensure_column(cur, "fin_statement_header", "report_type", "TEXT DEFAULT 'FY'")
-        ensure_column(cur, "fin_statement_header", "report_date", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_statement_header", "disclosure_date", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_statement_header", "accounting_standard", "TEXT DEFAULT 'CAS'")
-        ensure_column(cur, "fin_statement_header", "source_name", "TEXT DEFAULT NULL")
-        ensure_column(cur, "fin_statement_header", "source_url", "TEXT DEFAULT NULL")
-
-        ensure_column(cur, "qa_session", "scope_type", "TEXT NOT NULL DEFAULT 'single'")
-        ensure_column(cur, "qa_session", "company_ids_json", "TEXT DEFAULT NULL")
-
-        ensure_column(cur, "report_doc", "scope_type", "TEXT NOT NULL DEFAULT 'single'")
-        ensure_column(cur, "report_doc", "company_ids_json", "TEXT DEFAULT NULL")
-
-        # Drop runtime state table if baseline happened to have it
+        # 1. Drop runtime state table if DDL happened to create it
         cur.execute('DROP TABLE IF EXISTS "fas_runtime_state"')
 
-        # 2. Wipe all fictional transactional / company / peer / source rows
+        # 2. Wipe transactional / company / source / alert rows to populate verified V2.0 dataset
         tables_to_clear = [
             "peer_disclosure_check",
             "risk_alert_event",
@@ -253,7 +232,7 @@ def main() -> None:
             cur.execute(f'DELETE FROM "{tbl}"')
             cur.execute("DELETE FROM sqlite_sequence WHERE name = ?", (tbl,))
 
-        # 3. Clean sys_user emails & names (remove hczz.demo & 演示)
+        # 3. Clean sys_user emails & names (consistent V2.0 personas)
         users_meta = [
             (1, "analyst01", "陈明(财务分析师)", "analyst01@fin-overview.local"),
             (2, "cfo01", "周瑾(财务总监)", "cfo01@fin-overview.local"),
@@ -270,14 +249,7 @@ def main() -> None:
                 (rname, email, BCRYPT_DEMO2026, NOW_STR, NOW_STR, uid, uname),
             )
 
-        # 4. Expand fin_account with 12 new standard CAS accounts
-        for acc_id, acc_code, acc_name, std_code, cat, direction, is_leaf, parent_code in NEW_ACCOUNTS:
-            cur.execute(
-                """INSERT OR REPLACE INTO fin_account
-                   (account_id, account_code, account_name, std_code, category, direction, is_leaf, parent_code, status, created_at, updated_at)
-                   VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)""",
-                (acc_id, acc_code, acc_name, std_code, cat, direction, is_leaf, parent_code, NOW_STR, NOW_STR),
-            )
+        # 4. Read canonical 38 standard CAS accounts seeded by ai_fas_sqlite.sql
         account_by_std = {
             row["std_code"]: (row["account_id"], row["account_code"], row["account_name"])
             for row in cur.execute("SELECT account_id, account_code, account_name, std_code FROM fin_account").fetchall()
@@ -329,11 +301,12 @@ def main() -> None:
                WHERE agent_type='qa'""",
             (NOW_STR,),
         )
+        # Update ai_knowledge_base text to support CAS & continuous negative OCF retrieval
         cur.execute(
             """UPDATE ai_knowledge_base
                SET doc_content='依据中国企业会计准则(CAS)：资产总计=负债合计+所有者权益合计；利润总额-所得税费用=净利润；资产负债率高于65%需关注财务杠杆；净利率转负或经营现金流连续为负触发高风险预警。',
                    updated_at=?
-               WHERE kb_code='KB-FIN-01'""",
+               WHERE kb_id=1""",
             (NOW_STR,),
         )
 
@@ -727,20 +700,38 @@ def main() -> None:
                         (aid, NOW_STR),
                     )
 
-                # Compute & store risk_score_record
+                # Compute & store 5-dimension risk_score_record (20/25/15/15/25 = 100%)
                 cr = metrics.get("CURRENT_RATIO")
+                nm = metrics.get("NET_MARGIN")
+                ar_t = metrics.get("AR_TURNOVER")
+                rev_g = metrics.get("REV_GROWTH")
                 ocf_r = metrics.get("OCF_RATIO")
-                s_solv = max(Decimal(0), min(Decimal(100), cr * 50)) if cr is not None else Decimal(50)
-                s_prof = max(Decimal(0), min(Decimal(100), Decimal(20) + nm * 5)) if nm is not None else Decimal(50)
-                s_cf = max(Decimal(0), min(Decimal(100), Decimal(70) + ocf_r * 2)) if ocf_r is not None else Decimal(50)
-                total_score = (s_solv * Decimal("0.3") + s_prof * Decimal("0.3") + s_cf * Decimal("0.4")).quantize(Decimal("0.01"))
+
+                s_solv = q2(max(Decimal(0), min(Decimal(100), cr * 50))) if cr is not None else Decimal("50.00")
+                s_prof = q2(max(Decimal(0), min(Decimal(100), Decimal(20) + nm * 5))) if nm is not None else Decimal("50.00")
+                s_oper = q2(max(Decimal(0), min(Decimal(100), ar_t * 10))) if ar_t is not None else Decimal("50.00")
+                s_grow = q2(max(Decimal(0), min(Decimal(100), Decimal(50) + rev_g * 2))) if rev_g is not None else Decimal("50.00")
+                s_cf = q2(max(Decimal(0), min(Decimal(100), Decimal(70) + ocf_r * 2))) if ocf_r is not None else Decimal("50.00")
+
+                total_score = q2(
+                    s_solv * Decimal("0.20")
+                    + s_prof * Decimal("0.25")
+                    + s_oper * Decimal("0.15")
+                    + s_grow * Decimal("0.15")
+                    + s_cf * Decimal("0.25")
+                )
                 rlevel = "低风险" if total_score >= 80 else "中风险" if total_score >= 60 else "高风险"
                 dim_detail = {
-                    "solvency": {"weight": 0.3, "score": float(s_solv.quantize(Decimal("0.01"))), "indicator": "CURRENT_RATIO", "indicator_value": q4(cr)},
-                    "profitability": {"weight": 0.3, "score": float(s_prof.quantize(Decimal("0.01"))), "indicator": "NET_MARGIN", "indicator_value": q4(nm)},
-                    "cashflow": {"weight": 0.4, "score": float(s_cf.quantize(Decimal("0.01"))), "indicator": "OCF_RATIO", "indicator_value": q4(ocf_r)},
+                    "solvency": {"weight": 0.2, "score": float(s_solv), "contribution": float(q2(s_solv * Decimal("0.20"))), "indicator": "CURRENT_RATIO", "indicator_value": q4(cr)},
+                    "profitability": {"weight": 0.25, "score": float(s_prof), "contribution": float(q2(s_prof * Decimal("0.25"))), "indicator": "NET_MARGIN", "indicator_value": q4(nm)},
+                    "operation": {"weight": 0.15, "score": float(s_oper), "contribution": float(q2(s_oper * Decimal("0.15"))), "indicator": "AR_TURNOVER", "indicator_value": q4(ar_t)},
+                    "growth": {"weight": 0.15, "score": float(s_grow), "contribution": float(q2(s_grow * Decimal("0.15"))), "indicator": "REV_GROWTH", "indicator_value": q4(rev_g)},
+                    "cashflow": {"weight": 0.25, "score": float(s_cf), "contribution": float(q2(s_cf * Decimal("0.25"))), "indicator": "OCF_RATIO", "indicator_value": q4(ocf_r)},
                 }
-                trace = f"{s_solv:.2f} × 0.3 + {s_prof:.2f} × 0.3 + {s_cf:.2f} × 0.4 = {total_score:.2f}"
+                trace = (
+                    f"{s_solv:.2f} × 0.20 + {s_prof:.2f} × 0.25 + {s_oper:.2f} × 0.15"
+                    f" + {s_grow:.2f} × 0.15 + {s_cf:.2f} × 0.25 = {total_score:.2f}"
+                )
                 cur.execute(
                     """INSERT INTO risk_score_record
                        (company_id, period, total_score, risk_level, dimension_detail, formula_trace, created_at)

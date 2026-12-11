@@ -2,7 +2,7 @@
 
 > **版本基线**：V2.0（2026-12-09，对应需求变更 **CR-02**：全面面向多家真实 A 股上市公司公开披露财务报表，聚焦多公司总览大盘、跨公司横向对比、单公司深度下钻与多公司 AI 智能体分析）。  
 > **技术基线**：后端 `backend/`（Python 3.12 + FastAPI + SQLAlchemy 2.0）与前端 `frontend/`（Vue 3 + TypeScript + Element Plus + ECharts 5）的**唯一接口基准**。  
-> **数据库基线**：`outputs/db_design/db/ai_fas.db`（SQLite 3，40 张业务表 + 1 张运行时表 `fas_runtime_state`；支持通过 `DATABASE_URL` 切换至 PostgreSQL 14）。  
+> **数据库基线**：`docs/db_design/db/ai_fas.db` 与 `data/ai_fas_real.db`（SQLite 3，40 张业务表 + 1 张运行时表 `fas_runtime_state`；支持通过 `DATABASE_URL` 切换至 PostgreSQL 14）。  
 > **预置真实上市公司（方案 A，全部 `is_demo=0`, `is_watchlist=1`）**：宁德时代（`300750.SZ`）、比亚迪（`002594.SZ`）、贵州茅台（`600519.SH`）、美的集团（`000333.SZ`）、隆基绿能（`601012.SH`）；6 个法定报告期：`2022-12`、`2023-12`、`2024-12`、`2025-12`（`FY`）+ `2025-09`、`2026-09`（`Q3`）。
 
 ---

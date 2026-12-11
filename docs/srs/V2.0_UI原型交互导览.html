@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V2.0 UI 原型交互导览 · 基于AI智能体的多上市公司财务报表总览与分析系统</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --primary: #14325c;
+      --accent: #2563eb;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --line: #dbe3ee;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header {
+      background: linear-gradient(120deg, var(--navy), var(--primary));
+      color: #fff;
+      padding: 20px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent);
+    }
+    header h1 { margin: 0 0 6px; font-size: 20px; }
+    header p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+    }
+    .toolbar {
+      max-width: 1440px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .search-box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      min-width: 240px;
+      font-size: 13px;
+    }
+    .workspace {
+      max-width: 1440px;
+      margin: 16px auto 36px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .nav-list {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+    .nav-item {
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover { background: #f8fafc; border-color: var(--line); }
+    .nav-item.active { background: #eff6ff; border-color: var(--accent); }
+    .nav-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .code-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: #dbeafe;
+      border-radius: 4px;
+      padding: 2px 6px;
+    }
+    .domain-tag { font-size: 11px; color: var(--muted); }
+    .nav-title { font-size: 14px; font-weight: 700; margin: 4px 0 2px; }
+    .nav-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .stage {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .stage-head h2 { margin: 0 0 6px; font-size: 18px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted); }
+    .meta-chip {
+      background: #f1f5f9;
+      border-radius: 6px;
+      padding: 3px 8px;
+      color: #334155;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .shot-frame {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0f172a;
+      cursor: zoom-in;
+    }
+    .shot-frame img { display: block; width: 100%; height: auto; }
+    .flow-box {
+      margin-top: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>V2.0 UI 原型交互导览 · 基于AI智能体的多上市公司财务报表总览与分析系统</h1>
+      <p>覆盖四域 18 个高保真实景页面（P-01 ~ P-18）｜ 5 家真实 A 股上市公司 × 6 个法定报告期 × 14 项标准财务指标</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge">分辨率基线 1440×900</span>
+      <span class="badge">离线可用零外部依赖</span>
+      <span class="badge">点击图片放大审阅</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="tabs" id="domainTabs"></div>
+    <input class="search-box" id="searchInput" type="search" placeholder="按页面编号、名称、FR 或功能筛选..." />
+  </div>
+
+  <div class="workspace">
+    <div class="nav-list" id="navList"></div>
+    <div class="stage" id="stage"></div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    const PAGES = [
+      { code: "P-01", route: "/#/p-01", domain: "总览与决策", title: "多公司总览门户", roles: "公开 + 全角色", fr: "FR-M10-01/02", img: "../screenshots/p01_portal_overview.png", desc: "默认公开门户首页，展示 5 家真实 A 股上市公司（宁德时代、比亚迪、贵州茅台、美的集团、隆基绿能）2025 年报总览指标、营收净利润对比图与实时多公司列表。" },
+      { code: "P-02", route: "/#/p-02", domain: "独立认证页", title: "登录与注册", roles: "公开", fr: "FR-M1-01", img: "../screenshots/p02_auth_login.png", desc: "支持图形验证码校验、5 角色快速体验填充（统一演示密码 Demo2026）、连续 5 次密码错误锁定 15 分钟防护及新用户自助注册。" },
+      { code: "P-14", route: "/#/p-14", domain: "总览与决策", title: "财务总览驾驶舱", roles: "全已登录角色", fr: "FR-M10-01", img: "../screenshots/p14_dashboard.png", desc: "支持“多公司总览模式 / 单公司聚焦模式”自由切换，呈现合计营收、历年指标趋势叠加折线图、ROE vs 资产负债率分布气泡与多公司核心排行榜。" },
+      { code: "P-08", route: "/#/p-08", domain: "财务核心分析", title: "报表解析与口径（CR-01）", roles: "全已登录角色", fr: "FR-M4-01~05", img: "../screenshots/p08_statement_cr01.png", desc: "展示三大合并报表公开披露信息、38 个 CAS 标准科目金额明细与置信度；严格落地 CR-01 同期间多版本不覆盖、经复核+勾稽后唯一生效只读展示。" },
+      { code: "P-09", route: "/#/p-09", domain: "财务核心分析", title: "多公司指标对比与指标库", roles: "全已登录角色", fr: "FR-M5-01~05", img: "../screenshots/p09_indicator_comparison.png", desc: "横向矩阵对比 14 项标准财务指标（含资产周转率 ASSET_TURNOVER、研发费用率、净现比），并支持查看同口径同比、AST 安全公式库与分组/趋势可视化。" },
+      { code: "P-10", route: "/#/p-10", domain: "财务核心分析", title: "跨公司风险预警与五维评分", roles: "cfo/analyst/auditor/admin", fr: "FR-M6-01~05", img: "../screenshots/p10_risk_alert_5dim.png", desc: "集中管理全池告警与指派/关闭处置时间线，按偿债 20%/盈利 25%/营运 15%/成长 15%/现金流 25% 五维权重输出保留 2 位小数的风险总分与公式轨迹。" },
+      { code: "P-12", route: "/#/p-12", domain: "财务核心分析", title: "深度对标与披露核查", roles: "ir/cfo/analyst/auditor", fr: "FR-M8-01~05", img: "../screenshots/p12_peer_benchmark.png", desc: "呈现多公司财务能力五维雷达图、盈利与杠杆柱状图、三大报表横向规模对比表，支持监管披露完整性缺口核查及扩展同业样本库。" },
+      { code: "P-13", route: "/#/p-13", domain: "财务核心分析", title: "智能报告中心", roles: "全已登录角色", fr: "FR-M9-01~05", img: "../screenshots/p13_report_center.png", desc: "一键生成单公司法定报告期报告、多公司横向对比报告及对外脱敏 IR 披露材料，内置草稿→审批→发布只读状态机与数据来源引用标签。" },
+      { code: "P-11", route: "/#/p-11", domain: "AI 智能体与数据", title: "多公司智能问答与溯源", roles: "全已登录角色", fr: "FR-M7-01~05", img: "../screenshots/p11_multi_company_qa.png", desc: "支持单/多公司自然语言问答、结构化图表自动渲染与数据溯源，大模型不可用时降级至规则引擎；非法 SQL/越权探测实时拦截返回 HTTP 403。" },
+      { code: "P-07", route: "/#/p-07", domain: "AI 智能体与数据", title: "工作流编排与执行监控", roles: "analyst/admin/cfo/auditor", fr: "FR-M3-02/04, FR-M7-01", img: "../screenshots/p07_workflow_dag.png", desc: "可视化编排 WF-PUBLIC-CLOSE（公开财报同步与分析闭环）五节点 DAG 工作流，服务端执行 DFS 环路检测拦截循环依赖并记录节点运行日志。" },
+      { code: "P-06", route: "/#/p-06", domain: "AI 智能体与数据", title: "智能体与大模型管理", roles: "admin/analyst/cfo/auditor", fr: "FR-M3-01/03/05", img: "../screenshots/p06_agent_manage.png", desc: "管理业务智能体提示词、大模型服务配置（主/备/规则引擎与连通性测试）及 CAS 会计准则与披露知识库。" },
+      { code: "P-04", route: "/#/p-04", domain: "AI 智能体与数据", title: "公开数据源与归档", roles: "admin/analyst/auditor", fr: "FR-M2-01/02/04/05", img: "../screenshots/p04_data_sources.png", desc: "对接东方财富 F10 公开接口与文件导入源，支持多公司多期公开财报批量拉取、原始 JSON 报文归档与 SHA-256 哈希核验。" },
+      { code: "P-05", route: "/#/p-05", domain: "AI 智能体与数据", title: "数据质量看板", roles: "admin/analyst/auditor/cfo", fr: "FR-M2-03/05", img: "../screenshots/p05_data_quality.png", desc: "实时监控各上市公司抽取批次的缺失率与重复异常拦截规则，展示 90 份公开报表的质量检核状态。" },
+      { code: "P-18", route: "/#/p-18", domain: "系统治理与消息", title: "公告与消息中心", roles: "全已登录角色", fr: "FR-M10-02", img: "../screenshots/p18_announcements.png", desc: "汇总平台公告、预警指派消息与报告流转通知，支持标记已读与管理员定点发布公告。" },
+      { code: "P-17", route: "/#/p-17", domain: "系统治理与消息", title: "操作审计日志", roles: "auditor/admin/cfo", fr: "FR-M1-04", img: "../screenshots/p17_audit_logs.png", desc: "不可篡改全链路审计日志，记录登录、越权拦截、版本激活与参数变更操作人、耗时及结果并支持 CSV 导出。" },
+      { code: "P-03", route: "/#/p-03", domain: "系统治理与消息", title: "组织与权限管理", roles: "admin/cfo/auditor", fr: "FR-M1-02/03", img: "../screenshots/p03_org_users_scope.png", desc: "管理组织部门、账号角色分配、5 家上市公司档案与 25 条 sys_user_scope 多公司数据范围授权。" },
+      { code: "P-15", route: "/#/p-15", domain: "系统治理与消息", title: "参数与脱敏策略", roles: "admin/cfo/auditor", fr: "FR-M10-03, FR-M1-05", img: "../screenshots/p15_system_params.png", desc: "外置维护质量缺失率阻断阈值、五维风险评分权重 JSON 及多角色数据源敏感字段脱敏策略。" },
+      { code: "P-16", route: "/#/p-16", domain: "系统治理与消息", title: "统一数据字典", roles: "全已登录角色", fr: "FR-M10-04", img: "../screenshots/p16_dictionary.png", desc: "统一管理 5 大行业分类、报表类型、科目大类与能力维度字典，支持启停维护与被引用防误删拦截。" }
+    ];
+
+    const DOMAINS = ["全部页面", "总览与决策", "独立认证页", "财务核心分析", "AI 智能体与数据", "系统治理与消息"];
+    let currentDomain = "全部页面";
+    let currentCode = "P-01";
+    let keyword = "";
+
+    function filteredPages() {
+      return PAGES.filter((p) => {
+        const domainOk = currentDomain === "全部页面" || p.domain === currentDomain;
+        const q = keyword.trim().toLowerCase();
+        const kwOk = !q || [p.code, p.title, p.domain, p.fr, p.desc].join(" ").toLowerCase().includes(q);
+        return domainOk && kwOk;
+      });
+    }
+
+    function renderTabs() {
+      const el = document.getElementById("domainTabs");
+      el.innerHTML = DOMAINS.map((d) =>
+        `<button class="tab-btn ${d === currentDomain ? "active" : ""}" onclick="selectDomain('${d}')">${d}</button>`
+      ).join("");
+    }
+
+    function renderList() {
+      const list = filteredPages();
+      if (!list.some((p) => p.code === currentCode) && list.length > 0) {
+        currentCode = list[0].code;
+      }
+      const el = document.getElementById("navList");
+      el.innerHTML = list.map((p) => `
+        <div class="nav-item ${p.code === currentCode ? "active" : ""}" onclick="selectPage('${p.code}')">
+          <div class="nav-top">
+            <span class="code-pill">${p.code}</span>
+            <span class="domain-tag">${p.domain}</span>
+          </div>
+          <div class="nav-title">${p.title}</div>
+          <div class="nav-desc">${p.fr} · ${p.roles}</div>
+        </div>
+      `).join("") || "<p style='padding:12px;color:#64748b'>无匹配页面</p>";
+    }
+
+    function renderStage() {
+      const list = filteredPages();
+      const idx = list.findIndex((p) => p.code === currentCode);
+      const page = list[idx] || PAGES[0];
+      const prevCode = list[(idx - 1 + list.length) % list.length]?.code || page.code;
+      const nextCode = list[(idx + 1) % list.length]?.code || page.code;
+
+      document.getElementById("stage").innerHTML = `
+        <div class="stage-head">
+          <div>
+            <h2>${page.code} · ${page.title}</h2>
+            <div class="meta-row">
+              <span class="meta-chip">所属域：${page.domain}</span>
+              <span class="meta-chip">前端路由：${page.route}</span>
+              <span class="meta-chip">访问权限：${page.roles}</span>
+              <span class="meta-chip">关联需求：${page.fr}</span>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="selectPage('${prevCode}')">← 上一页</button>
+            <button class="btn btn-primary" onclick="selectPage('${nextCode}')">下一页 →</button>
+            <button class="btn" onclick="openZoom('${page.img}')">放大原图</button>
+          </div>
+        </div>
+        <div class="shot-frame" onclick="openZoom('${page.img}')">
+          <img src="${page.img}" alt="${page.code} ${page.title}" />
+        </div>
+        <div class="flow-box">
+          <strong>页面定位与核心交互说明：</strong>${page.desc}
+        </div>
+      `;
+    }
+
+    window.selectDomain = (d) => { currentDomain = d; renderAll(); };
+    window.selectPage = (code) => { currentCode = code; renderAll(); };
+    window.openZoom = (src) => {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    };
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      keyword = e.target.value;
+      renderAll();
+    });
+
+    function renderAll() {
+      renderTabs();
+      renderList();
+      renderStage();
+    }
+    renderAll();
+  </script>
+</body>
+</html>

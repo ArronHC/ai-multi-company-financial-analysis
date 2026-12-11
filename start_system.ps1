@@ -10,6 +10,8 @@ $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
 $RootDir = $PSScriptRoot
 $BackendDir = Join-Path $RootDir "backend"
 $FrontendDir = Join-Path $RootDir "frontend"
+$RuntimeDir = Join-Path $BackendDir ".runtime"
+$PidsFile = Join-Path $RuntimeDir "pids.json"
 $BackendPort = 8000
 $FrontendPort = 5173
 $BackendUrl = "http://127.0.0.1:$BackendPort"
@@ -102,8 +104,33 @@ if ($Stop) {
     Write-Info "正在停止前后端本地服务..."
     Stop-ServiceOnPort -Port $BackendPort -Label "FastAPI 后端"
     Stop-ServiceOnPort -Port $FrontendPort -Label "Vite 前端"
+    if (Test-Path $PidsFile) {
+        try {
+            $pidData = Get-Content -Path $PidsFile -Raw -Encoding UTF8 | ConvertFrom-Json
+            foreach ($prop in @("backendShellPid", "frontendShellPid")) {
+                $shellPid = $pidData.$prop
+                if ($shellPid) {
+                    $proc = Get-Process -Id ([int]$shellPid) -ErrorAction SilentlyContinue
+                    if ($proc -and $proc.ProcessName -match "^(powershell|pwsh)$") {
+                        Stop-Process -Id ([int]$shellPid) -Force -ErrorAction SilentlyContinue
+                        Write-Ok "已关闭残留终端窗口 (PID=$shellPid)"
+                    }
+                }
+            }
+        } catch {}
+        Remove-Item -Path $PidsFile -Force -ErrorAction SilentlyContinue
+    }
     Write-Ok "服务停止完成。"
     exit 0
+}
+
+$TrackedShellPids = @{ backendShellPid = $null; frontendShellPid = $null }
+if (Test-Path $PidsFile) {
+    try {
+        $oldPids = Get-Content -Path $PidsFile -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ($oldPids.backendShellPid) { $TrackedShellPids.backendShellPid = $oldPids.backendShellPid }
+        if ($oldPids.frontendShellPid) { $TrackedShellPids.frontendShellPid = $oldPids.frontendShellPid }
+    } catch {}
 }
 
 # 1. 启动后端
@@ -132,7 +159,8 @@ if (Test-HttpReady "$BackendUrl/health") {
 
     Write-Info "正在启动 FastAPI 后端服务 (端口 $BackendPort)..."
     $backendPs = "`$Host.UI.RawUI.WindowTitle = 'AI财务分析系统 - 后端服务 ($BackendPort)'; Set-Location -LiteralPath '$BackendDir'; & $pyCmd"
-    Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $backendPs) -WorkingDirectory $BackendDir
+    $backendProc = Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $backendPs) -WorkingDirectory $BackendDir -PassThru
+    $TrackedShellPids.backendShellPid = $backendProc.Id
 }
 
 # 2. 启动前端
@@ -152,8 +180,14 @@ if (Test-HttpReady $FrontendUrl) {
 
     Write-Info "正在启动 Vite 前端服务 (端口 $FrontendPort)..."
     $frontendPs = "`$Host.UI.RawUI.WindowTitle = 'AI财务分析系统 - 前端界面 ($FrontendPort)'; Set-Location -LiteralPath '$FrontendDir'; npm run dev -- --host 127.0.0.1 --port $FrontendPort"
-    Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $frontendPs) -WorkingDirectory $FrontendDir
+    $frontendProc = Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-ExecutionPolicy", "Bypass", "-Command", $frontendPs) -WorkingDirectory $FrontendDir -PassThru
+    $TrackedShellPids.frontendShellPid = $frontendProc.Id
 }
+
+if (-not (Test-Path $RuntimeDir)) {
+    New-Item -ItemType Directory -Path $RuntimeDir -Force | Out-Null
+}
+$TrackedShellPids | ConvertTo-Json | Set-Content -Path $PidsFile -Encoding UTF8
 
 # 3. 等待健康检查就绪
 Write-Info "等待前后端服务就绪..."

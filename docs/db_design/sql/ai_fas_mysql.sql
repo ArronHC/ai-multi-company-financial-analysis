@@ -119,7 +119,7 @@ CREATE TABLE `sys_user` (
 -- Table structure for fin_company (上市公司主体与档案表)
 -- ----------------------------
 CREATE TABLE `fin_company` (
-  `company_id` BIGINT AUTO_INCREMENT NOT NULL COMMENT '主体账套主键',
+  `company_id` BIGINT AUTO_INCREMENT NOT NULL COMMENT '上市公司主体主键',
   `company_code` VARCHAR(32) NOT NULL COMMENT '公司简称编码 [如 CATL / BYD / MOUTAI / MIDEA / LONGI]',
   `company_name` VARCHAR(128) NOT NULL COMMENT '上市公司全称 [如 宁德时代新能源科技股份有限公司]',
   `stock_code` VARCHAR(16) COMMENT '证券代码 [如 300750.SZ / 002594.SZ / 600519.SH]',
@@ -137,7 +137,7 @@ CREATE TABLE `fin_company` (
   `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`company_id`),
   UNIQUE KEY `uq_fin_company_code` (`company_code`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='上市公司主体与档案表（FR-M1-02,FR-M4-02,CR-02）：维护多真实上市公司证券代码、交易所、板块、行业、自选状态与公开数据源，支撑多公司总览与账套授权隔离';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='上市公司主体与档案表（FR-M1-02,FR-M4-02,CR-02）：维护多真实上市公司证券代码、交易所、板块、行业、自选状态与公开数据源，支撑多公司总览与数据范围授权隔离';
 
 -- ----------------------------
 -- Table structure for sys_audit_log (操作审计日志表)
@@ -174,7 +174,7 @@ CREATE TABLE `data_source` (
   `source_code` VARCHAR(32) NOT NULL COMMENT '数据源编码 [全局唯一，如 DS-EM-CATL / DS-FILE-PUBLIC]',
   `source_name` VARCHAR(64) NOT NULL COMMENT '数据源名称',
   `source_type` VARCHAR(32) NOT NULL COMMENT '数据源类型 [public_api 公开财报接口 / file 财报文件上传]',
-  `company_id` BIGINT NOT NULL COMMENT '所属账套ID [关联 fin_company]',
+  `company_id` BIGINT NOT NULL COMMENT '所属上市公司主体ID [关联 fin_company]',
   `conn_config` TEXT NOT NULL COMMENT '连接配置与凭证(加密) [含endpoint与加密token]',
   `extract_freq` VARCHAR(32) COMMENT '调度Cron表达式 [如 0 2 * * *]',
   `retry_times` SMALLINT NOT NULL DEFAULT 3 COMMENT '失败重试次数',
@@ -201,7 +201,7 @@ CREATE TABLE `data_source` (
 CREATE TABLE `sys_data_permission` (
   `perm_id` BIGINT AUTO_INCREMENT NOT NULL COMMENT '策略主键',
   `role_code` VARCHAR(16) NOT NULL COMMENT '授权角色编码 [analyst/cfo/ir/auditor/admin]',
-  `company_id` BIGINT NOT NULL COMMENT '授权账套ID [关联 fin_company]',
+  `company_id` BIGINT NOT NULL COMMENT '授权上市公司主体ID [关联 fin_company]',
   `source_id` BIGINT DEFAULT NULL COMMENT '数据源ID(空表示全源) [关联 data_source]',
   `dept_id` BIGINT DEFAULT NULL COMMENT '数据隔离部门ID [关联 org_department]',
   `field_name` VARCHAR(64) NOT NULL COMMENT '受控字段名 [如 api_token / internal_note / valuation_note]',
@@ -217,7 +217,7 @@ CREATE TABLE `sys_data_permission` (
   CONSTRAINT `fk_sys_data_permission_dept_id` FOREIGN KEY (`dept_id`) REFERENCES `org_department` (`dept_id`) ON DELETE SET NULL,
   CONSTRAINT `fk_sys_data_permission_updated_by` FOREIGN KEY (`updated_by`) REFERENCES `sys_user` (`user_id`) ON DELETE SET NULL,
   KEY `idx_perm_role_company` (`role_code`, `company_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='数据源权限与脱敏策略表（FR-M1-05）：配置不同角色对账套/数据源的访问范围及敏感字段脱敏规则（P-15）';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='数据源权限与脱敏策略表（FR-M1-05）：配置不同角色对上市公司主体/数据源的访问范围及敏感字段脱敏规则（P-15）';
 
 -- ----------------------------
 -- Table structure for etl_batch (数据抽取与归档批次表)
@@ -704,7 +704,7 @@ CREATE TABLE `qa_session` (
   `session_id` BIGINT AUTO_INCREMENT NOT NULL COMMENT '会话主键',
   `session_code` VARCHAR(32) NOT NULL COMMENT '会话编号',
   `user_id` BIGINT NOT NULL COMMENT '所属用户ID [按用户隔离，关联 sys_user]',
-  `company_id` BIGINT NOT NULL COMMENT '授权账套ID [关联 fin_company]',
+  `company_id` BIGINT NOT NULL COMMENT '授权上市公司主体ID [关联 fin_company]',
   `period` VARCHAR(8) COMMENT '默认分析期间',
   `title` VARCHAR(128) NOT NULL COMMENT '会话标题',
   `context_summary` TEXT DEFAULT NULL COMMENT '超长上下文自动摘要',
@@ -725,12 +725,12 @@ CREATE TABLE `qa_session` (
 -- ----------------------------
 CREATE TABLE `qa_message` (
   `msg_id` BIGINT AUTO_INCREMENT NOT NULL COMMENT '消息主键',
-  `msg_code` VARCHAR(32) NOT NULL COMMENT '问答记录编号 [如 QA-DEMO-001]',
+  `msg_code` VARCHAR(32) NOT NULL COMMENT '问答记录编号 [如 QA-CATL-001]',
   `session_id` BIGINT NOT NULL COMMENT '所属会话ID [关联 qa_session]',
   `user_id` BIGINT NOT NULL COMMENT '提问用户ID [关联 sys_user]',
   `question_text` TEXT NOT NULL COMMENT '用户自然语言问题 [禁止原始SQL和写操作]',
   `intent_type` VARCHAR(32) COMMENT '识别意图类型 [indicator_query/attribution/compare]',
-  `controlled_query_spec` JSON DEFAULT NULL COMMENT '受控查询结构化参数JSON [只读授权账套]',
+  `controlled_query_spec` JSON DEFAULT NULL COMMENT '受控查询结构化参数JSON [只读授权上市公司主体]',
   `answer_text` TEXT NOT NULL COMMENT '智能体解读回答 [须标注不构成投资建议]',
   `chart_data` JSON DEFAULT NULL COMMENT '附带图表数据JSON',
   `citations` JSON NOT NULL COMMENT '数据溯源引用树JSON [缺失引用视为无效结论]',
@@ -795,7 +795,7 @@ CREATE TABLE `report_template` (
   UNIQUE KEY `uq_report_tpl_code` (`template_code`),
   UNIQUE KEY `uq_report_tpl_name` (`template_name`),
   CONSTRAINT `fk_report_template_operator_id` FOREIGN KEY (`operator_id`) REFERENCES `sys_user` (`user_id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='报告模板表（FR-M9-01,FR-M9-04）：维护经营月报、专项分析、同业对标与IR披露模板及内外口径隔离标识（P-13）';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='报告模板表（FR-M9-01,FR-M9-04）：维护法定报告期分析、专项分析、同业对标与IR披露模板及内外口径隔离标识（P-13）';
 
 -- ----------------------------
 -- Table structure for report_doc (分析报告表)
@@ -932,7 +932,7 @@ CREATE TABLE `sys_user_scope` (
   CONSTRAINT `fk_user_scope_user` FOREIGN KEY (`user_id`) REFERENCES `sys_user` (`user_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_user_scope_company` FOREIGN KEY (`company_id`) REFERENCES `fin_company` (`company_id`) ON DELETE CASCADE,
   CONSTRAINT `fk_user_scope_dept` FOREIGN KEY (`dept_id`) REFERENCES `org_department` (`dept_id`) ON DELETE SET NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户数据范围授权表（FR-M1-02,FR-M1-05）：维护用户对多上市公司账套、部门、科目及指标的数据访问范围';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户数据范围授权表（FR-M1-02,FR-M1-05）：维护用户对多上市公司主体、部门、科目及指标的数据访问范围';
 
 -- ----------------------------
 -- Table structure for sys_announcement_read (公告消息已读记录表)
@@ -1077,9 +1077,9 @@ INSERT INTO `sys_data_permission` (`perm_id`, `role_code`, `company_id`, `source
 INSERT INTO `sys_data_permission` (`perm_id`, `role_code`, `company_id`, `source_id`, `dept_id`, `field_name`, `mask_rule`, `access_scope`, `status`, `updated_by`, `created_at`, `updated_at`) VALUES (2, 'ir', 1, NULL, 3, 'internal_note', 'full_mask', 'read', 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_data_permission` (`perm_id`, `role_code`, `company_id`, `source_id`, `dept_id`, `field_name`, `mask_rule`, `access_scope`, `status`, `updated_by`, `created_at`, `updated_at`) VALUES (3, 'auditor', 1, NULL, 4, 'api_token', 'keep_last4', 'export', 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_data_permission` (`perm_id`, `role_code`, `company_id`, `source_id`, `dept_id`, `field_name`, `mask_rule`, `access_scope`, `status`, `updated_by`, `created_at`, `updated_at`) VALUES (4, 'cfo', 1, NULL, NULL, 'api_token', 'keep_last4', 'export', 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (3, 'rule_engine', '本地财务规则引擎(离线降级)', 'fin-rule-v2', 'local://rule-engine', '', 0, NULL, 2000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (2, 'qwen', '通义千问备用大模型', 'qwen-plus', 'https://dashscope.aliyuncs.com/compatible-mode/v1', '', 0, 3, 30000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (1, 'openai', '主用大语言模型(OpenAI兼容)', 'gpt-4o-mini', 'https://api.openai.com/v1', '', 1, 2, 30000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (3, 'rule_engine', '本地财务规则引擎(离线降级)', 'fin-rule-v1', 'local://rule-engine', '', 0, NULL, 2000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (2, 'qwen', '通义千问备用大模型(演示占位)', 'qwen-max-demo', 'https://demo.example/llm/qwen', 'ENC(demo-key-backup)', 0, 3, 30000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `ai_llm_config` (`llm_id`, `provider_code`, `provider_name`, `model_name`, `api_endpoint`, `api_key_enc`, `is_primary`, `fallback_llm_id`, `timeout_ms`, `connectivity_status`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (1, 'openai', '主用大语言模型(演示占位)', 'gpt-4o-demo', 'https://demo.example/llm/primary', 'ENC(demo-key-primary)', 1, 2, 30000, 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `ai_knowledge_base` (`kb_id`, `kb_code`, `kb_name`, `doc_title`, `doc_file_name`, `doc_content`, `top_k`, `index_status`, `version`, `indexed_at`, `operator_id`, `is_deleted`, `created_at`, `updated_at`) VALUES (1, 'KB-CAS-01', '中国企业会计准则与多公司对标规范库', '上市公司三大合并报表勾稽与比率口径(CAS)', 'cas_standards_v2.md', '合并资产总计=负债合计+所有者权益合计；多上市公司对比须统一采用同类型法定报告期（FY年报或Q3三季报）及万元/亿元统一量纲；经营现金流净额与净利润比值（净现比）持续低于0.8需提示盈利质量关注。', 5, 1, 'V2.0', '2026-12-09 09:00:00', 5, 0, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `ai_knowledge_base` (`kb_id`, `kb_code`, `kb_name`, `doc_title`, `doc_file_name`, `doc_content`, `top_k`, `index_status`, `version`, `indexed_at`, `operator_id`, `is_deleted`, `created_at`, `updated_at`) VALUES (2, 'KB-IR-02', '上市公司信息披露与合规解读指引', '公开财报分析与免责规范', 'ir_disclosure_v2.md', '所有财务数据均须标注公开披露报告期、准则（CAS）及出处链接；AI辅助解读与横向对比结论仅作财务分析参考，不构成任何证券投资建议。', 5, 1, 'V2.0', '2026-12-09 09:00:00', 5, 0, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `ai_agent` (`agent_id`, `agent_code`, `agent_name`, `agent_type`, `llm_id`, `model_provider`, `model_name`, `tools`, `prompt_tpl`, `prompt_version`, `kb_id`, `status`, `timeout_ms`, `operator_id`, `is_deleted`, `created_at`, `updated_at`) VALUES (1, 'AGT-PARSE-01', '财报采集解析智能体', 'parse', 1, 'openai', 'gpt-4o-mini', '["sync_public_report","parse_excel","parse_pdf","map_account","reconcile_check"]', '对接公开披露三大合并报表与上传文件，严格按CAS标准映射科目并校验恒等勾稽，禁止篡改原始公开披露金额。', 'V2.0', 1, 1, 60000, 5, 0, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
@@ -1159,13 +1159,14 @@ INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_cate
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (4, 'INTEREST_COVERAGE', '利息保障倍数', 'solvency', 'EBIT / INTEREST_EXP', '息税前利润 / 利息支出', '["NET_PROFIT","TAX_EXP","INTEREST_EXP"]', '倍', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (5, 'GROSS_MARGIN', '毛利率', 'profitability', '(REV - COGS) / REV * 100', '(营业收入 - 营业成本) / 营业收入 × 100%', '["REV","COGS"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (6, 'NET_MARGIN', '净利率', 'profitability', 'NET_PROFIT / REV * 100', '净利润 / 营业收入 × 100%', '["NET_PROFIT","REV"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (7, 'ROE', '净资产收益率', 'profitability', 'NET_PROFIT / EQUITY_TOTAL * 100', '净利润 / 期末所有者权益合计 × 100%', '["NET_PROFIT","EQUITY_TOTAL"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (7, 'ROE', '净资产收益率', 'profitability', 'PARENT_NET_PROFIT / PARENT_EQUITY * 100', '归母净利润 / 归母所有者权益 × 100%', '["PARENT_NET_PROFIT","PARENT_EQUITY"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (8, 'AR_TURNOVER', '应收账款周转率', 'operation', 'REV / AVG(AR)', '营业收入 / 期初期末平均应收账款', '["REV","AR"]', '次', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (9, 'REV_GROWTH', '营收增长率', 'growth', '(REV - PREV_REV) / PREV_REV * 100', '(本期营业收入 - 同口径上期营收) / 同口径上期营收 × 100%', '["REV"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (9, 'REV_GROWTH', '营收同比增长率', 'growth', '(REV - PREV_REV) / PREV_REV * 100', '(本期营业收入 - 去年同期营业收入) / 去年同期营业收入 × 100%', '["REV"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (10, 'OCF_RATIO', '经营现金流比率', 'cashflow', 'OCF / CL_TOTAL * 100', '经营活动现金流量净额 / 流动负债合计 × 100%', '["OCF","CL_TOTAL"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (11, 'FREE_CASH_FLOW', '自由现金流', 'cashflow', 'OCF - CAPEX', '经营活动现金流量净额 - 资本性支出', '["OCF","CAPEX"]', '万元', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (12, 'RND_RATIO', '研发费用率', 'growth', 'RND_EXP / REV * 100', '研发费用 / 营业收入 × 100%', '["RND_EXP","REV"]', '%', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (13, 'OCF_TO_PROFIT', '净现比', 'cashflow', 'OCF / NET_PROFIT', '经营活动现金流量净额 / 净利润', '["OCF","NET_PROFIT"]', '倍', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `fin_indicator_def` (`ind_def_id`, `ind_code`, `ind_name`, `ind_category`, `formula_expr`, `formula_desc`, `ref_accounts`, `unit`, `is_external_visible`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (14, 'ASSET_TURNOVER', '总资产周转率', 'operation', 'REV / ASSET_TOTAL', '营业收入 / 资产总计', '["REV","ASSET_TOTAL"]', '次', 1, 1, 1, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `risk_alert_rule` (`rule_id`, `rule_code`, `rule_name`, `rule_category`, `ind_code`, `condition_expr`, `alert_level`, `owner_id`, `rule_source`, `is_active`, `created_by`, `created_at`, `updated_at`) VALUES (1, 'RULE-CF-01', '经营现金流净额为负或净现比偏低', 'indicator', 'OCF_TO_PROFIT', 'OCF_TO_PROFIT < 0.8', 3, 1, '上市公司财务质量监测规则R-01', 1, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `risk_alert_rule` (`rule_id`, `rule_code`, `rule_name`, `rule_category`, `ind_code`, `condition_expr`, `alert_level`, `owner_id`, `rule_source`, `is_active`, `created_by`, `created_at`, `updated_at`) VALUES (2, 'RULE-LEV-01', '资产负债率偏高预警', 'indicator', 'DEBT_ASSET_RATIO', 'DEBT_ASSET_RATIO >= 70.0', 2, 1, '资本结构稳健性阈值R-02', 1, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `risk_alert_rule` (`rule_id`, `rule_code`, `rule_name`, `rule_category`, `ind_code`, `condition_expr`, `alert_level`, `owner_id`, `rule_source`, `is_active`, `created_by`, `created_at`, `updated_at`) VALUES (3, 'RULE-GM-01', '盈利能力下滑关注', 'indicator', 'NET_MARGIN', 'NET_MARGIN < 0', 3, 1, '盈利异常监测规则R-03', 1, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
@@ -1176,14 +1177,16 @@ INSERT INTO `peer_company` (`peer_id`, `company_code`, `company_name`, `industry
 INSERT INTO `peer_company` (`peer_id`, `company_code`, `company_name`, `industry_code`, `audit_status`, `fin_summary`, `valuation_pe`, `valuation_pb`, `valuation_date`, `source`, `is_active`, `operator_id`, `auditor_id`, `created_at`, `updated_at`) VALUES (3, '000651.SZ', '珠海格力电器股份有限公司', 'HOME_APPL', 1, NULL, NULL, NULL, NULL, '东方财富证券F10公开披露', 1, 3, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `peer_company` (`peer_id`, `company_code`, `company_name`, `industry_code`, `audit_status`, `fin_summary`, `valuation_pe`, `valuation_pb`, `valuation_date`, `source`, `is_active`, `operator_id`, `auditor_id`, `created_at`, `updated_at`) VALUES (4, '600438.SH', '通威股份有限公司', 'SOLAR_PV', 1, NULL, NULL, NULL, NULL, '东方财富证券F10公开披露', 1, 3, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (1, 'RTPL-SINGLE-01', '单公司法定报告期深度分析模板', 'monthly', '[{"sec":"公司概况与公开披露溯源","on":true},{"sec":"三大报表结构解析","on":true},{"sec":"五维财务指标分析","on":true},{"sec":"风险信号与数据引用","on":true}]', 0, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (2, 'RTPL-MULTI-01', '多上市公司横向对比总览研报模板', 'benchmark', '[{"sec":"多公司规模与增速总览","on":true},{"sec":"盈利/偿债/现金流/研发横向矩阵","on":true},{"sec":"行业分化特征与风险提示","on":true},{"sec":"公开财报出处与免责声明","on":true}]', 1, 1, 3, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (3, 'RTPL-IR-01', 'IR对外披露与合规解读模板', 'ir', '[{"sec":"对外核心财务表现","on":true},{"sec":"同业对标摘要","on":true},{"sec":"披露完整性与免责声明","on":true}]', 1, 1, 3, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (4, 'RTPL-SPECIAL-01', '专项财务归因分析模板', 'special', '[{"sec":"分析范围与口径说明","on":true},{"sec":"核心科目变动拆解","on":true},{"sec":"风险评估与结论引用","on":true}]', 0, 1, 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (2, 'RTPL-IR-01', 'IR对外披露与合规解读模板', 'ir', '[{"sec":"对外核心财务表现","on":true},{"sec":"同业对标摘要","on":true},{"sec":"披露完整性与免责声明","on":true}]', 1, 1, 3, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (3, 'RTPL-BENCH-01', '标准同业对比模板', 'benchmark', '[{"sec":"行业定位","on":true},{"sec":"关键比率对比","on":true},{"sec":"披露缺口核查","on":true}]', 1, 1, 3, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (4, 'RTPL-MULTI-01', '多公司财务总览对比模板', 'benchmark', '[{"sec":"多公司核心财务总览","on":true},{"sec":"盈利与成长能力横向对比","on":true},{"sec":"偿债结构与现金流质量评估","on":true},{"sec":"风险预警与合规提示","on":true}]', 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (5, 'RTPL-SPECIAL-01', '专项财务分析模板', 'special', '[{"sec":"专项分析概况","on":true},{"sec":"核心财务指标诊断","on":true},{"sec":"风险预警与异常排查","on":true},{"sec":"改进建议与合规提示","on":true}]', 0, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `report_template` (`template_id`, `template_code`, `template_name`, `template_type`, `sections_config`, `is_external_caliber`, `status`, `operator_id`, `created_at`, `updated_at`) VALUES (6, 'RTPL-OVERVIEW-01', '多公司财务总览报告模板', 'overview', '[{"sec":"多公司核心财务总览","on":true},{"sec":"盈利与成长能力横向对比","on":true},{"sec":"偿债结构与现金流质量评估","on":true},{"sec":"风险预警与合规提示","on":true}]', 1, 1, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_announcement` (`notice_id`, `notice_type`, `title`, `content`, `target_scope`, `target_dept_id`, `target_user_id`, `valid_from`, `valid_to`, `status`, `is_read`, `publisher_id`, `published_at`, `created_at`) VALUES (1, 'system', '系统升级至 V2.0：多真实上市公司财报总览分析', '系统已切换至 V2.0 基准，接入宁德时代、比亚迪、贵州茅台、美的集团、隆基绿能 5 家 A 股真实上市公司 2022-2026 年法定公开财报（东方财富F10/CAS合并口径），全面支持多公司大盘总览、横向对比与多公司 AI 问答。', 'all', NULL, NULL, '2026-12-09', '2027-12-31', 1, 0, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `sys_announcement` (`notice_id`, `notice_type`, `title`, `content`, `target_scope`, `target_dept_id`, `target_user_id`, `valid_from`, `valid_to`, `status`, `is_read`, `publisher_id`, `published_at`, `created_at`) VALUES (2, 'business', '公开财报数据同步与勾稽规范提示', '通过公开财报同步接口采集数据后，系统自动记录报告期类型（FY/Q3）、披露日期与出处URL，并执行三表勾稽与13项核心财务指标计算。', 'all', NULL, NULL, '2026-12-09', '2027-12-31', 1, 0, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `sys_announcement` (`notice_id`, `notice_type`, `title`, `content`, `target_scope`, `target_dept_id`, `target_user_id`, `valid_from`, `valid_to`, `status`, `is_read`, `publisher_id`, `published_at`, `created_at`) VALUES (2, 'business', '公开财报数据同步与勾稽规范提示', '通过公开财报同步接口采集数据后，系统自动记录报告期类型（FY/Q3）、披露日期与出处URL，并执行三表勾稽与14项核心财务指标计算。', 'all', NULL, NULL, '2026-12-09', '2027-12-31', 1, 0, 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (1, 'etl.extract_cron', '默认公开财报同步调度频率', '0 6 * * 1', '合法5段Cron表达式', 'cron', '每周一早6点检查并同步自选池上市公司公开披露财报', 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (2, 'quality.missing_threshold', '关键科目缺失率阻断阈值', '5.0', '0.0~20.0', '%', '超过该阈值阻断后续指标自动重算并提示人工复核', 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (3, 'risk.score_weights', '财务风险评分权重', '{"solvency":30,"profitability":30,"cashflow":40}', '各项权重之和=100%', '%', '偿债30%、盈利30%、现金流40%', 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (2, 'quality.missing_threshold', '关键科目缺失率阻断阈值', '1.0', '0.0~10.0', '%', '超过该阈值阻断后续指标自动重算并提示人工复核', 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
+INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (3, 'risk.score_weights', '财务风险评分权重', '{"solvency":20,"profitability":25,"operation":15,"growth":15,"cashflow":25}', '各项权重之和=100%', '%', '偿债20%、盈利25%、营运15%、成长15%、现金流25%', 2, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_param` (`param_id`, `param_code`, `param_name`, `param_value`, `value_range`, `unit`, `description`, `updated_by`, `created_at`, `updated_at`) VALUES (4, 'archive.retain_days', '原始归档与审计日志保留周期', '365', '30~3650', '天', '归档公开财报与操作日志在线保留天数', 5, '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `sort_order`, `status`, `remark`, `created_at`, `updated_at`) VALUES (1, 'industry', 'POWER_EQUIP', '电力设备/动力电池', 10, 1, '宁德时代等动力与储能电池企业', '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `sort_order`, `status`, `remark`, `created_at`, `updated_at`) VALUES (2, 'industry', 'AUTOMOTIVE', '汽车/新能源整车', 20, 1, '比亚迪等新能源整车企业', '2026-12-09 09:00:00', '2026-12-09 09:00:00');
@@ -1204,7 +1207,7 @@ INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `
 INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `sort_order`, `status`, `remark`, `created_at`, `updated_at`) VALUES (17, 'report_type', 'Q3', '第三季度报告', 20, 1, '09-30 三季报口径', '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `sort_order`, `status`, `remark`, `created_at`, `updated_at`) VALUES (18, 'report_type', 'H1', '半年度报告', 30, 1, '06-30 中报口径', '2026-12-09 09:00:00', '2026-12-09 09:00:00');
 INSERT INTO `sys_dict_item` (`dict_id`, `dict_type`, `item_code`, `item_name`, `sort_order`, `status`, `remark`, `created_at`, `updated_at`) VALUES (19, 'report_type', 'Q1', '第一季度报告', 40, 1, '03-31 一季报口径', '2026-12-09 09:00:00', '2026-12-09 09:00:00');
-INSERT INTO `sys_audit_log` (`log_id`, `operator_id`, `operator_name`, `module_code`, `action_type`, `target_type`, `target_id`, `target_name`, `prompt_summary`, `output_summary`, `before_val`, `after_val`, `change_reason`, `source_ip`, `result_status`, `error_msg`, `created_at`) VALUES (1, 5, 'admin01', 'system', 'init', 'schema', 'V2.0', '多上市公司财务报表总览与分析系统V2.0初始化', NULL, '初始化40张业务表、5家A股真实上市公司档案、25条多公司授权范围、38个标准科目与13项核心财务指标定义', NULL, 'V2.0', '按CR-02完成V2.0基础元数据初始化', '127.0.0.1', 1, '', '2026-12-09 09:00:00');
+INSERT INTO `sys_audit_log` (`log_id`, `operator_id`, `operator_name`, `module_code`, `action_type`, `target_type`, `target_id`, `target_name`, `prompt_summary`, `output_summary`, `before_val`, `after_val`, `change_reason`, `source_ip`, `result_status`, `error_msg`, `created_at`) VALUES (1, 5, 'admin01', 'system', 'init', 'schema', 'V2.0', '多上市公司财务报表总览与分析系统V2.0初始化', NULL, '初始化40张业务表、5家A股真实上市公司档案、25条多公司授权范围、38个标准科目与14项核心财务指标定义', NULL, 'V2.0', '按CR-02完成V2.0基础元数据初始化', '127.0.0.1', 1, '', '2026-12-09 09:00:00');
 
 UPDATE `org_department` SET `manager_id` = 2 WHERE `dept_id` = 2;
 UPDATE `org_department` SET `manager_id` = 3 WHERE `dept_id` = 3;

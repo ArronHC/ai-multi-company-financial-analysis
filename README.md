@@ -148,17 +148,24 @@ npm run dev
 │   └── package.json
 ├── data/                              # 真实公开财报采集、校验与入库工具链
 │   ├── fetch_real_financials.py       # 东方财富 F10 公开财报实时采集与勾稽脚本
-│   ├── build_real_db.py               # V2.0 40表真实数据库构建脚本
+│   ├── build_real_db.py               # V2.0 40表同构建库脚本（直读 ai_fas_sqlite.sql）
+│   ├── export_mysql_full.py           # V2.0 全量业务数据 MySQL 导出脚本
 │   ├── raw/                           # 5 家公司 × 4 类接口共 20 份公开原始 JSON 快照
 │   ├── verified_financials.json       # 标准化并通过勾稽核验的 90 份真实财报数据
 │   ├── validation_report.md           # 会计恒等式与公开指标一致性核验报告
 │   └── ai_fas_real.db                 # 开箱即用的 V2.0 真实多公司 SQLite 种子库
+├── scripts/
+│   └── build_submission_package.ps1   # 按交付规范一键组装并审计提交压缩包
 └── docs/                              # 完整 V2.0 软件工程交付文档
-    ├── srs/                           # 需求定义书 V2.0（.md + .docx）
-    ├── hld/                           # 概要设计说明书 V2.0（.md + .docx + 图表）与统一接口契约
-    ├── db_design/                     # 40 表三引擎 DDL（PG14/MySQL/SQLite）、ER 图、41 页数据字典与实库
+    ├── srs/                           # 需求定义书 V2.0（.md + .docx）与交互原型导览
+    ├── hld/                           # 概要设计说明书 V2.0（.md + .docx + 22张图表）与接口契约
+    ├── db_design/                     # 40 表三引擎 DDL（含 ai_fas_mysql_full.sql）、ER 图、41 页字典与实库
     ├── rtm/                           # CR-02 变更说明与 RTM V2.0 需求跟踪矩阵
-    ├── screenshots/                   # 系统真实运行界面截图
+    ├── testing/                       # V2.0 集成测试成绩书（含 18 页UI与运行实测截图）
+    ├── release/                       # 开发配置手册、答辩 PPT、视频分镜脚本与分工评价表
+    ├── pm/                            # 三次不同日期评审会议记录
+    ├── tech_survey/                   # 技术调查与开发心得（加分项）
+    ├── screenshots/                   # 系统 18 页真实运行界面截图
     └── 项目进度与交付清单整理.md
 ```
 

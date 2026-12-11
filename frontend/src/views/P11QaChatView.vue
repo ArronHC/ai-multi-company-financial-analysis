@@ -456,6 +456,8 @@ async function sendQuestion() {
     }
     question.value = '';
     await loadMessages();
+  } catch {
+    // Expected domain errors (e.g. 403 SQL injection interception) are already surfaced by HTTP interceptor
   } finally {
     sending.value = false;
   }

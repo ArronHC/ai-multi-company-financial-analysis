@@ -52,7 +52,7 @@ def save_source(ctx, body):
     row = ctx.one("data_source", source_code=body.source_code)
     if row:
         ctx.company(row.company_id)
-        require(row.company_id == body.company_id, "已有数据源不能迁移账套", 409)
+        require(row.company_id == body.company_id, "已有数据源不能迁移上市公司主体", 409)
         ctx.lock(f"etl:{row.source_id}")
         ctx.session.refresh(row)
     options = {}

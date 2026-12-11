@@ -188,4 +188,4 @@ class Finance(API):
         self.assertGreater(self.get("/alerts", "cfo", status=2)["total"], 0)
         score = self.get("/risk-scores", "cfo", **PERIOD)
         self.assertIsNotNone(score["total_score"])
-        self.assertEqual(set(score["dimension_detail"]), {"solvency", "profitability", "cashflow"})
+        self.assertEqual(set(score["dimension_detail"]), {"solvency", "profitability", "operation", "growth", "cashflow"})

@@ -135,7 +135,7 @@
               { label: '排行明细表', value: 'table' },
             ]"
           />
-          <el-button size="small" @click="loadOverview">刷新</el-button>
+          <el-button size="small" @click="loadOverview(true)">刷新</el-button>
         </div>
       </div>
 
@@ -353,7 +353,6 @@ import { useRouter } from 'vue-router';
 import type { EChartsOption } from 'echarts';
 import { useAuthStore } from '@/stores/auth';
 import { useCompanyStore } from '@/stores/company';
-import http, { unwrap } from '@/api/http';
 import KpiCard from '@/components/KpiCard.vue';
 import EChartBox from '@/components/EChartBox.vue';
 import {
@@ -519,26 +518,15 @@ function openCompanyStatements(row: Record<string, any>) {
   router.push('/p-08');
 }
 
-async function loadOverview() {
+async function loadOverview(force = false) {
   loading.value = true;
   try {
     await companyStore.ensureLoaded();
-    const data = await unwrap<Record<string, any>>(
-      http.get('/overview', {
-        params: {
-          period: companyStore.selectedPeriod,
-          report_type: companyStore.reportType,
-        },
-      })
+    overview.value = await companyStore.fetchOverview(
+      companyStore.selectedPeriod,
+      companyStore.reportType,
+      force
     );
-    overview.value = data;
-    const periodsToSync =
-      Array.isArray(data.all_available_periods) && data.all_available_periods.length > 0
-        ? data.all_available_periods
-        : data.available_periods;
-    if (Array.isArray(periodsToSync) && periodsToSync.length > 0) {
-      companyStore.syncPeriodsFromApi(periodsToSync);
-    }
   } catch {
     overview.value = null;
   } finally {
@@ -549,11 +537,11 @@ async function loadOverview() {
 watch(
   () => [companyStore.selectedPeriod, companyStore.reportType],
   () => {
-    loadOverview();
+    loadOverview(false);
   }
 );
 
-onMounted(loadOverview);
+onMounted(() => loadOverview(false));
 </script>
 
 <style scoped>
