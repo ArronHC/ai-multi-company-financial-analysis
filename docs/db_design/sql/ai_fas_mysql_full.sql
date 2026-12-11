@@ -1019,6 +1019,8 @@ CREATE TABLE `peer_disclosure_check` (
   CONSTRAINT `fk_disc_check_company` FOREIGN KEY (`company_id`) REFERENCES `fin_company` (`company_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='监管披露完整性核查表（FR-M8-05）：记录上市公司法定报告期公开披露项完整性检查结果与缺口等级';
 
+ALTER TABLE `org_department` ADD CONSTRAINT `fk_org_department_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `sys_user` (`user_id`) ON DELETE SET NULL;
+
 -- =============================================================================
 -- V2.0 全量真实业务数据导出（由 data/export_mysql_full.py 从 data/ai_fas_real.db 自动生成）
 -- 包含 40 张业务表结构与全量元数据、5 家 A 股真实上市公司、90 份生效合并财报、1,140 条明细、90 条勾稽与 420 条指标

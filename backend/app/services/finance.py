@@ -385,11 +385,17 @@ def risk_scores(ctx, company_id, period, metrics=None):
 
 
 def migrate_legacy_risk_defaults(db) -> None:
-    """Safely upgrade legacy 3-dim default weights (30/30/40) to 5-dim without altering custom weights or business data."""
+    """Safely upgrade legacy 3-dim default weights (30/30/40) to 5-dim once per DB, never overwriting user saves."""
     with db.session() as session:
         ctx = _MigrationCtx(db, session)
         ctx.lock("migration:risk_defaults")
+        if ctx.state("migration", "risk_weights_v2"):
+            return
         param = ctx.one("sys_param", param_code="risk.score_weights")
+        if param and ctx.one("sys_audit_log", action_type="parameter_change", target_id=str(param.param_id)):
+            ctx.save_state("migration", "risk_weights_v2", {"done": True, "migrated": False, "source": "audit_history"})
+            session.commit()
+            return
         migrated = False
         active_weights = None
         if param:
@@ -427,6 +433,7 @@ def migrate_legacy_risk_defaults(db) -> None:
                     scores = risk_scores(ctx, rec.company_id, rec.period)
                     if scores["total_score"] is not None:
                         ctx.change(rec, **scores, created_at=now())
+        ctx.save_state("migration", "risk_weights_v2", {"done": True, "migrated": migrated})
         session.commit()
 
 

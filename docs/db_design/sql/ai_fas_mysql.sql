@@ -1019,6 +1019,8 @@ CREATE TABLE `peer_disclosure_check` (
   CONSTRAINT `fk_disc_check_company` FOREIGN KEY (`company_id`) REFERENCES `fin_company` (`company_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='监管披露完整性核查表（FR-M8-05）：记录上市公司法定报告期公开披露项完整性检查结果与缺口等级';
 
+ALTER TABLE `org_department` ADD CONSTRAINT `fk_org_department_manager_id` FOREIGN KEY (`manager_id`) REFERENCES `sys_user` (`user_id`) ON DELETE SET NULL;
+
 -- =============================================================================
 -- V2.0 标准元数据初始化
 -- =============================================================================

@@ -91,39 +91,92 @@ if ($Missing.Count -gt 0) {
 }
 Write-Host "[ OK ] 全部 $($RequiredFiles.Count) 项主工程交付文件、$($Meetings.Count) 份会议记录、$($Shots.Count) 张界面截图存在。" -ForegroundColor Green
 
-# 2. Course submission readiness gate (videos + team evaluation scores + placeholders)
+# 2. Course submission readiness gate (3 video categories + team evaluation scores + zero draft/confirmation placeholders)
 $ReadinessIssues = @()
 $ResolvedVideosDir = if ([System.IO.Path]::IsPathRooted($VideosDir)) { $VideosDir } else { Join-Path $RepoRoot $VideosDir }
 $VideoFiles = @()
-if (Test-Path $ResolvedVideosDir) {
-    $VideoFiles = @(Get-ChildItem $ResolvedVideosDir -File -Include *.mp4,*.mkv,*.mov,*.avi -ErrorAction SilentlyContinue)
+if (Test-Path -LiteralPath $ResolvedVideosDir) {
+    $VideoFiles = @(Get-ChildItem -LiteralPath $ResolvedVideosDir -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.mp4', '.mkv', '.mov', '.avi') })
 }
-if ($VideoFiles.Count -lt 3) {
-    $ReadinessIssues += "缺少课程要求的 3 份实拍视频（<=3分钟项目宣传片、现场兜底操作演示视频、开发环境搭建视频）；当前在 '$ResolvedVideosDir' 仅找到 $($VideoFiles.Count) 份视频文件"
+
+$VidPromo = $VideoFiles | Where-Object { $_.BaseName -match '宣传片|promo' } | Select-Object -First 1
+$VidDemo  = $VideoFiles | Where-Object { ($_.BaseName -match '演示|操作|demo') -and ($_.BaseName -notmatch '搭建|环境|setup') -and ($_.FullName -ne $VidPromo.FullName) } | Select-Object -First 1
+$VidSetup = $VideoFiles | Where-Object { ($_.BaseName -match '搭建|环境|setup') -and ($_.FullName -ne $VidPromo.FullName) -and ($_.FullName -ne $VidDemo.FullName) } | Select-Object -First 1
+
+$MissingCats = @()
+if (-not $VidPromo) { $MissingCats += "项目宣传片(<=3分钟，文件名含 宣传片/promo)" }
+if (-not $VidDemo)  { $MissingCats += "项目操作演示视频(现场兜底，文件名含 演示/操作/demo)" }
+if (-not $VidSetup) { $MissingCats += "开发环境搭建视频(文件名含 搭建/环境/setup)" }
+if ($MissingCats.Count -gt 0) {
+    $ReadinessIssues += "视频缺失或类别不齐（需 3 类各至少 1 份，在 '$ResolvedVideosDir' 找到 $($VideoFiles.Count) 份视频；缺少：$($MissingCats -join '、')）"
 }
 
 if ($GroupName -match '待确认|第X小组') {
     $ReadinessIssues += "小组名称仍为占位值 '$GroupName'，提交前须替换为真实小组编号"
 }
 
-$EvalCheckOut = & py -3.12 -c "
-import openpyxl, sys
-wb = openpyxl.load_workbook(r'$($RepoRoot -replace "'", "''")\docs\release\小组人员分工评价.xlsx', data_only=False)
+$PlaceholderCheckOut = & py -3.12 -c "
+import openpyxl, pptx
+from pathlib import Path
+import re
+
+root = Path(r'$($RepoRoot -replace "'", "''")')
+issues = []
+
+# 1) 小组人员分工评价.xlsx
+wb = openpyxl.load_workbook(root / 'docs/release/小组人员分工评价.xlsx', data_only=False)
 ws = wb.active
 vals = [ws.cell(r, 5).value for r in (5, 6, 7)]
 if any(v is None for v in vals):
-    print('EVAL_INCOMPLETE:E5:E7 存在空值，尚未填报差异化分值')
+    issues.append('分工评价 E5:E7 存在空值')
 elif not all(isinstance(v, (int, float)) for v in vals):
-    print('EVAL_INCOMPLETE:E5:E7 须为数值')
+    issues.append('分工评价 E5:E7 须为数值')
 elif round(sum(vals), 4) != 100:
-    print(f'EVAL_INCOMPLETE:E5:E7 总和={sum(vals)} != 100')
+    issues.append(f'分工评价 E5:E7 总和={sum(vals)} != 100')
 elif len(set(vals)) == 1:
-    print('EVAL_INCOMPLETE:E5:E7 严禁所有成员平均分配')
-else:
-    print('EVAL_OK')
+    issues.append('分工评价 E5:E7 严禁均等')
+for row in ws.iter_rows():
+    for cell in row:
+        if isinstance(cell.value, str) and re.search(r'待团队确认|待本人签字|待签字|草稿待补充|待补充', cell.value):
+            issues.append(f'分工评价存在未确认占位: {cell.coordinate}')
+            break
+
+# 2) 答辩汇报_V2.0.pptx
+prs = pptx.Presentation(root / 'docs/release/答辩汇报_V2.0.pptx')
+for idx, slide in enumerate(prs.slides, 1):
+    texts = []
+    for sh in slide.shapes:
+        if sh.has_text_frame:
+            texts.append(sh.text_frame.text)
+    blob = '\n'.join(texts)
+    if re.search(r'待团队确认|草稿占位|草稿待办', blob):
+        issues.append(f'答辩PPT第{idx}页存在草稿/待确认占位')
+
+# 3) 三次会议记录 & 封面审批栏
+for md in sorted((root / 'docs/pm').glob('会议记录_*.md')):
+    t = md.read_text(encoding='utf-8')
+    if re.search(r'待团队确认|待确认', t):
+        issues.append(f'{md.name} 存在待团队确认项')
+
+for xp, label in [
+    (root / 'docs/testing/基于AI智能体的多上市公司财务报表总览与分析系统_集成测试成绩书.xlsx', '集成测试成绩书'),
+    (root / 'docs/rtm/基于AI智能体的多上市公司财务报表总览与分析系统_需求跟踪矩阵_V2.0.xlsx', 'RTM'),
+]:
+    xwb = openpyxl.load_workbook(xp, data_only=False)
+    for sname in xwb.sheetnames:
+        xws = xwb[sname]
+        for row in xws.iter_rows():
+            for cell in row:
+                if isinstance(cell.value, str) and '待团队确认' in cell.value:
+                    issues.append(f'{label}[{sname}!{cell.coordinate}] 存在待团队确认占位')
+
+print('PLACEHOLDER_COUNT=' + str(len(issues)))
+for item in issues:
+    print('ISSUE:' + item)
 "
-if ($EvalCheckOut -notmatch '^EVAL_OK$') {
-    $ReadinessIssues += "小组人员分工评价表未完成：$EvalCheckOut"
+$PlaceholderLines = $PlaceholderCheckOut -split "`r?`n" | Where-Object { $_ -like 'ISSUE:*' }
+foreach ($line in $PlaceholderLines) {
+    $ReadinessIssues += $line.Substring(6)
 }
 
 $IsReadyForSubmission = ($ReadinessIssues.Count -eq 0)
@@ -173,7 +226,12 @@ function Copy-CleanCodeBundle {
         if (Test-Path $RF) { Copy-Item $RF (Join-Path $TargetCodeRoot $RootFile) -Force }
     }
     $Manual = Join-Path $RepoRoot "docs\release\开发环境搭建与运行配置手册.md"
-    if (Test-Path $Manual) { Copy-Item $Manual (Join-Path $TargetCodeRoot "开发环境搭建与运行配置手册.md") -Force }
+    if (Test-Path $Manual) {
+        $ManualText = Get-Content -LiteralPath $Manual -Raw -Encoding UTF8
+        # Rewrite relative links from docs/release/ to code-bundle root paths
+        $RootManualText = $ManualText -replace '\(\.\./db_design/', '(docs/db_design/' -replace '\(\.\./\.\./', '('
+        Set-Content -LiteralPath (Join-Path $TargetCodeRoot "开发环境搭建与运行配置手册.md") -Value $RootManualText -Encoding UTF8
+    }
 }
 
 $OutBase = if ([System.IO.Path]::IsPathRooted($OutputDir)) { $OutputDir } else { Join-Path $RepoRoot $OutputDir }

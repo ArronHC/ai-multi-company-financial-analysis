@@ -172,6 +172,8 @@ def update_parameter(ctx, code, body):
     value = parse_parameter(row, body.param_value)
     old = row.param_value
     ctx.change(row, param_value=value, updated_by=ctx.uid, updated_at=now())
+    if code == "risk.score_weights":
+        ctx.save_state("migration", "risk_weights_v2", {"done": True, "migrated": False, "source": "user_update"})
     ctx.audit(action_type="parameter_change", target_id=row.param_id, before_val={"param_value": old},
               after_val={"param_value": value}, change_reason=body.change_reason.strip())
     return as_dict(row)

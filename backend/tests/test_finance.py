@@ -197,7 +197,8 @@ class Finance(API):
         from app.core.config import Settings
         from app.main import create_app
 
-        # 1) Legacy 30/30/40 default + 93.96 record + extra business data should migrate safely to 5-dim 87.63
+        # 1) Legacy 30/30/40 default + 93.96 record + extra business data (untouched migration state) -> migrates once to 5-dim 87.63
+        self.db_sql("DELETE FROM fas_runtime_state WHERE kind='migration' AND key='risk_weights_v2'")
         self.db_sql(
             "UPDATE sys_param SET param_value=? WHERE param_code='risk.score_weights'",
             ('{"solvency":30,"profitability":30,"cashflow":40}',),
@@ -239,14 +240,22 @@ class Finance(API):
             kept = self.db_sql("SELECT title FROM sys_announcement WHERE title='KEEP-BIZ-ROW'")
             self.assertEqual(len(kept), 1)
 
-            # 2) User-customized 3-dim weights (non-legacy) must NOT be overwritten on restart
-            custom = '{"solvency":40,"profitability":40,"cashflow":20}'
+            # 2) User explicitly sets valid 30/30/40 via parameter API -> 93.96 and must survive restart
+            adm_cap = client.get("/api/v1/auth/captcha").json()["data"]
+            adm_tok = client.post("/api/v1/auth/login", json={
+                "username": "admin01", "password": "Demo2026",
+                "captcha_id": adm_cap["captcha_id"], "captcha_code": "1024",
+            }).json()["data"]["access_token"]
+            explicit_30_30_40 = '{"solvency":30,"profitability":30,"cashflow":40}'
             put_res = client.put("/api/v1/parameters/risk.score_weights",
-                                 json={"param_value": custom, "change_reason": "测试自定义"},
-                                 headers={**hdr, "Authorization": f"Bearer {client.post('/api/v1/auth/login', json={'username': 'admin01', 'password': 'Demo2026', 'captcha_id': client.get('/api/v1/auth/captcha').json()['data']['captcha_id'], 'captcha_code': '1024'}).json()['data']['access_token']}"})
+                                 json={"param_value": explicit_30_30_40, "change_reason": "人工切回三维口径"},
+                                 headers={"Authorization": f"Bearer {adm_tok}"})
             self.assertEqual(put_res.status_code, 200)
+            self.assertEqual(put_res.json()["data"]["updated_by"], 5)
+            score_mid = client.get("/api/v1/risk-scores", params=PERIOD, headers=hdr).json()["data"]
+            self.assertAlmostEqual(score_mid["total_score"], 93.96, places=2)
 
-        # Restart again and verify custom weights survive
+        # Restart again and verify explicit 30/30/40 user config is NOT overwritten back to 5-dim
         custom_app = create_app(Settings(
             database_url=URL.create("sqlite", database=str(self.db_path)),
             jwt_secret="tests-only-signing", credential_secret="tests-only-vault",
@@ -260,3 +269,4 @@ class Finance(API):
             }).json()["data"]["access_token"]
             score2 = client2.get("/api/v1/risk-scores", params=PERIOD, headers={"Authorization": f"Bearer {cfo_tok2}"}).json()["data"]
             self.assertEqual(set(score2["dimension_detail"]), {"solvency", "profitability", "cashflow"})
+            self.assertAlmostEqual(score2["total_score"], 93.96, places=2)
