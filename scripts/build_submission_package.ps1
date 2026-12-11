@@ -24,6 +24,7 @@ param(
     [string]$ProjectName = "基于AI智能体的多上市公司财务报表总览与分析系统",
     [string]$VideosDir = "docs\release\videos",
     [string]$OutputDir = ".\dist_submission",
+    [string]$PythonExe = "",
     [switch]$Zip,
     [switch]$AllowDraft,
     [switch]$VerifyOnly
@@ -91,7 +92,7 @@ if ($Missing.Count -gt 0) {
 }
 Write-Host "[ OK ] 全部 $($RequiredFiles.Count) 项主工程交付文件、$($Meetings.Count) 份会议记录、$($Shots.Count) 张界面截图存在。" -ForegroundColor Green
 
-# 2. Course submission readiness gate (3 video categories + team evaluation scores + zero draft/confirmation placeholders)
+# 2. Course submission readiness gate (pure Python stdlib checker, fail-closed on any execution error)
 $ReadinessIssues = @()
 $ResolvedVideosDir = if ([System.IO.Path]::IsPathRooted($VideosDir)) { $VideosDir } else { Join-Path $RepoRoot $VideosDir }
 $VideoFiles = @()
@@ -99,87 +100,57 @@ if (Test-Path -LiteralPath $ResolvedVideosDir) {
     $VideoFiles = @(Get-ChildItem -LiteralPath $ResolvedVideosDir -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.mp4', '.mkv', '.mov', '.avi') })
 }
 
-$VidPromo = $VideoFiles | Where-Object { $_.BaseName -match '宣传片|promo' } | Select-Object -First 1
-$VidDemo  = $VideoFiles | Where-Object { ($_.BaseName -match '演示|操作|demo') -and ($_.BaseName -notmatch '搭建|环境|setup') -and ($_.FullName -ne $VidPromo.FullName) } | Select-Object -First 1
-$VidSetup = $VideoFiles | Where-Object { ($_.BaseName -match '搭建|环境|setup') -and ($_.FullName -ne $VidPromo.FullName) -and ($_.FullName -ne $VidDemo.FullName) } | Select-Object -First 1
-
-$MissingCats = @()
-if (-not $VidPromo) { $MissingCats += "项目宣传片(<=3分钟，文件名含 宣传片/promo)" }
-if (-not $VidDemo)  { $MissingCats += "项目操作演示视频(现场兜底，文件名含 演示/操作/demo)" }
-if (-not $VidSetup) { $MissingCats += "开发环境搭建视频(文件名含 搭建/环境/setup)" }
-if ($MissingCats.Count -gt 0) {
-    $ReadinessIssues += "视频缺失或类别不齐（需 3 类各至少 1 份，在 '$ResolvedVideosDir' 找到 $($VideoFiles.Count) 份视频；缺少：$($MissingCats -join '、')）"
+$CheckerScript = Join-Path $PSScriptRoot "check_submission_readiness.py"
+if (-not (Test-Path -LiteralPath $CheckerScript)) {
+    Write-Host "[FAIL] 缺少门禁校验脚本: $CheckerScript" -ForegroundColor Red
+    exit 2
 }
 
-if ($GroupName -match '待确认|第X小组') {
-    $ReadinessIssues += "小组名称仍为占位值 '$GroupName'，提交前须替换为真实小组编号"
+$PyCmd = $PythonExe
+$PyArgs = @()
+if (-not $PyCmd) {
+    if (Get-Command py -ErrorAction SilentlyContinue) {
+        $PyCmd = "py"
+        $PyArgs = @("-3.12")
+    } else {
+        $PyCmd = "python"
+    }
 }
 
-$PlaceholderCheckOut = & py -3.12 -c "
-import openpyxl, pptx
-from pathlib import Path
-import re
+$PrevEAP = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
+try {
+    $GateOut = & $PyCmd @PyArgs $CheckerScript --repo-root $RepoRoot --videos-dir $ResolvedVideosDir --group-name $GroupName 2>&1
+    $GateExit = $LASTEXITCODE
+} catch {
+    $GateOut = @($_.Exception.Message)
+    $GateExit = 1
+} finally {
+    $ErrorActionPreference = $PrevEAP
+}
 
-root = Path(r'$($RepoRoot -replace "'", "''")')
-issues = []
+$GateText = ($GateOut | ForEach-Object { $_.ToString() }) -join "`n"
+$HasComplete = ($GateText -match '(?m)^GATE_CHECK_COMPLETE=1\r?$')
+$ReadyLineMatch = [regex]::Match($GateText, '(?m)^READY=(true|false)\r?$')
+$IssueCountMatch = [regex]::Match($GateText, '(?m)^ISSUE_COUNT=(\d+)\r?$')
 
-# 1) 小组人员分工评价.xlsx
-wb = openpyxl.load_workbook(root / 'docs/release/小组人员分工评价.xlsx', data_only=False)
-ws = wb.active
-vals = [ws.cell(r, 5).value for r in (5, 6, 7)]
-if any(v is None for v in vals):
-    issues.append('分工评价 E5:E7 存在空值')
-elif not all(isinstance(v, (int, float)) for v in vals):
-    issues.append('分工评价 E5:E7 须为数值')
-elif round(sum(vals), 4) != 100:
-    issues.append(f'分工评价 E5:E7 总和={sum(vals)} != 100')
-elif len(set(vals)) == 1:
-    issues.append('分工评价 E5:E7 严禁均等')
-for row in ws.iter_rows():
-    for cell in row:
-        if isinstance(cell.value, str) and re.search(r'待团队确认|待本人签字|待签字|草稿待补充|待补充', cell.value):
-            issues.append(f'分工评价存在未确认占位: {cell.coordinate}')
-            break
+if ($GateExit -ne 0 -or -not $HasComplete -or -not $ReadyLineMatch.Success -or -not $IssueCountMatch.Success) {
+    Write-Host "[FAIL] 就绪门禁脚本执行异常（拒绝放行，fail-closed）：exit=$GateExit" -ForegroundColor Red
+    if ($GateText) { Write-Host $GateText -ForegroundColor Red }
+    exit 2
+}
 
-# 2) 答辩汇报_V2.0.pptx
-prs = pptx.Presentation(root / 'docs/release/答辩汇报_V2.0.pptx')
-for idx, slide in enumerate(prs.slides, 1):
-    texts = []
-    for sh in slide.shapes:
-        if sh.has_text_frame:
-            texts.append(sh.text_frame.text)
-    blob = '\n'.join(texts)
-    if re.search(r'待团队确认|草稿占位|草稿待办', blob):
-        issues.append(f'答辩PPT第{idx}页存在草稿/待确认占位')
-
-# 3) 三次会议记录 & 封面审批栏
-for md in sorted((root / 'docs/pm').glob('会议记录_*.md')):
-    t = md.read_text(encoding='utf-8')
-    if re.search(r'待团队确认|待确认', t):
-        issues.append(f'{md.name} 存在待团队确认项')
-
-for xp, label in [
-    (root / 'docs/testing/基于AI智能体的多上市公司财务报表总览与分析系统_集成测试成绩书.xlsx', '集成测试成绩书'),
-    (root / 'docs/rtm/基于AI智能体的多上市公司财务报表总览与分析系统_需求跟踪矩阵_V2.0.xlsx', 'RTM'),
-]:
-    xwb = openpyxl.load_workbook(xp, data_only=False)
-    for sname in xwb.sheetnames:
-        xws = xwb[sname]
-        for row in xws.iter_rows():
-            for cell in row:
-                if isinstance(cell.value, str) and '待团队确认' in cell.value:
-                    issues.append(f'{label}[{sname}!{cell.coordinate}] 存在待团队确认占位')
-
-print('PLACEHOLDER_COUNT=' + str(len(issues)))
-for item in issues:
-    print('ISSUE:' + item)
-"
-$PlaceholderLines = $PlaceholderCheckOut -split "`r?`n" | Where-Object { $_ -like 'ISSUE:*' }
-foreach ($line in $PlaceholderLines) {
+$IssueLines = ($GateText -split "`r?`n") | Where-Object { $_ -like 'ISSUE:*' }
+foreach ($line in $IssueLines) {
     $ReadinessIssues += $line.Substring(6)
 }
+$ReportedCount = [int]$IssueCountMatch.Groups[1].Value
+if ($ReadinessIssues.Count -ne $ReportedCount) {
+    Write-Host "[FAIL] 门禁输出计数不一致 ($($ReadinessIssues.Count) vs $ReportedCount)，拒绝放行。" -ForegroundColor Red
+    exit 2
+}
 
-$IsReadyForSubmission = ($ReadinessIssues.Count -eq 0)
+$IsReadyForSubmission = ($ReadyLineMatch.Groups[1].Value -eq "true" -and $ReadinessIssues.Count -eq 0)
 if (-not $IsReadyForSubmission) {
     Write-Host "[NOT READY] 交付包尚处于草稿待补齐状态，以下课程必需实拍/团队确认项未就绪：" -ForegroundColor Yellow
     $ReadinessIssues | ForEach-Object { Write-Host "  - $_" -ForegroundColor Yellow }
@@ -303,7 +274,8 @@ if (-not $IsReadyForSubmission) {
 
 # 7. Audit excluded paths inside package
 $ForbiddenHits = Get-ChildItem $PkgRoot -Recurse -Force | Where-Object {
-    $_.FullName -match 'archive_v1|node_modules|\.git(\\|$)|\.runtime|\.env$|\\dist(\\|$)|__pycache__'
+    $rel = $_.FullName.Substring($PkgRoot.Length)
+    $rel -match 'archive_v1|node_modules|\.git(\\|$)|\.runtime|\.env$|\\dist(\\|$)|__pycache__'
 }
 if ($ForbiddenHits.Count -gt 0) {
     Write-Host "[FAIL] 发现禁止打包的残留目录或敏感文件：" -ForegroundColor Red
