@@ -133,6 +133,7 @@ def dashboard(ctx, company, period):
 
 def parse_parameter(row, value):
     if row.param_code == "risk.score_weights":
+        # 允许用户在五维全集范围内配置任意子集或完整五维权重，要求总和严格等于 100
         try:
             weights = json.loads(value) if isinstance(value, str) else value
             allowed = {"solvency", "profitability", "cashflow", "operation", "growth"}

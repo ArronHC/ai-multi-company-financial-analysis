@@ -189,3 +189,74 @@ class Finance(API):
         score = self.get("/risk-scores", "cfo", **PERIOD)
         self.assertIsNotNone(score["total_score"])
         self.assertEqual(set(score["dimension_detail"]), {"solvency", "profitability", "operation", "growth", "cashflow"})
+
+    def test_legacy_three_dim_risk_weights_migration_and_custom_preservation(self):
+        import json
+        from fastapi.testclient import TestClient
+        from sqlalchemy import URL
+        from app.core.config import Settings
+        from app.main import create_app
+
+        # 1) Legacy 30/30/40 default + 93.96 record + extra business data should migrate safely to 5-dim 87.63
+        self.db_sql(
+            "UPDATE sys_param SET param_value=? WHERE param_code='risk.score_weights'",
+            ('{"solvency":30,"profitability":30,"cashflow":40}',),
+        )
+        old_detail = json.dumps({
+            "solvency": {"weight": 0.3, "score": 79.88, "contribution": 23.96},
+            "profitability": {"weight": 0.3, "score": 100.0, "contribution": 30.0},
+            "cashflow": {"weight": 0.4, "score": 100.0, "contribution": 40.0},
+        })
+        self.db_sql(
+            "UPDATE risk_score_record SET total_score=93.96, dimension_detail=? WHERE company_id=1 AND period='2025-12'",
+            (old_detail,),
+        )
+        self.db_sql(
+            "INSERT INTO sys_announcement (notice_type, title, content, target_scope, status, publisher_id, published_at, created_at) "
+            "VALUES ('business', 'KEEP-BIZ-ROW', 'keep me', 'all', 1, 5, '2026-12-10 09:00:00', '2026-12-10 09:00:00')"
+        )
+
+        migrated_app = create_app(Settings(
+            database_url=URL.create("sqlite", database=str(self.db_path)),
+            jwt_secret="tests-only-signing", credential_secret="tests-only-vault",
+            demo_captcha=True, scheduler_seconds=0,
+        ))
+        with TestClient(migrated_app) as client:
+            tok = self.client  # reuse login helper via direct token on new app
+            cap = client.get("/api/v1/auth/captcha").json()["data"]
+            login_res = client.post("/api/v1/auth/login", json={
+                "username": "cfo01", "password": "Demo2026",
+                "captcha_id": cap["captcha_id"], "captcha_code": "1024",
+            }).json()["data"]["access_token"]
+            hdr = {"Authorization": f"Bearer {login_res}"}
+            score = client.get("/api/v1/risk-scores", params=PERIOD, headers=hdr).json()["data"]
+            self.assertAlmostEqual(score["total_score"], 87.63, places=2)
+            self.assertEqual(set(score["dimension_detail"]), {"solvency", "profitability", "operation", "growth", "cashflow"})
+            ov = client.get("/api/v1/overview", params={"period": "2025-12", "report_type": "FY"}).json()["data"]
+            catl = next(c for c in ov["companies"] if c["company_id"] == 1)
+            self.assertAlmostEqual(catl["risk_score"]["total_score"], 87.63, places=2)
+            # Business rows preserved
+            kept = self.db_sql("SELECT title FROM sys_announcement WHERE title='KEEP-BIZ-ROW'")
+            self.assertEqual(len(kept), 1)
+
+            # 2) User-customized 3-dim weights (non-legacy) must NOT be overwritten on restart
+            custom = '{"solvency":40,"profitability":40,"cashflow":20}'
+            put_res = client.put("/api/v1/parameters/risk.score_weights",
+                                 json={"param_value": custom, "change_reason": "测试自定义"},
+                                 headers={**hdr, "Authorization": f"Bearer {client.post('/api/v1/auth/login', json={'username': 'admin01', 'password': 'Demo2026', 'captcha_id': client.get('/api/v1/auth/captcha').json()['data']['captcha_id'], 'captcha_code': '1024'}).json()['data']['access_token']}"})
+            self.assertEqual(put_res.status_code, 200)
+
+        # Restart again and verify custom weights survive
+        custom_app = create_app(Settings(
+            database_url=URL.create("sqlite", database=str(self.db_path)),
+            jwt_secret="tests-only-signing", credential_secret="tests-only-vault",
+            demo_captcha=True, scheduler_seconds=0,
+        ))
+        with TestClient(custom_app) as client2:
+            cap2 = client2.get("/api/v1/auth/captcha").json()["data"]
+            cfo_tok2 = client2.post("/api/v1/auth/login", json={
+                "username": "cfo01", "password": "Demo2026",
+                "captcha_id": cap2["captcha_id"], "captcha_code": "1024",
+            }).json()["data"]["access_token"]
+            score2 = client2.get("/api/v1/risk-scores", params=PERIOD, headers={"Authorization": f"Bearer {cfo_tok2}"}).json()["data"]
+            self.assertEqual(set(score2["dimension_detail"]), {"solvency", "profitability", "cashflow"})

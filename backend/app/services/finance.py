@@ -5,10 +5,28 @@ from statistics import mean
 
 from app.core.errors import DomainError, require
 from app.core.security import identifier, now
-from app.models.database import as_dict
+from app.models.database import Repository, as_dict
 from . import expressions, sources, statements
 
 CATEGORIES = {"solvency", "profitability", "operation", "growth", "cashflow"}
+FIVE_DIM_DEFAULT_WEIGHTS = '{"solvency":20,"profitability":25,"operation":15,"growth":15,"cashflow":25}'
+LEGACY_THREE_DIM_WEIGHTS = {
+    "solvency": Decimal("30"),
+    "profitability": Decimal("30"),
+    "cashflow": Decimal("40"),
+}
+
+
+class _MigrationCtx(Repository):
+    role = "admin"
+    uid = None
+    user = None
+
+    def indicator_allowed(self, company_id, entry, *, external=False):
+        return True
+
+    def account_allowed(self, company_id, key):
+        return True
 
 
 def definitions(ctx, category=None):
@@ -331,12 +349,13 @@ def transition_alert(ctx, identity, *, action, note, owner_id=None):
 
 
 def risk_scores(ctx, company_id, period, metrics=None):
+    """Compute weighted financial risk score (default 5 dimensions 20/25/15/15/25; custom subsets via P-15 allowed)."""
     if metrics is None:
         metrics = {item["ind_code"]: item for item in indicators(ctx, company_id, period)["items"]}
     weights = loads(sources.setting(
         ctx,
         "risk.score_weights",
-        '{"solvency":20,"profitability":25,"operation":15,"growth":15,"cashflow":25}',
+        FIVE_DIM_DEFAULT_WEIGHTS,
     ))
     factors = {"solvency": ("CURRENT_RATIO", Decimal(50), Decimal(0)),
                "profitability": ("NET_MARGIN", Decimal(5), Decimal(20)),
@@ -363,5 +382,51 @@ def risk_scores(ctx, company_id, period, metrics=None):
     trace = " + ".join(f'{item["score"]:.2f} × {item["weight"]:.2f}' for item in detail.values() if item["score"] is not None)
     return {"total_score": total, "risk_level": level, "dimension_detail": detail,
             "formula_trace": f"{trace} = {total:.2f}" if total is not None else "可用指标不足，暂不生成综合评分"}
+
+
+def migrate_legacy_risk_defaults(db) -> None:
+    """Safely upgrade legacy 3-dim default weights (30/30/40) to 5-dim without altering custom weights or business data."""
+    with db.session() as session:
+        ctx = _MigrationCtx(db, session)
+        ctx.lock("migration:risk_defaults")
+        param = ctx.one("sys_param", param_code="risk.score_weights")
+        migrated = False
+        active_weights = None
+        if param:
+            try:
+                parsed = loads(param.param_value)
+                if isinstance(parsed, dict):
+                    active_weights = parsed
+                    if (
+                        set(parsed) == set(LEGACY_THREE_DIM_WEIGHTS)
+                        and all(Decimal(str(parsed[k])) == v for k, v in LEGACY_THREE_DIM_WEIGHTS.items())
+                    ):
+                        ctx.change(
+                            param,
+                            param_value=FIVE_DIM_DEFAULT_WEIGHTS,
+                            value_range="各项权重之和=100%(支持在5个维度内自定义)",
+                            description="偿债20%、盈利25%、营运15%、成长15%、现金流25%",
+                            updated_at=now(),
+                        )
+                        active_weights = loads(FIVE_DIM_DEFAULT_WEIGHTS)
+                        migrated = True
+            except (ValueError, TypeError, InvalidOperation):
+                pass
+        else:
+            active_weights = loads(FIVE_DIM_DEFAULT_WEIGHTS)
+
+        if migrated or (isinstance(active_weights, dict) and set(active_weights) == CATEGORIES):
+            for rec in ctx.all("risk_score_record"):
+                detail = rec.dimension_detail
+                if isinstance(detail, str):
+                    try:
+                        detail = loads(detail)
+                    except ValueError:
+                        detail = {}
+                if isinstance(detail, dict) and set(detail) == {"solvency", "profitability", "cashflow"}:
+                    scores = risk_scores(ctx, rec.company_id, rec.period)
+                    if scores["total_score"] is not None:
+                        ctx.change(rec, **scores, created_at=now())
+        session.commit()
 
 

@@ -5,7 +5,7 @@
 </defs>
 <rect x="40" y="22" width="1860" height="62" rx="8" fill="#1B3A6B"/>
 <text x="62" y="49" fill="#FFFFFF" font-size="20" font-weight="700">基于AI智能体的多上市公司财务报表总览与分析系统（V2.0）— 逻辑/物理 E-R 图（10大业务域 · 40张业务表）</text>
-<text x="62" y="71" fill="#CBD5E1" font-size="12">规范基线：ai_fas_sqlite.sql / ai_fas_pg14.sql / ai_fas_mysql.sql / ai_fas_db_v2.xlsx | 含 sys_user_scope 与 16 个 [V2.0] 新增列（琥珀高亮） | +运行时表 fas_runtime_state</text>
+<text x="62" y="71" fill="#CBD5E1" font-size="12">规范基线：ai_fas_sqlite.sql / ai_fas_pg14.sql / ai_fas_mysql.sql / ai_fas_db_v2.xlsx | 83条外键（73跨表+4自引用=77表对） | 含 sys_user_scope 与 16 个 [V2.0] 新增列</text>
 <rect x="40" y="112" width="340" height="1890" rx="10" fill="#EBF2FA" stroke="#1B3A6B" stroke-width="1.5" stroke-opacity="0.5"/>
 <rect x="40" y="112" width="340" height="34" rx="10" fill="#1B3A6B"/>
 <rect x="40" y="134" width="340" height="12" fill="#1B3A6B"/>
@@ -788,26 +788,34 @@
 <text x="1588" y="2991" fill="#334155" font-size="10.5" font-weight="400">updated_at : TEXT</text>
 <text x="1588" y="3015" fill="#64748B" font-size="10">完整显示全部 9 列</text>
 <path d="M 362 281 L 374 281 L 374 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
-<path d="M 362 779 L 378 779 L 378 281 L 362 281" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
-<path d="M 362 779 L 382 779 L 382 526 L 362 526" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
-<path d="M 362 1844 L 386 1844 L 386 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 176 C 384 172, 384 206, 362 202" fill="none" stroke="#D97706" stroke-width="1.6" stroke-opacity="0.9" marker-end="url(#arr)"/>
+<text x="354" y="176" text-anchor="end" fill="#FEF3C7" font-size="9.5" font-weight="700">自引用:parent_id</text>
+<path d="M 362 779 L 382 779 L 382 281 L 362 281" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 779 L 386 779 L 386 526 L 362 526" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 1844 L 374 1844 L 374 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 438 289 C 400.0 289, 400.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
 <path d="M 438 289 C 400.0 289, 400.0 1058, 362 1058" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<path d="M 362 1565 L 382 1565 L 382 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
-<path d="M 362 1565 L 386 1565 L 386 281 L 362 281" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 1565 L 386 1565 L 386 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 1565 L 374 1565 L 374 281 L 362 281" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 362 1565 C 400.0 1565, 400.0 289, 438 289" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<path d="M 362 1565 L 378 1565 L 378 1058 L 362 1058" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 362 1565 L 382 1565 L 382 1058 L 362 1058" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 742 455 C 764 451, 764 485, 742 481" fill="none" stroke="#D97706" stroke-width="1.6" stroke-opacity="0.9" marker-end="url(#arr)"/>
+<text x="734" y="455" text-anchor="end" fill="#FEF3C7" font-size="9.5" font-weight="700">自引用:upstream_batch_id</text>
 <path d="M 438 568 C 400.0 568, 400.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<path d="M 742 568 L 766 568 L 766 289 L 742 289" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 742 568 L 758 568 L 758 289 L 742 289" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 438 847 C 400.0 847, 400.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<path d="M 742 847 L 758 847 L 758 568 L 742 568" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 742 847 L 766 847 L 766 568 L 742 568" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 818 289 C 590.0 289, 590.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<path d="M 1122 176 C 1144 172, 1144 206, 1122 202" fill="none" stroke="#D97706" stroke-width="1.6" stroke-opacity="0.9" marker-end="url(#arr)"/>
+<text x="1114" y="176" text-anchor="end" fill="#FEF3C7" font-size="9.5" font-weight="700">自引用:fallback_llm_id</text>
 <path d="M 818 568 C 590.0 568, 590.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
 <path d="M 818 847 C 590.0 847, 590.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<path d="M 1122 847 L 1138 847 L 1138 568 L 1122 568" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
-<path d="M 1122 847 L 1142 847 L 1142 289 L 1122 289" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 1122 847 L 1134 847 L 1134 568 L 1122 568" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
+<path d="M 1122 847 L 1138 847 L 1138 289 L 1122 289" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 818 1126 C 590.0 1126, 590.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
 <path d="M 818 1667 C 590.0 1667, 590.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
+<path d="M 1122 1554 C 1144 1550, 1144 1584, 1122 1580" fill="none" stroke="#D97706" stroke-width="1.6" stroke-opacity="0.9" marker-end="url(#arr)"/>
+<text x="1114" y="1554" text-anchor="end" fill="#FEF3C7" font-size="9.5" font-weight="700">自引用:parent_task_id</text>
 <path d="M 1122 1667 L 1138 1667 L 1138 1126 L 1122 1126" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 1122 1667 L 1142 1667 L 1142 847 L 1122 847" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 1198 560 C 780.0 560, 780.0 779, 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
@@ -860,5 +868,5 @@
 <path d="M 362 2756 L 382 2756 L 382 779 L 362 779" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 362 2756 L 386 2756 L 386 2502 L 362 2502" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.55" marker-end="url(#arr)"/>
 <path d="M 818 2494 C 590.0 2494, 590.0 1058, 362 1058" fill="none" stroke="#94A3B8" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="4,3" marker-end="url(#arr)"/>
-<text x="40" y="3150" fill="#475569" font-size="12">注：全库共 40 张业务表（含 M1 新增 sys_user_scope 及 16 个 V2.0 扩展列，琥珀色高亮显示）与 1 张运行时状态表 fas_runtime_state；支持 SQLite 3 / PostgreSQL 14 / MySQL 8.0 三引擎同构部署。</text>
+<text x="40" y="3150" fill="#475569" font-size="12">注：全库共 40 张业务表、83 条外键（覆盖 77 个关系表对：73 跨表关系 + 4 自引用关系 org_department/etl_batch/ai_llm_config/agent_task）；+ 1 张运行时表 fas_runtime_state。</text>
 </svg>

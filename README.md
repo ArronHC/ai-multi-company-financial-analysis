@@ -137,7 +137,7 @@ npm run dev
 ├── start_system.ps1                   # 跨版本 PowerShell 自动检测与健康启动脚本
 ├── backend/                           # Python 3.12 + FastAPI + SQLAlchemy 2.0 后端工程
 │   ├── app/                           # api / core / models / schemas / services / adapters
-│   ├── tests/                         # 28 项全量自动化单元测试（零种子污染）
+│   ├── tests/                         # 29 项全量自动化单元测试（零种子污染）
 │   └── requirements.txt
 ├── frontend/                          # Vue 3 + TypeScript + Element Plus + ECharts 5 前端工程
 │   ├── src/
@@ -158,7 +158,7 @@ npm run dev
 │   └── build_submission_package.ps1   # 按交付规范一键组装并审计提交压缩包
 └── docs/                              # 完整 V2.0 软件工程交付文档
     ├── srs/                           # 需求定义书 V2.0（.md + .docx）与交互原型导览
-    ├── hld/                           # 概要设计说明书 V2.0（.md + .docx + 22张图表）与接口契约
+    ├── hld/                           # 概要设计说明书 V2.0（.md + .docx，内嵌23张配图含diagrams/22张与概念ER）与接口契约
     ├── db_design/                     # 40 表三引擎 DDL（含 ai_fas_mysql_full.sql）、ER 图、41 页字典与实库
     ├── rtm/                           # CR-02 变更说明与 RTM V2.0 需求跟踪矩阵
     ├── testing/                       # V2.0 集成测试成绩书（含 18 页UI与运行实测截图）
@@ -180,7 +180,7 @@ python data/fetch_real_financials.py
 # 重新构建 V2.0 真实数据库并校验完整性/外键零异常
 python data/build_real_db.py
 
-# 运行后端全量自动化测试（28/28 通过）
+# 运行后端全量自动化测试（29/29 通过）
 cd backend
 python -m unittest discover -s tests -v
 

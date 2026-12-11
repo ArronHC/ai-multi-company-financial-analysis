@@ -375,7 +375,7 @@
 | --- | --- | --- |
 | 1 | 多公司预警规则配置 | （FR-M6-01）由CFO/admin维护适用于全自选池上市公司的净现比、资产负债率、净利率、流动比率及披露完整性预警规则。 |
 | 2 | 全自选池异常指标识别 | （FR-M6-02, CR-02）支持单公司或全自选池批量运行预警检测，按（规则+公司+法定报告期）去重合并避免刷屏。 |
-| 3 | 多公司财务风险综合评分 | （FR-M6-03, CR-02）按五维财务风险权重（偿债20%/盈利25%/营运15%/成长15%/现金流25%，结果保留2位小数）输出单公司评分或全自选池横向风险评分分布及公式轨迹。 |
+| 3 | 多公司财务风险综合评分 | （FR-M6-03, CR-02）默认按五维财务风险权重（偿债20%/盈利25%/营运15%/成长15%/现金流25%，支持在P-15按允许的5个维度自定义子集配比且合计=100，结果保留2位小数）输出单公司评分与公式轨迹（面向 cfo/analyst/auditor；admin 在 P-10 仅管理预警规则配置）。 |
 | 4 | 合规与公开披露风险提示 | （FR-M6-04）识别关键披露项缺口与极端周期亏损信号（如光伏周期毛利/净利承压），仅做风险提示不作法律或投资定性。 |
 | 5 | 预警推送与闭环处置跟踪 | （FR-M6-05）CFO指派责任人、写入risk_alert_event处置时间线与站内通知，关闭预警强制要求填写处置说明。 |
 
@@ -1705,7 +1705,7 @@ AI智能体表（FR-M3-01,FR-M3-03）：注册报表解析、指标计算、风�
 | `alerts` | `api/finance.py` | `GET /api/v1/alerts` | cfo/analyst/auditor | ?company_id=&status=&alert_level=&period=&page=&page_size= | Envelope<AlertOverviewPage> | [V2.0升级] 查询单公司或全公司预警总览列表、处置时间线及按公司汇总统计。 不传company_id返回全公司预警大盘。 |
 | `assign` | `api/finance.py` | `POST /api/v1/alerts/{id}/assign` | cfo | {owner_id, note?} | Envelope<AlertItem> | 由CFO指派处置责任人并触发站内通知。 仅CFO可操作；写risk_alert_event。 |
 | `close` | `api/finance.py` | `POST /api/v1/alerts/{id}/close` | analyst/cfo | {handle_note} | Envelope<AlertItem> | 关闭预警并记录闭环原因。 仅CFO或当前责任人可关闭；handle_note为空返回400。 |
-| `risk_scores` | `api/finance.py` | `GET /api/v1/risk-scores` | cfo/analyst/auditor | ?company_id=&period= | Envelope<RiskScoreOut> | [V2.0升级] 查询单公司风险评分拆解，或不传company_id返回全部自选池公司横向风险评分分布。 权重取自sys_param并保留formula_trace。 |
+| `risk_scores` | `api/finance.py` | `GET /api/v1/risk-scores` | cfo/analyst/auditor | ?company_id=&period= | Envelope<RiskScoreOut> | [V2.0升级] 查询单公司风险评分拆解，默认五维20/25/15/15/25并保留2位小数及formula_trace；支持在P-15自定义5维度权重合计100；admin无此接口与评分区权限（仅管预警规则）。 |
 
 #### 5.2.7 M7 单/多公司智能财务问答与对话分析
 

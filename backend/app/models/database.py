@@ -81,6 +81,9 @@ class Database:
             model = type("".join(part.title() for part in table.name.split("_")), (), {})
             self.mapping.map_imperatively(model, table)
             self.models[table.name] = model
+        from app.services import finance
+
+        finance.migrate_legacy_risk_defaults(self)
 
     def lock(self, session: Session, namespace: str):
         """Serialize related writes across threads and application processes."""
